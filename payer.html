@@ -40,6 +40,13 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,4.5vw,28px)
    sur la regle du navigateur. Le bouton "3 fois" restait visible sur une
    marche a 100 €, alors que Klarna n'est pas proposable en dessous de 150. */
 .btn[hidden]{display:none}
+/* Le solde d'une seance : deux facons de regler, aussi visibles l'une que
+   l'autre. Le 3 fois tient sur deux lignes, avec la mensualite dessous. */
+.btn-3x{background:#FBF6EF;color:var(--ink);border:1.5px solid var(--gold);margin-top:10px;
+  flex-direction:column;gap:2px;padding:13px 24px}
+.btn-3x:hover{border-color:var(--cta);background:#fff}
+.btn-3x small{font-weight:600;font-size:13.5px;color:var(--ink-soft)}
+.ou{text-align:center;font-size:13px;color:var(--ink-soft);margin:12px 0 0}
 .argument{font-size:15.5px;line-height:1.7;margin:0 0 20px}
 .argument p{margin:0 0 12px}
 .gains{list-style:none;padding:0;margin:0 0 22px;background:#FBF6EF;border-radius:14px;
@@ -284,6 +291,17 @@ async function charger(){
     return;
   }
 
+  /* Le solde d'une seance : rien a choisir, seulement comment regler. */
+  if(l.type === "solde" && l.solde){
+    if(l.solde.dejaRegle){
+      message("✅", "Cette séance est déjà réglée",
+        "Il ne reste rien à payer.<br>Un doute ? Appelez Matteo au 06 47 76 54 17.", "ok");
+      return;
+    }
+    dessinerSolde(l);
+    return;
+  }
+
   OPTIONS = (Array.isArray(l.options) && l.options.length) ? l.options : [];
   EXTRAS = l.extras || {};
   GRILLE = l.grille;
@@ -300,6 +318,78 @@ async function charger(){
   if(!GRILLE && OPTIONS.length) choix.formule = (OPTIONS.find(o => o.conseil) || OPTIONS[0]).id;
 
   dessiner(l);
+}
+
+/* ---------- le solde d'une seance ----------
+   La cliente a verse son acompte, il lui reste le solde. Deux boutons :
+   tout regler par carte, ou en 3 fois sans frais avec Klarna. Les montants
+   affiches viennent du serveur, qui les relit dans le CRM ; au clic, la
+   page n'envoie que le moyen de paiement. */
+const euro = n => (Number.isInteger(n) ? String(n) : Number(n).toFixed(2).replace(".", ",")) + " €";
+/* La mensualite affichee. Le decoupage exact est decide par Klarna : quand
+   le total ne tombe pas juste sur trois, on dit "environ". */
+function mensualite3(total){
+  const cents = Math.round(total * 100);
+  return cents % 3 === 0 ? euro(cents / 300) : "environ " + euro(Math.round(total / 3));
+}
+
+function dessinerSolde(l){
+  const s = l.solde;
+  const argument = l.argument
+    ? `<div class="argument">${esc(l.argument).replace(/\n{2,}/g, "</p><p>").replace(/\n/g, "<br>")}</div>`
+    : `<p class="sous">Voici ce qu'il reste à régler pour votre séance. Le paiement est sécurisé, et votre
+       facture vous sera envoyée automatiquement.</p>`;
+
+  zone.innerHTML = `<h1>${l.prenom ? "Bonjour " + esc(l.prenom) + " !" : "Bonjour !"}</h1>${argument}
+    <div class="recap" style="margin-top:0">
+      <div class="rl"><span>${esc(s.seance)}</span><b>${euro(s.total)}</b></div>
+      <div class="rl"><span>Déjà réglé</span><b>- ${euro(s.regle)}</b></div>
+      <div class="rtotal"><span class="quoi">Reste à régler</span><span class="montant">${euro(s.reste)}</span></div>
+    </div>
+    <div id="erreurs"></div>
+    <button class="btn btn-plein" id="payer">Tout régler par carte · ${euro(s.reste)}</button>
+    ${s.troisFois ? `<div class="ou">ou</div>
+    <button class="btn btn-3x" id="payer3">Régler en 3 fois sans frais
+      <small>3 × ${mensualite3(s.reste)}, avec Klarna</small></button>` : ""}
+    <div class="note" id="note">${s.troisFois
+      ? "En 3 fois : première mensualité aujourd'hui, les deux autres à un mois d'intervalle, prélevées par Klarna. Le détail vous est confirmé avant de valider.<br>"
+      : ""}Vous serez redirigée vers notre prestataire de paiement.
+      Aucune donnée bancaire ne transite par ce site.</div>`;
+
+  document.getElementById("payer").addEventListener("click", () => lancerSolde("carte"));
+  const b3 = document.getElementById("payer3");
+  if(b3) b3.addEventListener("click", () => lancerSolde("3x"));
+}
+
+async function lancerSolde(moyen){
+  const boutons = [...zone.querySelectorAll("button")];
+  boutons.forEach(b => b.disabled = true);
+  const note = document.getElementById("note");
+  const avant = note ? note.innerHTML : "";
+  if(note) note.textContent = "Ouverture du paiement sécurisé…";
+  try{
+    const r = await fetch(`${API}/mbs-lien?code=${encodeURIComponent(CODE)}`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      /* Le montant n'est pas envoye : le serveur le relit dans le CRM. */
+      body: JSON.stringify({ paiement: moyen })
+    });
+    const j = await r.json();
+    if(j && j.ok && j.url){ location.href = j.url; return; }
+    /* Reglee entre-temps (au studio, ou depuis un autre appareil) : la page
+       se recharge et le dit. */
+    if(j && j.erreur === "deja_paye"){ charger(); return; }
+    if(j && j.messages && j.messages.length){
+      document.getElementById("erreurs").innerHTML =
+        `<div class="erreurs"><ul>${j.messages.map(m => "<li>" + esc(m) + "</li>").join("")}</ul></div>`;
+      if(note) note.innerHTML = avant;
+    } else if(note){
+      note.innerHTML = `<span class="ko">Le paiement n'a pas pu s'ouvrir.
+        Réessayez, ou appelez Matteo au 06 47 76 54 17.</span>`;
+    }
+  }catch(e){
+    if(note) note.innerHTML = `<span class="ko">Connexion perdue. Réessayez dans un instant.</span>`;
+  }
+  boutons.forEach(b => b.disabled = false);
 }
 
 function carteOption(o, i){
@@ -339,7 +429,7 @@ function dessiner(l){
 
   if(OPTIONS.length){
     h += `<div class="titre-sec">${aDesExtras
-      ? `Changer de formule <span class="facultatif">— une seule, si vous le souhaitez</span>`
+      ? `Changer de formule <span class="facultatif">(une seule, si vous le souhaitez)</span>`
       : `Vous choisissez`}</div>
       <div class="opts">${OPTIONS.map(carteOption).join("")}
       ${aDesExtras ? `<label class="opt${choix.formule === "" ? " on" : ""}" data-id="">
