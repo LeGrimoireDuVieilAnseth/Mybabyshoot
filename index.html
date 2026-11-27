@@ -125,7 +125,7 @@
 }
 </script>
 <link rel="stylesheet" href="css/styles.css?v=46">
-<link rel="stylesheet" href="css/noel.css?v=2">
+<link rel="stylesheet" href="css/noel.css?v=3">
 <script>
 /* Le theme retenu de la derniere visite est applique tout de suite, sinon
    la page changerait de couleur une fois le serveur interroge. Il est
@@ -200,6 +200,28 @@ try{
         <a href="#tarifs" class="btn on-btn on-btn-dim js-dimanches">Voir les dimanches
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+    </div>
+    <!-- Le decor de Noel du studio (23/11/2026, demande de Matt) : du 1er au
+         30 decembre, pour les seances naissance, bebe et famille, avec une
+         boite aux lettres pour le Pere Noel. La lettre est un symbole pour
+         les enfants : on ne promet aucune reponse. Cache par defaut ;
+         js/app.js le montre tant que l'habillage de Noel est allume et que
+         le 30 decembre n'est pas passe (DECOR_NOEL).
+         La video est celle que Matt a filmee dans le studio : muette, en
+         boucle, allegee (360 x 640, 316 Ko). preload="none" : elle ne se
+         charge que lorsque le bloc arrive a l'ecran (js/app.js). -->
+    <div class="decor-noel" id="decorNoel" hidden>
+      <video class="dn-video" id="decorVideo" muted loop playsinline preload="none" width="360" height="640"
+             poster="images/noel/decor-studio.jpg" aria-label="Le décor de Noël installé au studio">
+        <source src="images/noel/decor-studio.mp4" type="video/mp4">
+      </video>
+      <div class="dn-tete">
+        <span class="dn-tag">Du 1er au 30 décembre</span>
+        <p class="dn-titre">Un décor de Noël <span class="ser">installé pour l'occasion</span></p>
+      </div>
+      <p class="dn-sous">Pour les séances <b>naissance, bébé et famille</b>. Dans le décor, une boîte aux lettres attend les enfants&nbsp;: ils pourront y déposer leur lettre au Père Noël, avec leur liste de cadeaux.</p>
+      <a href="#tarifs" class="btn on-btn dn-btn js-decor">Voir les dates de décembre
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="reveal">
       <span class="hero-badge"><span class="stars">★★★★★</span> <b id="heroRating">5,0</b> sur Google &nbsp;·&nbsp; Lyon</span>
@@ -644,6 +666,6 @@ try{
 </div>
 
 <script src="js/bon.js?v=6"></script>
-<script src="js/app.js?v=65"></script>
+<script src="js/app.js?v=66"></script>
 </body>
 </html>

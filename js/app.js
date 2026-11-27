@@ -68,6 +68,21 @@ const REMISE_NOEL = {
   montant:100,
   fin:Date.UTC(2026,11,26,23,0,0)          // 27 decembre 0 h, heure de Paris
 };
+/* LE DECOR DE NOEL DU STUDIO (demande de Matt, 23/11/2026) : installe du 1er
+   au 30 decembre, pour les seances naissance, bebe et famille, avec une
+   boite aux lettres pour le Pere Noel. Le bloc du haut de page
+   (#decorNoel) se montre des que l'habillage de Noel est allume, pour qu'on
+   reserve une date de decembre, et s'efface apres le 30. Il ne depend pas
+   de l'offre a -100 euros, qui finit le 26.
+   A garder identique a DECOR_NOEL dans mbs-lib.mjs (l'assistant du site). */
+const DECOR_NOEL = {
+  du:'2026-12-01', au:'2026-12-30',
+  fin:Date.UTC(2026,11,30,23,0,0)          // 31 decembre 0 h, heure de Paris
+};
+function decorNoelVisible(){
+  const h = typeof document!=='undefined' && document.documentElement;
+  return !!h && !!h.hasAttribute && h.hasAttribute('data-noel') && Date.now() < DECOR_NOEL.fin;
+}
 /* L'habillage est allume et l'offre court encore. */
 function offreNoelActive(){
   /* Les tests font tourner les calculs de prix hors d'une page : sans
@@ -1192,6 +1207,8 @@ async function loadAvailability(){
     bookState.days=j.days;
     /* ouvert par « Voir les dimanches » : le premier dimanche de decembre encore libre */
     if(bookState.dimanches){ const dim=j.days.find(d=>DIMANCHES_DECEMBRE.dates.indexOf(d.date)>=0); if(dim) bookState.date=dim.date; }
+    /* ouvert par « Voir les dates de décembre » : le premier jour libre pendant le decor de Noel */
+    if(bookState.decor){ const dec=j.days.find(d=>d.date>=DECOR_NOEL.du&&d.date<=DECOR_NOEL.au); if(dec) bookState.date=dec.date; }
     if(!bookState.date||!j.days.some(d=>d.date===bookState.date))bookState.date=j.days[0].date;
     bookState.time=null;
     renderBookStep1();
@@ -1762,6 +1779,9 @@ function appliquerTheme(theme){
 function majOffreNoel(){
   const active = offreNoelActive();
   document.documentElement.toggleAttribute('data-offre', active);
+  /* Le decor de Noel du studio suit l'habillage, jusqu'au 30 decembre. */
+  const decor = document.getElementById('decorNoel');
+  if(decor) decor.hidden = !decorNoelVisible();
   if(!offreMiniActive() && state.section==='mini'){
     state.section='simple';
     if(!GAMMES.simple.some(g=>g.id===state.gamme)) state.gamme='essentielle';
@@ -1803,6 +1823,26 @@ function voirDimanches(){
   bookState.dimanches=true;   // loadAvailability choisit alors le premier dimanche libre
 }
 document.querySelectorAll('.js-dimanches').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); voirDimanches(); }));
+/* Le bouton « Voir les dates de décembre » du decor de Noel (23/11/2026) : le calendrier des disponibilites, ouvert
+   sur decembre, premier jour libre de la periode du decor. */
+function voirDecor(){
+  openBooking(true);
+  bookState.viewMonth=DECOR_NOEL.du.slice(0,7);
+  bookState.decor=true;       // loadAvailability choisit alors le premier jour libre du decor
+}
+document.querySelectorAll('.js-decor').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); voirDecor(); }));
+/* La petite video du decor (envoyee par Matt le 23/11/2026), muette et en boucle. Elle ne se charge et ne tourne que
+   lorsqu'elle est a l'ecran : chez Netlify la bande passante se paie, et beaucoup de visiteurs ne descendent pas
+   jusque-la. Bloc cache (habillage eteint, 30 decembre passe) : elle n'est jamais a l'ecran, donc jamais chargee.
+   Un clic la met en pause ou la relance ; avec « moins d'animations » regle sur l'appareil, elle attend ce clic. */
+(function(){
+  const v=document.getElementById('decorVideo'); if(!v) return;
+  const jouer=()=>{ v.muted=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); };
+  v.addEventListener('click',()=>{ if(v.paused) jouer(); else v.pause(); });
+  const calme=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calme||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) jouer(); else v.pause(); }),{threshold:.35}).observe(v);
+})();
 
 /* Le serveur fait foi : on le lit a chaque visite, sans bloquer la page.
    CRM_API est declare plus bas dans ce fichier : on attend la fin de la

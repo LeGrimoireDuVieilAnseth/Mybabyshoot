@@ -351,6 +351,38 @@ html[data-noel] .gamme.gmini .gamme-inc li::before{border-color:#8B5A2B}
 .on-dim-sous{margin:0;font-size:14px;line-height:1.5;color:rgba(255,243,224,.9)}
 .on-btn-dim{background:#FFF3E0;color:#6B4220;box-shadow:0 10px 24px -12px rgba(50,25,8,.8)}
 .on-btn-dim:hover{background:#fff;color:#4E2E14;transform:translateY(-3px)}
+/* LE DECOR DE NOEL DU STUDIO (23/11/2026) : du 1er au 30 decembre, pour les seances naissance, bebe et famille,
+   avec sa boite aux lettres pour le Pere Noel. Une carte creme au lisere vert sapin, sous l'encadre de l'offre.
+   Elle porte l'attribut hidden tant que js/app.js ne la montre pas (habillage de Noel allume, 30 decembre pas
+   passe) : elle peut rester apres la fin de l'offre, d'ou ses propres marges. */
+.decor-noel{grid-column:1/-1;position:relative;z-index:3;display:grid;grid-template-columns:auto 1fr auto;
+  grid-template-areas:"video tete btn" "video sous btn";gap:0 26px;
+  align-items:center;margin:0 0 30px;padding:16px 26px 16px 18px;border-radius:20px;background:#FFF9F1;
+  border:2.5px solid #1F7A4D;box-shadow:0 22px 44px -24px rgba(0,0,0,.7)}
+.decor-noel[hidden]{display:none}
+html[data-offre] .decor-noel{margin:-14px 0 0}
+/* La video du decor, filmee par Matt : en hauteur, montree en entier. Un clic la met en pause. */
+.dn-video{grid-area:video;display:block;width:150px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;
+  background:#1A5638;box-shadow:0 12px 26px -14px rgba(0,0,0,.65);cursor:pointer}
+.dn-tete{grid-area:tete;align-self:end}
+.dn-sous{grid-area:sous;align-self:start}
+.dn-btn{grid-area:btn}
+.dn-tag{display:inline-block;background:#1F7A4D;color:#fff;font-weight:800;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.dn-titre{font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.12;
+  color:var(--ink);margin:8px 0 6px}
+.dn-titre .ser{color:#1F7A4D}
+.dn-sous{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.dn-sous b{color:var(--ink)}
+.dn-btn{width:auto;white-space:nowrap;background:#1F7A4D;color:#fff;box-shadow:0 10px 24px -12px rgba(8,40,24,.8)}
+.dn-btn:hover{background:#17603C;color:#fff;transform:translateY(-3px)}
+@media(max-width:760px){
+  .decor-noel{grid-template-columns:128px 1fr;grid-template-areas:"tete tete" "video sous" "btn btn";gap:12px 14px;padding:14px 14px 16px}
+  .dn-video{width:128px}
+  .dn-tete{align-self:auto}
+  .dn-sous{align-self:center}
+  .dn-btn{width:100%}
+}
 /* La mise en garde pour un nouveau-ne. */
 .mini-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF4D6;border:1px solid #F2C14E;
   font-size:13px;line-height:1.5;color:#5A4410}
