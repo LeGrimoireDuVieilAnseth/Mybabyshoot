@@ -340,9 +340,15 @@ function dessinerSolde(l){
     : `<p class="sous">Voici ce qu'il reste à régler pour votre séance. Le paiement est sécurisé, et votre
        facture vous sera envoyée automatiquement.</p>`;
 
+  /* Une ristourne accordee par Matt en creant le lien : le tarif de la
+     seance, puis la remise sur sa propre ligne (27/11/2026). */
+  const remise = Number(s.origine) > Number(s.total) + 0.005
+    ? Math.round((Number(s.origine) - Number(s.total)) * 100) / 100 : 0;
+
   zone.innerHTML = `<h1>${l.prenom ? "Bonjour " + esc(l.prenom) + " !" : "Bonjour !"}</h1>${argument}
     <div class="recap" style="margin-top:0">
-      <div class="rl"><span>${esc(s.seance)}</span><b>${euro(s.total)}</b></div>
+      <div class="rl"><span>${esc(s.seance)}</span><b>${euro(remise ? s.origine : s.total)}</b></div>
+      ${remise ? `<div class="rl"><span>Remise</span><b>- ${euro(remise)}</b></div>` : ""}
       <div class="rl"><span>Déjà réglé</span><b>- ${euro(s.regle)}</b></div>
       <div class="rtotal"><span class="quoi">Reste à régler</span><span class="montant">${euro(s.reste)}</span></div>
     </div>
