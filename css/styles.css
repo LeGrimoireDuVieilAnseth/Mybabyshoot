@@ -335,7 +335,9 @@ section{padding:100px 0}
 .duo-pick.active{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
 .duo-pick-t b{display:block;font-weight:800;font-size:14.5px;color:var(--ink)}
 .duo-pick-t span{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.3;margin-top:1px}
-.duo-pick-brutes{color:var(--coral-deep);font-weight:700}
+.duo-pick-brutes{color:var(--coral-deep);font-weight:800;font-size:12.5px!important}
+/* Le Mini-shoot (30/11/2026) : les photos brutes ne sont pas comprises. */
+.duo-pick-sans{color:var(--ink-soft);font-weight:600}
 .duo-pick-p{font-family:var(--display);font-weight:800;font-size:15px;color:var(--coral-deep);white-space:nowrap}
 .duo-gal{margin:11px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.45}
 .duo-gal b{color:var(--ink)}
@@ -355,11 +357,22 @@ section{padding:100px 0}
 /* Le prix et sa mensualite forment un bloc : le 3 fois se lit sous le
    chiffre auquel il se rapporte, pas sous le nom de la formule. */
 .gamme-px{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
-.gamme-nom{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink)}
+/* nowrap : « Mini-shoot » ne se coupe pas au trait d'union sur telephone (30/11/2026) */
+.gamme-nom{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);white-space:nowrap}
+.gamme-nom .gamme-sous{white-space:normal}
 .gamme-prix{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--coral-deep);white-space:nowrap}
 .gamme-inc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
 .gamme-inc li{position:relative;padding-left:20px;font-size:13.5px;color:var(--ink-soft);line-height:1.4}
 .gamme-inc li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:6px;border-left:2.2px solid var(--coral);border-bottom:2.2px solid var(--coral);transform:rotate(-45deg)}
+/* Ce que la formule ne comprend pas (les photos brutes du Mini-shoot,
+   30/11/2026) : un petit trait a la place de la coche, en plus discret. */
+.gamme-inc li.inc-non{font-size:12.5px;opacity:.85}
+.gamme-inc li.inc-non::before{top:9px;width:10px;height:0;border-left:0;border-bottom:2px solid var(--ink-soft);transform:none}
+/* Ce qu'on veut qu'elle voie d'abord (toutes les photos brutes, des la
+   Confort) : plus gros et en gras, « qu'on le voie bien » (Matt, 30/11/2026). */
+.gamme-inc li.inc-fort{font-size:15px;line-height:1.35}
+.gamme-inc li.inc-fort b{font-size:16.5px;font-weight:800;color:var(--ink)}
+.gamme-inc li.inc-fort::before{top:7px;width:13px;height:7px;border-left-width:2.8px;border-bottom-width:2.8px}
 .opt-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--cream);margin-bottom:11px}
 .opt-row .ot{font-weight:700;font-size:15px}
 .opt-row .os{font-size:12.5px;color:var(--ink-soft)}

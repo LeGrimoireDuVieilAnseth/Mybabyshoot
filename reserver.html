@@ -99,8 +99,12 @@ const ANNULE = params.get("annule") === "1";
 const zone = document.getElementById("zone");
 const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-const NOM = { essentielle: "Essentielle", confort: "Confort", prestige: "Prestige" };
-const RETOUCHES = { essentielle: "5 photos retouchées, que vous choisissez", confort: "15 photos retouchées, que vous choisissez", prestige: "Toutes les plus belles photos retouchées" };
+/* Le Mini-shoot a remplace l'Essentielle le 30/11/2026 : memes 5 photos
+   retouchees, mais SANS les photos brutes. Un lien cree avant porte encore
+   "essentielle", et garde ce qu'il promettait : les brutes. */
+const NOM = { minishoot: "Mini-shoot", essentielle: "Essentielle", confort: "Confort", prestige: "Prestige" };
+const RETOUCHES = { minishoot: "5 photos retouchées, que vous choisissez", essentielle: "5 photos retouchées, que vous choisissez", confort: "15 photos retouchées, que vous choisissez", prestige: "Toutes les plus belles photos retouchées" };
+const SANS_BRUTES = g => g === "minishoot";
 const MOT = { grossesse: "grossesse", naissance: "naissance", bebe: "bébé" };
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -141,16 +145,20 @@ function dessiner(){
   const quoi = duo
     ? "Pack grossesse + naissance"
     : "Séance " + (MOT[L.seance] || "") + ", formule " + (NOM[L.gamme] || "");
+  /* Les photos brutes suivent la formule : dites seance par seance dans un pack. */
+  const brutesDuo = g => SANS_BRUTES(g) ? ", sans les photos brutes" : ", et toutes les photos brutes de la séance";
   const detail = duo
-    ? "Grossesse en formule " + NOM[L.gammes.grossesse] + " : " + RETOUCHES[L.gammes.grossesse].toLowerCase() + ".<br>"
-      + "Naissance en formule " + NOM[L.gammes.naissance] + " : " + RETOUCHES[L.gammes.naissance].toLowerCase() + "."
-    : RETOUCHES[L.gamme] + ".";
+    ? "Grossesse en formule " + NOM[L.gammes.grossesse] + " : " + RETOUCHES[L.gammes.grossesse].toLowerCase() + brutesDuo(L.gammes.grossesse) + ".<br>"
+      + "Naissance en formule " + NOM[L.gammes.naissance] + " : " + RETOUCHES[L.gammes.naissance].toLowerCase() + brutesDuo(L.gammes.naissance) + "."
+    : RETOUCHES[L.gamme] + "." + (SANS_BRUTES(L.gamme)
+        ? " Les photos brutes ne sont pas comprises dans le Mini-shoot."
+        : " Et toutes les photos de la séance, brutes, le jour même.");
   const reste = L.total - L.acompte;
   let h = (ANNULE ? '<div class="avert"><b>Le paiement n\'a pas abouti</b> : votre créneau n\'est pas réservé. Vous pouvez recommencer ci-dessous.</div>' : "")
     + '<h1>' + (L.prenom ? '<span class="ser">' + esc(L.prenom) + '</span>, votre séance est prête' : "Votre séance est prête") + '</h1>'
     + '<p class="sous">J\'ai préparé votre réservation. Il ne vous reste qu\'à choisir votre créneau, puis à régler l\'acompte.</p>'
     + '<div class="carte formule"><b>' + esc(quoi) + '</b>'
-    + '<p>' + detail + ' Et toutes les photos de la séance, brutes, le jour même.</p>'
+    + '<p>' + detail + '</p>'
     + '<div class="prix">'
     + '<div class="pl fort"><span>Tarif convenu</span><b>' + (L.plein > L.total ? '<span class="barre">' + eur(L.plein) + '</span>' : "") + eur(L.total) + '</b></div>'
     + '<div class="pl"><span>Acompte à régler en ligne</span><b>' + eur(L.acompte) + '</b></div>'

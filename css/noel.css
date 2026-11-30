@@ -192,14 +192,81 @@ html[data-noel] .steps .scard:nth-child(2) .scard-h .n{background:radial-gradien
 html[data-noel] .howto li:nth-child(3) .hn,
 html[data-noel] .steps .scard:nth-child(3) .scard-h .n{background:radial-gradient(circle at 34% 30%,#FFE59A 0,#E2B04A 50%,#A87A1F 100%);
   color:#3B2A08;box-shadow:0 6px 14px -6px rgba(168,122,31,.7)}
-/* Chaque formule est un paquet : un ruban rouge sur le cote, noue en haut. */
-html[data-noel] .gamme{background:#fff;padding-left:40px}
-html[data-noel] .gamme::before{content:"";position:absolute;left:15px;top:-1.5px;bottom:-1.5px;width:8px;
-  background:linear-gradient(90deg,#A50E25,#E23B4F 50%,#A50E25);pointer-events:none}
-html[data-noel] .gamme::after{content:"";position:absolute;left:1px;top:-12px;width:36px;height:24px;
-  background:url(../images/noel/noeud.svg) center/contain no-repeat;pointer-events:none}
-html[data-noel] .gamme.gduo::before{background:linear-gradient(90deg,#B8862E,#F6D57E 50%,#B8862E)}
-html[data-noel] .gamme-tag{background:#1F7A4D}
+/* LES FORMULES, VERSION NOEL (refaites le 30/11/2026). Matt, devant les cartes
+   au ruban rouge : « un petit peu trop simple, et tout en rouge comme ça,
+   c'est un peu bizarre », « mettre le tarif aussi en noir et pas en rouge »,
+   « refaire ça version déco Noël ».
+   Chaque formule est un paquet a SA couleur : un couvercle (le nom dessus)
+   coiffe de neige, pain d'epices pour le Mini-shoot, vert sapin pour la
+   Confort, rouge pour la Prestige. Dessous, le papier creme : le prix en
+   noir, les coches en vert, les precisions en brun pain d'epices. La
+   formule choisie se reconnait a son lisere dore et a sa pastille cochee.
+   Rien ne change hors de Noel : tout est sous html[data-noel]. */
+html[data-noel] .gammes{gap:30px;padding-top:12px}
+html[data-noel] .gamme{--g1:#1F6B45;--g2:#103A27;
+  background:#FFFDF8;border:1px solid #EBD9C4;border-radius:18px;padding:0 0 16px;
+  box-shadow:0 16px 28px -24px rgba(30,43,36,.6)}
+html[data-noel] .gamme[data-gamme="minishoot"]{--g1:#A8703C;--g2:#6B4220}
+html[data-noel] .gamme[data-gamme="prestige"]{--g1:#C8102E;--g2:#8A0A1E}
+html[data-noel] .gamme:hover{border-color:#D9A93F}
+html[data-noel] .gamme.pop{border-color:#EBD9C4}
+html[data-noel] .gamme.active{background:#fff;border-color:#D9A93F;
+  box-shadow:0 0 0 2.5px #D9A93F,0 22px 34px -22px rgba(30,43,36,.65)}
+/* la neige posee sur le couvercle : elle depasse au-dessus de la carte */
+html[data-noel] .gamme::before{content:"";position:absolute;left:-3px;right:-3px;top:-11px;height:30px;z-index:2;
+  background:url(../images/noel/neige-carte.svg) center/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 1.5px rgba(30,43,36,.22));pointer-events:none}
+html[data-noel] .gamme::after{content:none}
+/* le couvercle : le nom de la formule, en creme sur la couleur du paquet */
+html[data-noel] .gamme-top{display:block;margin:0}
+html[data-noel] .gamme-nom{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:27px 18px 12px;border-radius:17px 17px 0 0;color:#FFF9F1;font-size:1.22rem;letter-spacing:.01em;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,var(--g1),var(--g2))}
+html[data-noel] .gamme-nom::after{content:"\2744\FE0E";flex:none;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--body);font-size:15px;font-weight:400;line-height:1;
+  color:rgba(255,249,241,.7)}
+html[data-noel] .gamme.active .gamme-nom::after{content:"\2713";font-size:14px;font-weight:800;
+  color:#3B2A08;background:linear-gradient(180deg,#F6D57E,#E2B04A);box-shadow:0 2px 6px -2px rgba(0,0,0,.5)}
+/* le prix, en noir, a gauche ; le 3 fois a cote, plus discret */
+html[data-noel] .gamme-px{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px 12px}
+html[data-noel] .gamme-prix{color:var(--ink);font-size:1.6rem;line-height:1.1}
+html[data-noel] .gamme-3x,
+html[data-noel] .gamme.active .gamme-3x{color:var(--ink-soft);font-weight:600;max-width:176px}
+@media(min-width:761px){ html[data-noel] .gamme-3x,html[data-noel] .gamme.active .gamme-3x{max-width:none;white-space:nowrap} }
+html[data-noel] .gamme-3x b{color:var(--ink)}
+/* ce que la formule comprend : un pointille dore, des coches vertes */
+html[data-noel] .gamme-inc{margin:0 18px;padding-top:13px;border-top:1.5px dashed #E2C99E;gap:7px}
+html[data-noel] .gamme-inc li::before{border-color:#1F7A4D}
+html[data-noel] .gamme-inc li.inc-non::before{border-color:var(--ink-soft)}
+html[data-noel] .gamme-inc .inc-sous{color:#8A5A2B}
+/* « Le + choisi » : une etiquette doree, posee sur la neige */
+html[data-noel] .gamme-tag{top:-14px;right:16px;z-index:3;color:#3B2A08;
+  background:linear-gradient(180deg,#F6D57E,#E2B04A);box-shadow:0 5px 10px -5px rgba(0,0,0,.45)}
+html[data-noel] .gamme-tag::before{content:"\2605\00a0"}
+/* « Cadeau idéal », sur le Mini-shoot (30/11/2026) : une etiquette creme au
+   lisere dore, avec le petit noeud rouge a la place de l'etoile. */
+html[data-noel] .gamme-tag-cadeau{background:#FFF9F1;color:#6B4220;border:1.5px solid #E2B04A;padding:2px 10px 2px 8px}
+html[data-noel] .gamme-tag-cadeau::before{content:"";display:inline-block;width:18px;height:12px;margin-right:5px;vertical-align:-2px;
+  background:url(../images/noel/noeud.svg) center/contain no-repeat}
+/* le pack : memes couleurs (un couvercle par seance, le prix en noir, le choix en dore) */
+html[data-noel] .duo-wrap{gap:18px 14px;padding-top:12px}
+html[data-noel] .duo-col{position:relative;background:#FFFDF8;border:1px solid #EBD9C4;border-radius:18px;padding:0 12px 12px;
+  box-shadow:0 16px 28px -24px rgba(30,43,36,.6)}
+html[data-noel] .duo-col::before{content:"";position:absolute;left:-3px;right:-3px;top:-11px;height:28px;z-index:2;
+  background:url(../images/noel/neige-carte.svg) center/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 1.5px rgba(30,43,36,.22));pointer-events:none}
+html[data-noel] .duo-col-h{margin:0 -12px 12px;padding:25px 14px 11px;border-radius:17px 17px 0 0;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,#1F6B45,#103A27)}
+html[data-noel] .duo-col:nth-child(2) .duo-col-h{background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,#A8703C,#6B4220)}
+html[data-noel] .duo-col-h b{color:#FFF9F1}
+html[data-noel] .duo-col-h span{color:rgba(255,249,241,.82)}
+html[data-noel] .duo-pick{background:#fff}
+html[data-noel] .duo-pick:hover{border-color:#D9A93F}
+html[data-noel] .duo-pick.active{border-color:#D9A93F;box-shadow:0 0 0 2px #D9A93F}
+html[data-noel] .duo-pick-p{color:var(--ink)}
+html[data-noel] .duo-pick-brutes{color:#1F7A4D}
+html[data-noel] .duo-sum-t b{color:var(--ink)}
 html[data-noel] .devis-h{background:linear-gradient(160deg,#14492F,#0C2F1F)}
 html[data-noel] .devis-h::after{background:radial-gradient(70% 130% at 95% 0%,rgba(242,193,78,.35),transparent 60%)}
 html[data-noel] .devis-h .eyebrow{color:var(--noel-or)}

@@ -493,6 +493,14 @@ async function attendrePaiement(){
 }
 
 /* ---------- l'affichage ---------- */
+/* Les liens de telechargement de la galerie : ceux qui existent, et ceux
+   qui sont attendus. Une seance en Mini-shoot ne comprend pas les photos
+   brutes (30/11/2026) : sans lien pose, elle n'en attend aucun. */
+function liensAttendus(){
+  const tous = G.duo ? (G.seances || []) : [{ cle: "", transfert: G.transfert }];
+  const sans = x => G.duo ? (G.sansBrutesSeances || []).indexOf(x.cle) >= 0 : !!G.sansBrutes;
+  return tous.filter(x => x.transfert || !sans(x));
+}
 function dessiner(){
   const s = G.selection;
   let h = (DEMO ? '<div class="demo"><b>Galerie de démonstration.</b> Voici ce que reçoit chaque cliente après sa séance. Rien de ce que vous faites ici n\'est enregistré.</div>'
@@ -535,9 +543,12 @@ function dessiner(){
       : '<p>Toutes les plus belles photos retouchées, sans limite.</p><div class="compte" id="compte" style="margin-top:8px"></div>')
     + '</div>';
   /* le telechargement : un lien par seance dans une galerie a deux seances */
-  const liens = G.duo ? (G.seances || []) : [{ cle: "", transfert: G.transfert }];
+  /* Le Mini-shoot ne comprend pas les photos brutes (30/11/2026) : aucun lien
+     n'est attendu pour cette seance, la page n'en annonce donc pas. Si un
+     lien a quand meme ete pose (elles ont ete offertes), il s'affiche. */
+  const liens = liensAttendus();
   const prets = liens.filter(x => x.transfert);
-  h += '<div class="carte dl">'
+  if (liens.length) h += '<div class="carte dl">'
     + (prets.length
       ? prets.map(x => '<a class="btn btn-plein large" href="' + esc(x.transfert) + '" target="_blank" rel="noopener">Télécharger '
           + (x.cle ? 'les photos de la ' + x.cle : 'toutes les photos') + '</a>').join("")
@@ -643,7 +654,7 @@ function aideHtml(){
     + (G.duo && seanceAVenir() ? '<p><b>Deux séances, une seule galerie.</b> Vous pouvez valider dès maintenant vos photos de grossesse : quand celles de la naissance arriveront, ici même, vous choisirez avec ce qui vous reste. Ou bien attendre de tout voir pour choisir en une fois.</p>' : "")
     + '<p><b>Une demande précise sur une photo ?</b> Agrandissez une photo choisie : sous le cœur, écrivez-moi ce que vous voulez que je retouche (un bouton à effacer, le fond à éclaircir…).</p>'
     + '<p><b>Vos cœurs sont enregistrés au fur et à mesure.</b> Vous pouvez revenir plus tard, depuis votre téléphone ou votre ordinateur. Le filtre « Mes cœurs » les regroupe.</p>'
-    + '<p><b>Toutes les photos brutes, en pleine qualité,</b> se téléchargent avec le bouton ' + (G.duo ? '« Télécharger les photos » de chaque séance' : '« Télécharger toutes les photos »') + '. Le lien a une durée limitée : enregistrez-les sans attendre.</p>'
+    + (liensAttendus().length ? '<p><b>Toutes les photos brutes, en pleine qualité,</b> se téléchargent avec le bouton ' + (G.duo ? '« Télécharger les photos » de chaque séance' : '« Télécharger toutes les photos »') + '. Le lien a une durée limitée : enregistrez-les sans attendre.</p>' : "")
     + '<p><b>Vos photos retouchées</b> sont livrées entre 10 et 15 jours après votre sélection, selon la charge de travail. Vous les recevez par mail, et elles apparaissent aussi en haut de cette galerie.</p>'
     + (fin ? '<p>Votre galerie reste en ligne jusqu\'au ' + fin + '. Une question ? Appelez-moi au 06 47 76 54 17.</p>' : "")
     + '</div></details>';
@@ -1175,12 +1186,13 @@ async function envoyer(paiement, bouton){
 /* ---------- la demonstration ----------
    Des photos deja publiques sur le site, allegees exactement comme celles
    d'une vraie galerie (images/galerie-demo : t- les vignettes, v- les
-   apercus), et une formule Essentielle. */
+   apercus), et une formule Confort : la plus choisie, avec le bouton pour
+   telecharger toutes les photos (le Mini-shoot ne l'a pas, 30/11/2026). */
 function demo(){
   const formats = [1.499,1.499,1.284,1.499,0.667,1.499,0.667,0.667,0.667,1.667,1.503,1.499,0.667,0.667,0.667];
   const photos = formats.map((r, i) => ({ id: "p" + String(i + 1).padStart(3, "0"), nom: "IMG_" + (4520 + i), r }));
   const num = i => String(i + 1).padStart(2, "0");
-  G = { jeton: "", prenom: "Léa", formule: "essentielle", nomFormule: "Essentielle", quota: 5, seance: "naissance",
+  G = { jeton: "", prenom: "Léa", formule: "confort", nomFormule: "Confort", quota: 15, seance: "naissance",
         transfert: "#", retouches: "", photos, coeurs: [], selection: null, statut: "envoyee", expiresAt: Date.now() + 80 * 86400000,
         demoT: Object.fromEntries(photos.map((p, i) => [p.id, "/images/galerie-demo/t-" + num(i) + ".jpg"])),
         demoV: Object.fromEntries(photos.map((p, i) => [p.id, "/images/galerie-demo/v-" + num(i) + ".jpg"])) };

@@ -30,11 +30,26 @@ function tiragesDetail(){
 }
 
 /* Gammes (formules). Modifie librement noms, prix et inclusions. */
+/* LE MINI-SHOOT REMPLACE L'ESSENTIELLE (demande de Matt, 30/11/2026) : la
+   premiere formule ne comprend plus les photos brutes, offertes a partir de
+   la Confort (« sinon ils risquent de ne rien acheter de plus »). Meme prix,
+   meme seance, meme duree : seuls le contenu et le nom changent.
+   Son identifiant est "minishoot" : l'ancien, "essentielle", reste accepte
+   par le serveur pour ce qui a deja ete vendu AVEC les brutes (bons cadeaux,
+   liens a prix convenu). A garder identique a TARIFS dans mbs-lib.mjs.
+   "sansBrutes" : la formule ne comprend pas les photos brutes.
+   Une ligne d'inclusion qui commence par "!" s'affiche comme NON comprise ;
+   par "+", elle est mise en avant, plus grosse et en gras (Matt, 30/11/2026 :
+   « qu'on le voie bien », pour les photos brutes de la Confort et de la Prestige).
+   "tag" : la petite etiquette posee sur la carte, comme « Le + choisi » de la
+   Confort (Matt, 30/11/2026 : « mentionner genre cadeau idéal » sur le Mini-shoot).
+   Ne pas confondre avec GAMMES.mini plus bas (97 euros, 45 minutes, les
+   dimanches de decembre), retire le 13/11/2026 et jamais vendu. */
 const GAMMES = {
   simple: [
-    { id:'essentielle', nom:'Essentielle', prix:290, retouchees:5, inclus:['Séance @T en studio@D','<b>5 photos retouchées</b>, que vous choisissez','<b>Toutes les photos de la séance</b> : à récupérer le jour même, brutes et sans retouche'] },
-    { id:'confort', nom:'Confort', prix:390, populaire:true, retouchees:15, inclus:['Séance @T en studio@D','<b>15 photos retouchées</b>, que vous choisissez','<b>Toutes les photos de la séance</b> : à récupérer le jour même, brutes et sans retouche'] },
-    { id:'prestige', nom:'Prestige', prix:490, inclus:['Séance @T en studio@D','<b>Toutes les plus belles photos retouchées</b>, sans limite','<b>Toutes les photos de la séance</b> : à récupérer le jour même, brutes et sans retouche'] }
+    { id:'minishoot', nom:'Mini-shoot', prix:290, retouchees:5, sansBrutes:true, tag:'Cadeau idéal', inclus:['Séance @T en studio@D','<b>5 photos retouchées</b>, que vous choisissez','!Photos brutes non comprises : elles sont offertes à partir de la formule Confort'] },
+    { id:'confort', nom:'Confort', prix:390, populaire:true, retouchees:15, inclus:['Séance @T en studio@D','<b>15 photos retouchées</b>, que vous choisissez','+<b>Toutes les photos brutes incluses dans votre séance</b> : à récupérer le jour même, sans retouche'] },
+    { id:'prestige', nom:'Prestige', prix:490, inclus:['Séance @T en studio@D','<b>Toutes les plus belles photos retouchées</b>, sans limite','+<b>Toutes les photos brutes incluses dans votre séance</b> : à récupérer le jour même, sans retouche'] }
   ],
   /* Le mini-shoot special Noel : une carte a part, affichee juste au-dessus
      de l'Essentielle pendant l'offre, pour ne pas entrer dans le pack qui
@@ -635,7 +650,7 @@ const COMPAROS = [
 /* =====================================================================
    4) Configurateur
    ===================================================================== */
-const state={section:'simple',type:'grossesse',gamme:'essentielle',photos:0,album:false,tirages:{},
+const state={section:'simple',type:'grossesse',gamme:GAMMES.simple[0].id,photos:0,album:false,tirages:{},
   /* Le pack n'a pas une formule mais deux, une par seance. */
   duo:{grossesse:'confort',naissance:'confort'},
   ext:false,extLabel:'',extKm:0,extFrais:0};
@@ -752,7 +767,8 @@ function duoHtml(){
         '<button type="button" class="duo-pick'+(state.duo[s.cle]===g.id?' active':'')+'"'
         +' data-duo="'+s.cle+'" data-duo-gamme="'+g.id+'">'
         +'<span class="duo-pick-t"><b>'+g.nom+'</b><span>'+retouchesTexte(g)+'</span>'
-        +'<span class="duo-pick-brutes">+ toutes les photos brutes</span></span>'
+        +(g.sansBrutes?'<span class="duo-pick-sans">sans les photos brutes</span>'
+                       :'<span class="duo-pick-brutes">+ toutes les photos brutes</span>')+'</span>'
         +'<span class="duo-pick-p">'+(p.noel?'<s>'+euro(g.prix)+'</s> '+euro(g.prix-REMISE_NOEL.montant):euro(g.prix))+'</span></button>').join('')
       +'</div>').join('')
     +'</div>'
@@ -783,6 +799,7 @@ function renderGammes(){
     const prixCarte=noelCarte ? g.prix-REMISE_NOEL.montant : g.prix;
     return '<button type="button" class="gamme'+(mini?' gmini':'')+(active?' active':'')+(g.populaire?' pop':'')+'" data-gamme="'+g.id+'">'
       +(g.populaire?'<span class="gamme-tag">Le + choisi</span>':'')
+      +(g.tag?'<span class="gamme-tag gamme-tag-cadeau">'+g.tag+'</span>':'')
       +(mini?'<span class="gamme-tag gamme-tag-mini">Spécial Noël</span>':'')
       +'<div class="gamme-top"><span class="gamme-nom">'+g.nom+(g.sous?'<span class="gamme-sous">'+g.sous+'</span>':'')+'</span>'
         +'<span class="gamme-px"><span class="gamme-prix">'+(noelCarte?'<s>'+euro(g.prix)+'</s> ':'')+euro(prixCarte)+'</span>'
@@ -790,7 +807,9 @@ function renderGammes(){
         +(mini?'<span class="gamme-3x">réglé en une fois</span>'
           :'<span class="gamme-3x">ou <b>'+mensualite3(prixCarte)+'/mois</b> en 3 fois sans frais</span>')
         +'</span></div>'
-      +'<ul class="gamme-inc">'+g.inclus.map(i=>'<li>'+resolveInc(i)+'</li>').join('')+'</ul>'
+      /* "!" en tete : ce que la formule ne comprend PAS (les photos brutes du Mini-shoot). */
+      +'<ul class="gamme-inc">'+g.inclus.map(i=>i.charAt(0)==='!'?'<li class="inc-non">'+resolveInc(i.slice(1))+'</li>'
+          :i.charAt(0)==='+'?'<li class="inc-fort">'+resolveInc(i.slice(1))+'</li>':'<li>'+resolveInc(i)+'</li>').join('')+'</ul>'
       +'</button>'
       /* Un nouveau-ne en 45 minutes : on le dit juste sous la carte, avant
          qu'elle reserve. */
@@ -820,7 +839,7 @@ function render(){
     DUO.seances.forEach(s=>{
       const gs=gammeSimple(state.duo[s.cle]);
       L.push({n:gs.nom+' . '+(s.cle==='grossesse'?'Grossesse':'Naissance'),
-              s:retouchesTexte(gs)+' + toutes les brutes',p:gs.prix});
+              s:retouchesTexte(gs)+(gs.sansBrutes?', sans les photos brutes':' + toutes les brutes'),p:gs.prix});
     });
     if(p.noel){
       L.push({n:'Prix de Noël',s:'100 € de moins sur chaque séance',p:-p.remise});
@@ -968,7 +987,7 @@ document.getElementById('typeSeg').addEventListener('click',e=>{
   const mode=b.dataset.mode;
   if(mode==='duo'){ state.section='duo'; }
   /* Changer de seance garde la formule choisie, mini-shoot compris. */
-  else { if(state.section!=='mini') state.section='simple'; state.type=mode; if(!GAMMES.simple.some(g=>g.id===state.gamme)) state.gamme='essentielle'; }
+  else { if(state.section!=='mini') state.section='simple'; state.type=mode; if(!GAMMES.simple.some(g=>g.id===state.gamme)) state.gamme=GAMMES.simple[0].id; }
   render();
 });
 document.getElementById('photoPlus').addEventListener('click',()=>{state.photos++;render();});
@@ -1587,12 +1606,16 @@ document.querySelectorAll('.num[data-count]').forEach(el=>cio.observe(el));
   const seance=paramRetour('seance');
   if(!seance) return;
   const ok=id=>GAMMES.simple.some(g=>g.id===id);
+  /* Un lien envoye avant le 30/11/2026 porte encore "essentielle" : il ouvre
+     la formule qui l'a remplacee, le Mini-shoot, dont la carte dit ce
+     qu'elle comprend. Sans cela, le lien n'ouvrirait plus rien. */
+  const formule=id=>id==='essentielle'?'minishoot':id;
   if(seance==='duo'){
-    const g=paramRetour('grossesse'), n=paramRetour('naissance');
+    const g=formule(paramRetour('grossesse')), n=formule(paramRetour('naissance'));
     if(!ok(g)||!ok(n)) return;
     state.section='duo'; state.duo.grossesse=g; state.duo.naissance=n;
-  } else if(MOT_SEANCE[seance] && ok(paramRetour('formule'))){
-    state.section='simple'; state.type=seance; state.gamme=paramRetour('formule');
+  } else if(MOT_SEANCE[seance] && ok(formule(paramRetour('formule')))){
+    state.section='simple'; state.type=seance; state.gamme=formule(paramRetour('formule'));
   } else return;
   /* Juste sous le titre de la section : c'est la premiere chose qu'elle voit. */
   const head=document.querySelector('#tarifs .head');
@@ -1784,7 +1807,7 @@ function majOffreNoel(){
   if(decor) decor.hidden = !decorNoelVisible();
   if(!offreMiniActive() && state.section==='mini'){
     state.section='simple';
-    if(!GAMMES.simple.some(g=>g.id===state.gamme)) state.gamme='essentielle';
+    if(!GAMMES.simple.some(g=>g.id===state.gamme)) state.gamme=GAMMES.simple[0].id;
   }
   /* Le bouton Famille ne se montre que pendant l'offre. */
   if(!active && state.section!=='mini' && state.type==='famille') state.type='grossesse';
@@ -1921,6 +1944,11 @@ setTimeout(()=>{
       +(noelPossible(offre)?'<div class="book-sum-l promo"><span>Prix de Noël</span><b>- '+euro(REMISE_NOEL.montant)+'</b></div>':'')
       +'<div class="book-sum-note">'+(offre.id==='mini'
         ? 'Le bon couvre un mini-shoot de 45 minutes avec 5 photos retouchées (sans les photos brutes). Il est valable 18 mois, en semaine sur mes créneaux habituels. '
+        /* Celui qui offre doit savoir ce que le bon comprend (30/11/2026). */
+        : offre.id==='minishoot'
+        ? 'Le Mini-shoot comprend la séance et 5 photos retouchées, sans les photos brutes (elles sont offertes à partir de la formule Confort). '
+        : /minishoot/.test(offre.id||'')
+        ? 'Dans le pack, les photos brutes sont offertes pour une séance en Confort ou en Prestige, pas pour une séance en Mini-shoot. '
         : '')+'Le bon couvre la formule ; les options éventuelles restent au choix de la personne. '
       +'Après le paiement vous recevez le bon à imprimer, avec son code unique. Elle choisira sa date elle-même. Le bon s\'utilise en une seule fois.</div></div>'
       +'<div class="book-err" id="giftErr"></div>'
@@ -1952,7 +1980,7 @@ setTimeout(()=>{
   /* Ce que coute le bon : les prix de Noel pendant l'offre (le serveur
      refait le calcul). */
   function prixBaseCadeau(offre){
-    const m=/^duo-(essentielle|confort|prestige)-(essentielle|confort|prestige)$/.exec(offre.id||'');
+    const m=/^duo-(minishoot|confort|prestige)-(minishoot|confort|prestige)$/.exec(offre.id||'');
     if(packNoelCadeau(offre) && m) return prixPaireDuo(m[1],m[2]).prix;
     return offre.prix-(noelPossible(offre)?REMISE_NOEL.montant:0);
   }

@@ -10,9 +10,13 @@
    identique cote serveur (GIFT_OFFRES dans netlify/mbs-coupons.mjs) :
    le prix n'est jamais lu depuis le navigateur. */
 const OFFRES_CADEAU = [
-  { id:'essentielle',   nom:'Essentielle',   prix:290, duo:false },
+  /* Le Mini-shoot (30/11/2026) : la premiere formule, SANS les photos brutes.
+     Il remplace l'Essentielle, gardee "ancien" : les bons deja vendus
+     portent son nom et leurs photos brutes restent dues. */
+  { id:'minishoot',     nom:'Mini-shoot',    prix:290, duo:false },
   { id:'confort',       nom:'Confort',       prix:390, duo:false },
   { id:'prestige',      nom:'Prestige',      prix:490, duo:false },
+  { id:'essentielle',   nom:'Essentielle',   prix:290, duo:false, ancien:true },
   /* Le mini-shoot special Noel (02/11/2026) : il ne s'achete que pendant
      l'offre (mbs-gift le verifie), mais le bon vaut 18 mois, en semaine sur
      les creneaux habituels (choix de Matt). */
@@ -28,16 +32,22 @@ const OFFRES_CADEAU = [
    d'abord. Engendrees plutot qu'ecrites a la main, pour que la regle de
    prix (-15 %, arrondi a la dizaine inferieure) ne figure qu'une fois.
    La liste reste FERMEE : seuls ces identifiants sont acceptes. */
-["essentielle", "confort", "prestige"].forEach(function (a) {
-  ["essentielle", "confort", "prestige"].forEach(function (b) {
+/* 30/11/2026 : les paires vendues passent par le Mini-shoot ; celles de
+   l'ancienne Essentielle restent valides ("ancien"). Un pack ne melange
+   jamais les deux. Meme liste que GIFT_OFFRES cote serveur. */
+["minishoot", "essentielle", "confort", "prestige"].forEach(function (a) {
+  ["minishoot", "essentielle", "confort", "prestige"].forEach(function (b) {
+    if ([a, b].indexOf("minishoot") >= 0 && [a, b].indexOf("essentielle") >= 0) return;
     const px = (id) => OFFRES_CADEAU.find((o) => o.id === id).prix;
     const nm = (id) => OFFRES_CADEAU.find((o) => o.id === id).nom;
     const plein = px(a) + px(b);
-    OFFRES_CADEAU.push({
+    const offre = {
       id: "duo-" + a + "-" + b, duo: true,
       nom: "Pack 2 séances . " + (a === b ? nm(a) : nm(a) + " puis " + nm(b)),
       prix: Math.floor(Math.round(plein * 0.875) / 10) * 10
-    });
+    };
+    if ([a, b].indexOf("essentielle") >= 0) offre.ancien = true;
+    OFFRES_CADEAU.push(offre);
   });
 });
 
