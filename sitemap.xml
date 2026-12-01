@@ -15,4 +15,42 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <!-- bons-cadeaux -->
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-grossesse-mini-shoot.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-grossesse-confort.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-grossesse-prestige.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-naissance-mini-shoot.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-naissance-confort.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-naissance-prestige.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-famille-mini-shoot.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-famille-confort.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.mybabyshoot.fr/bons-cadeaux/seance-photo-famille-prestige.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <!-- /bons-cadeaux -->
 </urlset>

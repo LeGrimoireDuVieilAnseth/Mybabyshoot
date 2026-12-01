@@ -869,6 +869,13 @@ footer a:hover{color:var(--coral)}
   width:52%;height:5px;border-radius:99px;display:block;}
 .gstyle.on::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;
   border-radius:99px;background:var(--cta,#5E4430);}
+/* Les bons illustres et les bons avec photos (30/11/2026) : une vignette du
+   bon lui-meme, plus grande qu'une pastille de couleur. */
+.gstyles-img{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));margin-bottom:8px;}
+.gstyle-img{aspect-ratio:2480/1748;}
+.gstyle-img canvas{display:block;width:100%;height:100%;}
+.gstyle-img.on{box-shadow:0 0 0 3px rgba(94,68,48,.28);}
+.gstyle-img.on::after{right:5px;top:5px;width:10px;height:10px;box-shadow:0 0 0 2px #fff;}
 
 /* L'habillage de Noel est dans css/noel.css. */
 

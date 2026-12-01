@@ -1617,6 +1617,14 @@ document.querySelectorAll('.num[data-count]').forEach(el=>cio.observe(el));
   } else if(MOT_SEANCE[seance] && ok(formule(paramRetour('formule')))){
     state.section='simple'; state.type=seance; state.gamme=formule(paramRetour('formule'));
   } else return;
+  /* Venu d'une page "bon cadeau" (bons-cadeaux/..., 30/11/2026) : le lien
+     porte &offrir=1. La formule est la meme, mais c'est la fenetre du bon
+     cadeau qui s'ouvre, une fois l'habillage de Noel connu (le prix en
+     depend) : voir ouvrirBonPrepare, plus bas. Pas de bandeau de reservation. */
+  if(paramRetour('offrir')){
+    window.__mbsOffrir={ section:state.section, type:state.type, gamme:state.gamme, grossesse:state.duo.grossesse, naissance:state.duo.naissance };
+    return;
+  }
   /* Juste sous le titre de la section : c'est la premiere chose qu'elle voit. */
   const head=document.querySelector('#tarifs .head');
   if(!head) return;
@@ -1873,11 +1881,15 @@ document.querySelectorAll('.js-decor').forEach(b=>b.addEventListener('click',e=>
    En apercu (?apercu=noel), on ne demande rien au serveur et on ne retient
    rien : l'habillage pose par index.html reste le temps de la visite. */
 setTimeout(()=>{
-  if(/[?&]apercu=noel\b/.test(location.search)) return;
+  /* Une fois l'habillage connu (ou la lecture ratee), le bon cadeau prepare
+     par une page bons-cadeaux/ peut s'ouvrir : son prix est le bon. */
+  const suite=()=>{ if(window.__ouvrirBonPrepare) window.__ouvrirBonPrepare(); };
+  if(/[?&]apercu=noel\b/.test(location.search)){ suite(); return; }
   fetch(CRM_API+'/mbs-theme',{cache:'no-store'})
     .then(r=>r.json())
     .then(j=>{ if(j&&j.theme) appliquerTheme(j.theme); })
-    .catch(()=>{});
+    .catch(()=>{})
+    .then(suite);
 },0);
 
 /* =====================================================================
@@ -1938,7 +1950,7 @@ setTimeout(()=>{
       +'<div class="field"><label for="gMot">Petit mot sur le bon</label><input id="gMot" type="text" maxlength="120" placeholder="Ex : Félicitations !"></div></div>'
       +'<p class="gift-note">Ces deux champs sont facultatifs ; ils seront imprimés sur le bon.</p>'
       +'<div class="field" style="margin-top:4px"><label>Habillage du bon</label>'
-      +'<div class="gstyles" id="gStyles"></div></div>'
+      +'<div id="gStyles"></div><p class="gift-note" id="gStyleNom" style="margin-top:6px"></p></div>'
       +'<div id="gApercuZone" style="margin:2px 0 12px"></div>'
       +'<div class="book-sum"><div class="book-sum-l"><span>Formule '+offre.nom+'</span><b>'+euro(offre.duo?prixBaseCadeau(offre):offre.prix)+'</b></div>'
       +(noelPossible(offre)?'<div class="book-sum-l promo"><span>Prix de Noël</span><b>- '+euro(REMISE_NOEL.montant)+'</b></div>':'')
@@ -2020,6 +2032,23 @@ setTimeout(()=>{
   if(closeBtn) closeBtn.addEventListener('click',close);
   fermerAuFond(modal,close);
 
+  /* Le bon cadeau prepare par une page bons-cadeaux/ (lien &offrir=1,
+     30/11/2026) : on repose la seance et la formule du lien (l'habillage
+     vient d'arriver et a pu remettre "famille" sur "grossesse"), puis la
+     fenetre du bon s'ouvre. La seance famille ne se vend que pendant
+     l'offre de Noel : hors offre, on montre seulement les formules. */
+  window.__ouvrirBonPrepare=function(){
+    const p=window.__mbsOffrir;
+    if(!p || p.fait || /[?&]cadeau=ok(&|$)/.test(location.search)) return;
+    p.fait=true;
+    if(p.section!=='duo' && p.type==='famille' && !offreNoelActive()){ gotoTarifs(signalerBonCadeau); return; }
+    state.section=p.section; state.type=p.type; state.gamme=p.gamme;
+    state.duo.grossesse=p.grossesse; state.duo.naissance=p.naissance;
+    /* window.render : le configurateur (ici, "render" est celui de la fenetre du bon) */
+    window.render();
+    open();
+  };
+
   /* Les quinze habillages, en pastilles. Chacune montre le fond reel et la
      couleur d'accent : on choisit avec les yeux, pas avec un nom. */
   let styleChoisi = (typeof MBS_BON !== 'undefined') ? MBS_BON.STYLE_DEFAUT : 'creme';
@@ -2031,21 +2060,44 @@ setTimeout(()=>{
     const z=document.getElementById('gStyles');
     if(!z || typeof MBS_BON==='undefined') return;
     const noel=offreNoelActive();
-    const liste=MBS_BON.STYLES.filter(st=>noel||!st.noel).sort((a,b)=>(b.noel?1:0)-(a.noel?1:0));
-    if(noel && !stylesNoelVus){ stylesNoelVus=true; if(styleChoisi===MBS_BON.STYLE_DEFAUT) styleChoisi=liste[0].id; }
+    /* Les bons avec photos (01/12/2026) dependent de la seance : la meme case
+       ne montre pas la meme photo pour une grossesse et pour une naissance,
+       et une case peut ne pas exister pour une seance. */
+    const seance=offre.duo?'duo':state.type;
+    const hab=function(id){ return MBS_BON.habillage(id, seance); };
+    const liste=MBS_BON.STYLES.filter(st=>(noel||!st.noel)&&hab(st.id).dispo).sort((a,b)=>(b.noel?1:0)-(a.noel?1:0));
+    /* Pendant l'offre, le premier bon de Noel illustre est pre-choisi. */
+    if(noel && !stylesNoelVus){ stylesNoelVus=true; if(styleChoisi===MBS_BON.STYLE_DEFAUT) styleChoisi=(liste.find(st=>st.decor&&st.noel)||liste[0]).id; }
     if(!liste.some(st=>st.id===styleChoisi)) styleChoisi=MBS_BON.STYLE_DEFAUT;
-    z.innerHTML=liste.map(function(st){
-      return '<button type="button" class="gstyle'+(st.id===styleChoisi?' on':'')+'"'
-        +' data-s="'+st.id+'" title="'+st.nom+'" aria-label="'+st.nom+'"'
-        +' style="background:'+st.fond+'">'
-        +'<span class="gstyle-a" style="background:'+st.accent+'"></span></button>';
-    }).join('');
+    /* Les bons illustres et les bons avec photos (30/11/2026) se choisissent
+       sur une vignette, le bon lui-meme en petit : une pastille de couleur
+       ne dirait rien d'un dessin. Les habillages unis gardent leur pastille. */
+    const bouton=function(st){
+      const h=hab(st.id);
+      return '<button type="button" class="gstyle'+(st.decor?' gstyle-img':'')+(st.id===styleChoisi?' on':'')+'"'
+        +' data-s="'+st.id+'" title="'+h.nom+'" aria-label="'+h.nom+'"'
+        +' style="background:'+h.fond+'">'
+        +(st.decor?'<canvas></canvas>':'<span class="gstyle-a" style="background:'+st.accent+'"></span>')+'</button>';
+    };
+    const dessines=liste.filter(st=>st.decor), unis=liste.filter(st=>!st.decor);
+    z.innerHTML=(dessines.length?'<div class="gstyles gstyles-img">'+dessines.map(bouton).join('')+'</div>':'')
+      +'<div class="gstyles">'+unis.map(bouton).join('')+'</div>';
+    const nommer=function(){ const n=document.getElementById('gStyleNom'); if(n) n.textContent='Habillage choisi : '+hab(styleChoisi).nom; };
+    nommer();
     z.querySelectorAll('.gstyle').forEach(function(b){
       b.addEventListener('click',function(){
         styleChoisi=b.dataset.s;
-        renderStyles(offre);
+        z.querySelectorAll('.gstyle').forEach(function(x){ x.classList.toggle('on', x===b); });
+        nommer();
         dessinerApercu(offre);
       });
+    });
+    /* Les vignettes : le vrai dessin du bon, en petit. Un bon avec photos
+       attend ses photos (leur petite copie, "vignette") ; un echec laisse la
+       couleur de fond, sans gener. */
+    z.querySelectorAll('.gstyle-img').forEach(function(b){
+      const d=Object.assign(donneesApercu(offre, b.dataset.s), { vignette:true }), cv=b.querySelector('canvas');
+      MBS_BON.pretesPourDessiner(d).then(function(){ try{ MBS_BON.dessiner(cv, d, 0.1); }catch(e){} }).catch(function(){});
     });
   }
 
@@ -2088,23 +2140,32 @@ setTimeout(()=>{
     apercuTimer = setTimeout(function(){ dessinerApercu(offre); }, 220);
   }
 
-  function dessinerApercu(offre){
-    if(!apercuPret || !apercuCanvas) return;
+  /* Ce que montre l'apercu (et les vignettes, avec un autre habillage). */
+  function donneesApercu(offre, style){
     const lire = function(id){ const e = document.getElementById(id); return e ? e.value.trim() : ''; };
     const exp = new Date(Date.now() + 18*30*86400000);
-    try{
-      MBS_BON.dessiner(apercuCanvas, {
-        style: styleChoisi,
-        /* Meme libelle que le vrai bon (mbs-gift). */
-        formule: offre.nom,
-        seance: offre.duo ? 'duo' : state.type,
-        // tant que les champs sont vides, on montre un exemple plutot qu'un blanc
-        pour: lire('gPour') || 'Camille',
-        message: lire('gMot') || 'Félicitations, profitez bien de ce moment !',
-        code: 'EXEMPL',
-        expire: exp.toISOString().slice(0,10)
-      });
-    }catch(e){}
+    return {
+      style: style || styleChoisi,
+      /* Meme libelle que le vrai bon (mbs-gift). */
+      formule: offre.nom,
+      seance: offre.duo ? 'duo' : state.type,
+      // tant que les champs sont vides, on montre un exemple plutot qu'un blanc
+      pour: lire('gPour') || 'Camille',
+      message: lire('gMot') || 'Félicitations, profitez bien de ce moment !',
+      code: 'EXEMPL',
+      expire: exp.toISOString().slice(0,10)
+    };
+  }
+  function dessinerApercu(offre){
+    if(!apercuPret || !apercuCanvas) return;
+    const d = donneesApercu(offre);
+    const tracer = function(){ try{ MBS_BON.dessiner(apercuCanvas, d); }catch(e){} };
+    /* Un bon avec photos se dessine une fois ses photos arrivees (elles ne
+       se chargent qu'a ce moment-la) ; si l'acheteuse a change d'habillage
+       entre-temps, on ne dessine pas par-dessus son nouveau choix. */
+    if(MBS_BON.photosManquantes && MBS_BON.photosManquantes(d)){
+      MBS_BON.pretesPourDessiner(d).then(function(){ if(d.style===styleChoisi) tracer(); }).catch(function(){});
+    } else tracer();
   }
 
   // retour de Stripe apres l'achat : on renvoie vers la page du bon imprimable
