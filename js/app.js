@@ -1055,6 +1055,9 @@ const bookBody=document.getElementById('bookBody');
 /* echappement : ces valeurs (code saisi, messages) partent dans du innerHTML */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 let bookState=null;
+/* Le code porte par l'adresse (?code=K7M4PQ), quand la cliente arrive par un
+   lien de reservation deja payee : voir lienCode, plus bas. */
+let codeDuLien='';
 /* mode consultation : on montre les creneaux libres, sans permettre de reserver */
 let bookViewOnly=false;
 
@@ -1121,7 +1124,8 @@ function fermerAuFond(fond,fermer){
    La formule est fixee par le bon : la personne ne choisit que sa date. */
 function openBookingBon(){
   bookViewOnly=false;
-  bookState={type:'grossesse',total:0,acompte:0,date:null,time:null,days:null,remise:0,coupon:'',kind:'cadeau',giftOnly:true,giftFormule:''};
+  /* Venue par un lien : son code est deja dans la case, si elle rouvre la fenetre. */
+  bookState={type:'grossesse',total:0,acompte:0,date:null,time:null,days:null,remise:0,coupon:codeDuLien,kind:'cadeau',giftOnly:true,giftFormule:''};
   bookModal.classList.add('show');
   document.body.style.overflow='hidden';
   renderBonCode();
@@ -1164,12 +1168,17 @@ function renderBonCode(msg,err){
   document.getElementById('bonCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();validerBon();}});
 }
 
-async function validerBon(){
+/* codeDirect : le code d'un lien (?code=), verifie sans passer par la case.
+   Appelee par le bouton, la fonction recoit l'evenement du clic : seul un
+   texte compte. */
+async function validerBon(codeDirect){
+  const direct=typeof codeDirect==='string';
   const inp=document.getElementById('bonCode');
   const btn=document.getElementById('bonGo');
-  const code=(inp.value||'').trim();
+  const code=(direct?codeDirect:(inp.value||'')).trim();
   if(!code){ renderBonCode('', 'Entrez votre code.'); return; }
-  btn.disabled=true; btn.textContent='Vérification...';
+  if(direct) bookBody.innerHTML='<div class="book-info">Vérification de votre lien...</div>';
+  else { btn.disabled=true; btn.textContent='Vérification...'; }
   try{
     const r=await fetch(CRM_API+'/mbs-gift-view?code='+encodeURIComponent(code),{cache:'no-store'});
     const j=await r.json();
@@ -1269,7 +1278,7 @@ function renderBookStep1(){
   const noteDim=dimChoisi
     ? '<p class="book-dim on"><b>Séance un dimanche : supplément de '+supDim+' €.</b> '
       +(bookState.giftOnly
-        ? (bookState.estResa?'Votre séance reste réglée dans votre pack ; ':'Votre séance reste réglée par votre bon ; ')+'seul ce supplément se règle en ligne pour confirmer.'
+        ? (bookState.estResa?'Votre séance est déjà réglée ; ':'Votre séance reste réglée par votre bon ; ')+'seul ce supplément se règle en ligne pour confirmer.'
         : 'Il se règle avec le solde, le jour de la séance : l\'acompte ne change pas.')+'</p>'
     : moisDim
     ? '<p class="book-dim"><span class="book-dim-pt"></span>En décembre, j\'ouvre exceptionnellement le studio le dimanche : <b>supplément de '+supDim+' €</b> pour une séance ce jour-là.</p>'
@@ -1289,7 +1298,8 @@ function renderBookStep1(){
     ? '<div class="book-head"><span class="book-eyebrow">Mes disponibilités</span><h3>Les créneaux encore libres</h3>'
       +'<p class="book-recap">Repérez la date qui vous convient, puis choisissez votre formule pour réserver.</p></div>'
     : bookState.giftOnly
-    ? '<div class="book-head"><span class="book-eyebrow">'+(bookState.estResa?'Votre seconde séance':'Votre bon cadeau')+'</span><h3>Choisissez votre créneau</h3>'
+    /* Un code de reservation : la seconde seance d'un pack, ou toute seance deja reglee (lien cree par Matt). */
+    ? '<div class="book-head"><span class="book-eyebrow">'+(bookState.estResa?'Votre séance':'Votre bon cadeau')+'</span><h3>Choisissez votre créneau</h3>'
       +'<p class="book-recap">'+bookTypeLabel(bookState.type)
       +(bookState.giftFormule?' · formule '+bookState.giftFormule:'')
       +' <span>Séance déjà réglée</span></p></div>'
@@ -1339,7 +1349,7 @@ function renderBookStep2(){
     ? '<div class="promo-fixe">Mini-shoot de 45 minutes, 5 photos retouchées (les photos brutes ne sont pas comprises). Déjà à prix de Noël : il ne se cumule pas avec un code ou un bon.</div>'
       +(bookState.type==='naissance'?'<p class="mini-note">'+NOTE_MINI_NAISSANCE+'</p>':'')
     : bookState.giftOnly
-    ? '<div class="promo-fixe">Bon cadeau <b>'+esc(bookState.coupon)+'</b> appliqué'
+    ? '<div class="promo-fixe">'+(bookState.estResa?'Code':'Bon cadeau')+' <b>'+esc(bookState.coupon)+'</b> appliqué'
       +(bookState.giftFormule?' · formule '+esc(bookState.giftFormule):'')+'</div>'
     : '<div class="field promo-field"><label for="bPromo">Code de réduction ou bon cadeau <span class="opt">(facultatif)</span></label>'
       +'<div class="promo-row"><input id="bPromo" type="text" autocomplete="off" placeholder="Ex : ABCD-1234" value="'+(bookState.coupon||'')+'">'
@@ -1360,12 +1370,12 @@ function renderBookStep2(){
     // n'a pas a decouvrir le prix de son cadeau
     +(bookState.giftOnly&&sup
       ?'<div class="book-sum"><div class="book-sum-l"><span>Supplément dimanche, à régler maintenant</span><b>'+euro(sup)+'</b></div>'
-       +'<div class="book-sum-note">'+(bookState.estResa?'Votre séance est déjà réglée dans votre pack':'Votre séance est déjà réglée par le bon cadeau')
+       +'<div class="book-sum-note">'+(bookState.estResa?'Votre séance est déjà réglée':'Votre séance est déjà réglée par le bon cadeau')
        +' : seul le supplément du dimanche se règle maintenant, en ligne. Rien à payer le jour J.</div></div>'
       :bookState.giftOnly
       ?'<div class="book-sum"><div class="book-sum-l"><span>À régler maintenant</span><b>0 €</b></div>'
        +'<div class="book-sum-note">'+(bookState.estResa
-           ?'Votre séance est déjà réglée dans votre pack. Rien à payer, ni maintenant, ni le jour J.'
+           ?'Votre séance est déjà réglée. Rien à payer, ni maintenant, ni le jour J.'
            :'Votre séance est déjà réglée par le bon cadeau. Rien à payer, ni maintenant, ni le jour J.')+'</div></div>'
       :'<div class="book-sum"><div class="book-sum-l"><span>Total de la séance</span><b>'+euro(bookState.total)+'</b></div>'
        +(sup?'<div class="book-sum-l"><span>Supplément dimanche</span><b>+ '+euro(sup)+'</b></div>':'')
@@ -1472,10 +1482,13 @@ async function submitBooking(){
 
 /* Ecran de confirmation quand le bon cadeau couvre tout (aucun passage par Stripe). */
 function renderBookGratuit(client){
+  /* Le code du lien a servi : on le retire de l'adresse, sinon un
+     rechargement rouvrirait la fenetre sur « déjà utilisé ». */
+  if(codeDuLien){ codeDuLien=''; try{ history.replaceState(null,'',location.pathname); }catch(e){} }
   bookBody.innerHTML=
     '<div class="book-head"><span class="book-eyebrow">C\'est confirmé</span><h3>Votre séance est réservée</h3>'
     +'<p class="book-recap">'+bookTypeLabel(bookState.type)+' <span>'+bookDateLabel(bookState.date)+' à '+hLabel(bookState.time)+'</span></p></div>'
-    +'<div class="book-sum"><div class="book-sum-l"><span>Réglé par bon cadeau</span><b>Oui</b></div>'
+    +'<div class="book-sum"><div class="book-sum-l"><span>'+(bookState.estResa?'Séance déjà réglée':'Réglé par bon cadeau')+'</span><b>Oui</b></div>'
     +'<div class="book-sum-l"><span>Reste à payer</span><b>0 €</b></div>'
     +'<div class="book-sum-note">Un email de confirmation part vers '+esc(client.email||'votre adresse')+'. À très vite au studio.</div></div>'
     +'<div class="book-actions"><button type="button" class="btn btn-coral" id="bookDone">Parfait</button></div>';
@@ -1488,6 +1501,25 @@ document.querySelectorAll('.js-reserve').forEach(b=>b.addEventListener('click',e
   const b=document.getElementById(id);
   if(b) b.addEventListener('click',openBookingBon);
 });
+
+/* LIEN DE RESERVATION DEJA PAYEE (02/12/2026, demande de Matt). Pour une
+   cliente qui a deja regle sa seance (la seconde d'un pack qu'elle n'a
+   jamais calee, un reglement fait autrement), Matt cree dans le CRM un lien
+   ?code=K7M4PQ. La fenetre s'ouvre toute seule, le code deja verifie : elle
+   n'a plus qu'a choisir sa date, sans rien payer. C'est le meme chemin que
+   le code tape a la main (validerBon) : le serveur seul dit ce que vaut le
+   code, et un lien vers un bon cadeau marche de la meme facon. L'adresse ne
+   porte aucune donnee personnelle. Pas au retour de Stripe (supplement d'un
+   dimanche de decembre) : la reservation est deja faite. */
+(function lienCode(){
+  let c='';
+  try{ c=decodeURIComponent(paramRetour('code')); }catch(e){}
+  c=c.replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
+  if(!c || paramRetour('reservation') || paramRetour('cadeau')) return;
+  codeDuLien=c;
+  openBookingBon();
+  validerBon(c);
+})();
 
 /* Menu "Bon cadeau" : on descend vers les formules et on signale brievement
    le bouton, sinon on arrive sur le configurateur sans savoir quoi y faire.
