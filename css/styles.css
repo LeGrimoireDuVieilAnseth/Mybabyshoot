@@ -84,10 +84,10 @@ html:not([data-noel]) header .burger span{background:var(--ink)}
   var(--cream)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
 /* Matt la Photo (04/12/2026) : une pastille discrete, sa photo ronde, une phrase, ses deux reseaux. « La bulle juste
-   en dessous du logo » : elle est sortie de la grille et prend la marge de l'en-tete (34 px, 18 px sur telephone),
-   le haut de page a remonte (150 > 84 px, 120 > 72 px sur telephone) pour qu'elle colle au logo. */
+   en dessous du logo » : elle est sortie de la grille, juste sous l'en-tete, et le haut de page a remonte
+   (150 > 84 px, 120 > 72 px sur telephone). « En vrai centre la bulle » (meme jour) : centree sur la largeur. */
 .mlp{position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:fit-content;
-  max-width:calc(100% - 68px);margin:0 34px 30px;
+  max-width:calc(100% - 68px);margin:0 auto 30px;
   background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 6px;box-shadow:var(--shadow-soft)}
 .mlp-photo{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;display:block}
 .mlp-txt{margin:0;font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
@@ -553,7 +553,7 @@ footer a:hover{color:var(--coral)}
   .incl-grid{grid-template-columns:1fr}.incl{flex-direction:row;align-items:center}
   .philo{padding:34px 0 40px}.gallery{padding-top:40px}.philo .head{margin-bottom:20px}
   .hero{padding:72px 0 50px}
-  .mlp{max-width:calc(100% - 36px);margin:0 18px 22px}
+  .mlp{max-width:calc(100% - 36px);margin:0 auto 22px}
   .choice-row{grid-template-columns:1fr}
   .packs-grid,.fgrid,.frow{grid-template-columns:1fr}
   .howto{grid-template-columns:1fr;gap:16px}
