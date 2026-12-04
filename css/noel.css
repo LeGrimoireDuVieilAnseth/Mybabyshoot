@@ -113,6 +113,15 @@ html[data-noel] .hero::after{content:"";position:absolute;left:0;right:0;bottom:
   url(../images/noel/maison.svg) left max(16px,calc(50% - 594px)) bottom 22px/auto 150px no-repeat,
   url(../images/noel/sol.svg) center bottom/100% 72px no-repeat}
 html[data-noel] .hero-badge{border-color:var(--gold)}
+/* Matt la Photo (04/12/2026) : la meme pastille, en verre sur la nuit verte, juste sous la guirlande qui pend
+   du bandeau rouge (d'ou un haut de page un peu plus grand qu'hors Noel). */
+html[data-noel] .hero{padding-top:114px}
+html[data-noel] .mlp{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);box-shadow:0 12px 26px -16px rgba(0,0,0,.6)}
+html[data-noel] .mlp-photo{box-shadow:0 0 0 2px var(--noel-or)}
+html[data-noel] .mlp-txt{color:rgba(255,249,241,.84)}
+html[data-noel] .mlp-txt b{color:#fff}
+html[data-noel] .mlp-res a{background:rgba(255,255,255,.14);color:#fff}
+html[data-noel] .mlp-res a:hover{background:var(--noel-or);color:#3B2A08}
 html[data-noel] .hero h1{color:#fff}
 html[data-noel] .hero h1 .ser{color:var(--noel-or)}
 html[data-noel] .hero-promesse{background:rgba(255,255,255,.08);border-left-color:var(--noel-or)}
@@ -307,7 +316,7 @@ html[data-noel] .book-modal-inner{background:var(--noel-rayure) top/100% 6px no-
   html[data-noel] .hero::after{height:200px}
 }
 @media(max-width:560px){
-  html[data-noel] .hero{padding-bottom:150px}
+  html[data-noel] .hero{padding-top:94px;padding-bottom:150px}
   html[data-noel] .hero::after{height:150px;background:
     url(../images/noel/sapin.svg) right 10px bottom 18px/auto 112px no-repeat,
     url(../images/noel/cadeaux.svg) right 94px bottom 16px/auto 34px no-repeat,
