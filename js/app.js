@@ -120,11 +120,24 @@ function offreMiniActive(){ return false; }
    en ligne pour confirmer. C'est la date de la SEANCE qui compte, pas
    l'habillage de Noel : le serveur donne ces dimanches dans ses creneaux.
    A GARDER IDENTIQUE a DIMANCHES_DECEMBRE dans netlify/mbs-lib.mjs : le
-   serveur refuse un ecran qui n'annonce pas le supplement. */
+   serveur refuse un ecran qui n'annonce pas le supplement.
+   SUPPLEMENT RETIRE le 09/12/2026 (Matt) : les dimanches restent ouverts, sans supplement, et une annonce le dit
+   en haut du site (dimAnnonce). */
 const DIMANCHES_DECEMBRE = {
   dates:['2026-12-06','2026-12-13','2026-12-20','2026-12-27'],
-  supplement:50
+  supplement:0
 };
+/* Les dimanches encore a venir (09/12/2026) : les annonces ne parlent que d'eux, et se cachent apres le dernier. */
+function dimanchesAVenir(){
+  const d=new Date();
+  const auj=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return DIMANCHES_DECEMBRE.dates.filter(x=>x>=auj);
+}
+/* « Les dimanches 13, 20 et 27 décembre », ou « Le dimanche 27 décembre » quand il n'en reste qu'un */
+function texteDimanches(liste){
+  const j=liste.map(x=>String(+x.slice(8)));
+  return j.length>1 ? 'Les dimanches '+j.slice(0,-1).join(', ')+' et '+j[j.length-1]+' décembre' : 'Le dimanche '+j[0]+' décembre';
+}
 /* Le supplement de la date choisie : 50 euros un dimanche de decembre, rien sinon, rien pour le mini-shoot. */
 function supplementDimanche(date, section){
   return section!=='mini' && DIMANCHES_DECEMBRE.dates.indexOf(String(date||''))>=0 ? DIMANCHES_DECEMBRE.supplement : 0;
@@ -1265,8 +1278,8 @@ function renderBookStep1(){
   for(let d=1;d<=nbDays;d++){
     const ds=y+'-'+bookPad(m)+'-'+bookPad(d);
     const ok=!!avail[ds], sel=ds===bookState.date;
-    /* un dimanche de decembre ouvert : petit point sous le chiffre (le supplement est explique sous le calendrier) */
-    const dim=ok&&supplementDimanche(ds,bookState.section)>0;
+    /* un dimanche de decembre ouvert : petit point sous le chiffre (explique sous le calendrier) */
+    const dim=ok&&bookState.section!=='mini'&&DIMANCHES_DECEMBRE.dates.indexOf(ds)>=0;
     cells+='<button type="button" class="book-cell'+(ok?'':' off')+(sel?' active':'')+(dim?' dim':'')+'"'+(ok?' data-date="'+ds+'"':' disabled')+'>'+d+'</button>';
   }
   const prevOff=ym<=firstMonth?' disabled':'', nextOff=ym>=lastMonth?' disabled':'';
@@ -1274,8 +1287,13 @@ function renderBookStep1(){
      fois le dimanche choisi. Jamais pour le mini-shoot, qui n'a pas de supplement. */
   const supDim=DIMANCHES_DECEMBRE.supplement;
   const moisDim=bookState.section!=='mini' && DIMANCHES_DECEMBRE.dates.some(x=>x.slice(0,7)===ym && avail[x]);
-  const dimChoisi=supplementDimanche(bookState.date,bookState.section)>0 && !!avail[bookState.date];
-  const noteDim=dimChoisi
+  const dimChoisi=bookState.section!=='mini' && DIMANCHES_DECEMBRE.dates.indexOf(bookState.date)>=0 && !!avail[bookState.date];
+  /* sans supplement (09/12/2026) : on le dit, c'est un argument */
+  const noteDim=(dimChoisi&&!supDim)
+    ? '<p class="book-dim on"><b>Séance un dimanche, sans supplément.</b> J\'ouvre exceptionnellement le studio le dimanche en décembre.</p>'
+    : (moisDim&&!supDim)
+    ? '<p class="book-dim"><span class="book-dim-pt"></span>En décembre, j\'ouvre exceptionnellement le studio le dimanche, <b>sans supplément</b>.</p>'
+    : dimChoisi
     ? '<p class="book-dim on"><b>Séance un dimanche : supplément de '+supDim+' €.</b> '
       +(bookState.giftOnly
         ? (bookState.estResa?'Votre séance est déjà réglée ; ':'Votre séance reste réglée par votre bon ; ')+'seul ce supplément se règle en ligne pour confirmer.'
@@ -1707,14 +1725,16 @@ chargerDispoNote();
   const sendBtn=document.getElementById('chatSend');
   if(!fab||!panel) return;
 
-  const HELLO="Bonjour ! Je suis l'assistant du studio. Comment vous appelez-vous ? Ensuite, posez-moi toutes vos questions : tarifs, déroulement des séances, conseils grossesse ou naissance.";
+  // 09/12/2026 (Matt) : on ne demande plus le nom d'office, il y a la case facultative du rappel
+  const HELLO="Bonjour ! Je suis l'assistant du studio. Posez-moi toutes vos questions : tarifs, déroulement des séances, conseils grossesse ou naissance.";
   const MAX_AGE=30*24*3600*1000; // on oublie la conversation au bout de 30 jours
-  let hist=[], convId=null;
+  let hist=[], convId=null, ident={nom:'',tel:'',rappel:false};
   try{
     const saved=JSON.parse(localStorage.getItem('mbsChat')||'null');
     if(saved&&saved.t&&(Date.now()-saved.t)<MAX_AGE){
       hist=Array.isArray(saved.hist)?saved.hist:[];
       convId=saved.convId||null;
+      if(saved.ident) ident={nom:String(saved.ident.nom||''),tel:String(saved.ident.tel||''),rappel:!!saved.ident.rappel};
     }else{
       localStorage.removeItem('mbsChat');
     }
@@ -1723,16 +1743,98 @@ chargerDispoNote();
 
   function save(){
     try{
-      localStorage.setItem('mbsChat',JSON.stringify({t:Date.now(),convId,hist:hist.slice(-30)}));
+      localStorage.setItem('mbsChat',JSON.stringify({t:Date.now(),convId,hist:hist.slice(-30),ident}));
     }catch(e){}
   }
   function reset(){
-    hist=[]; convId=null; stopPoll();
+    hist=[]; convId=null; ident={nom:'',tel:'',rappel:false}; stopPoll();
     try{ localStorage.removeItem('mbsChat'); }catch(e){}
-    paint();
+    paint(); paintRappel();
+  }
+
+  /* LA CASE DU RAPPEL (09/12/2026, demande de Matt) : nom et telephone facultatifs, seulement pour etre
+     rappele. Remplis, ils partent avec chaque message ; « Rappelez-moi » previent Matt tout de suite. */
+  const rForm=document.getElementById('chatRappelForm');
+  const rTexte=rForm?rForm.querySelector('.chat-rappel-t'):null;
+  const TEXTE_RAPPEL=rTexte?rTexte.textContent:'';
+  const nomIn=document.getElementById('chatNom');
+  const telIn=document.getElementById('chatTel');
+  const rBtn=document.getElementById('chatRappelBtn');
+  const rOk=document.getElementById('chatRappelOk');
+  const chiffres=s=>String(s||'').replace(/\D/g,'').length;
+  function paintRappel(){
+    if(!rForm) return;
+    nomIn.value=ident.nom; telIn.value=ident.tel;
+    telIn.classList.remove('err');
+    if(rTexte){ rTexte.textContent=TEXTE_RAPPEL; rTexte.classList.remove('err'); }
+    rForm.hidden=ident.rappel; rOk.hidden=!ident.rappel;
+    if(ident.rappel) document.getElementById('chatRappelOkT').textContent='Demande de rappel envoyée à Matt ('+ident.tel+').';
+  }
+  function visiteur(){
+    const v={};
+    if(ident.nom.trim()) v.nom=ident.nom.trim().slice(0,60);
+    if(ident.tel.trim()) v.tel=ident.tel.trim().slice(0,25);
+    return (v.nom||v.tel)?v:null;
+  }
+  if(rForm){
+    nomIn.addEventListener('input',()=>{ ident.nom=nomIn.value; save(); });
+    telIn.addEventListener('input',()=>{ ident.tel=telIn.value; telIn.classList.remove('err'); save(); });
+    document.getElementById('chatRappel').addEventListener('submit',e=>{
+      e.preventDefault();
+      if(busy) return;
+      ident.nom=nomIn.value; ident.tel=telIn.value;
+      if(chiffres(ident.tel)<8){
+        telIn.classList.add('err');
+        if(rTexte){ rTexte.textContent='Indiquez votre numéro de téléphone pour que Matt puisse vous rappeler.'; rTexte.classList.add('err'); }
+        telIn.focus();
+        return;
+      }
+      send('Je souhaite être rappelé(e).',true);
+    });
+    document.getElementById('chatRappelMod').addEventListener('click',()=>{
+      ident.rappel=false; save(); paintRappel(); telIn.focus();
+    });
   }
   const QUI={user:'Vous',assistant:'Assistant Mybabyshoot',matt:'Matt de Mybabyshoot'};
-  function bubble(role,text,wait){
+
+  /* LES BOUTONS DE L'ASSISTANT (09/12/2026, demande de Matt : « rediriger la personne suivant la
+     demande »). Le serveur ne renvoie qu'un nom de destination de cette liste, jamais une adresse.
+     utiliser_bon (un bon cadeau) et utiliser_code (code de reservation, bouton a part demande par Matt) :
+     la fenetre « J'ai un bon cadeau ou un code » s'ouvre avec le code deja entre et
+     verifie, comme le lien ?code= (validerBon : le serveur seul dit ce que vaut le code). */
+  const allerA=id=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
+  const avecCode=b=>{ openBookingBon(); if(b.code){ bookState.coupon=b.code; validerBon(b.code); } };
+  const ALLER={
+    utiliser_bon:{t:'Utiliser mon bon cadeau',tc:c=>'Utiliser mon bon cadeau '+c,f:avecCode},
+    utiliser_code:{t:'Entrer mon code et choisir ma date',tc:c=>'Utiliser mon code '+c+' et choisir ma date',f:avecCode},
+    reserver:{t:'Réserver ma date',f:()=>openBooking()},
+    offrir_bon:{t:'Offrir un bon cadeau',f:()=>{ const g=document.getElementById('giftOpen'); if(g) g.click(); }},
+    tarifs:{t:'Voir les formules et les prix',f:()=>allerA('tarifs')},
+    galerie:{t:'Voir la galerie photo',f:()=>allerA('galerie')},
+    avis:{t:'Lire les avis',f:()=>allerA('avis')},
+    itineraire:{t:'Itinéraire vers le studio',lien:'https://www.google.com/maps/dir/?api=1&destination=16+chemin+du+Buisset+69350+La+Mulati%C3%A8re'},
+    appeler:{t:'Appeler Matt',lien:'tel:0647765417'},
+    /* a la place du formulaire de contact (Matt, 09/12/2026) : le meme lien que les boutons WhatsApp du site */
+    whatsapp:{t:'Écrire à Matt sur WhatsApp',lien:'https://wa.me/33647765417?text=Bonjour%20Matteo%2C%20je%20vous%20ecris%20depuis%20votre%20site.%20',wa:true}
+  };
+  function boutonAller(b){
+    const a=b&&ALLER[b.d];
+    if(!a) return null;
+    const code=b.code?String(b.code).replace(/[^A-Za-z0-9-]/g,'').slice(0,20):'';
+    const el=document.createElement(a.lien?'a':'button');
+    // js-wa : compte dans les clics WhatsApp du site, comme les autres boutons WhatsApp
+    el.className='chat-go'+(a.wa?' chat-go-wa js-wa':'');
+    if(a.lien){ el.href=a.lien; if(a.lien.indexOf('http')===0){ el.target='_blank'; el.rel='noopener'; } }
+    else{ el.type='button'; el.addEventListener('click',()=>{ closeChat(); a.f({code}); }); }
+    if(a.wa){
+      // le logo WhatsApp des boutons du site, repris tel quel
+      const logo=document.querySelector('.hero-bulle-wa svg, .btn-wa svg');
+      if(logo) el.appendChild(logo.cloneNode(true));
+    }
+    el.appendChild(document.createTextNode((a.tc&&code)?a.tc(code):a.t));
+    return el;
+  }
+  function bubble(role,text,wait,bouton){
     const cls=role==='user'?'moi':(role==='matt'?'matt':'ia');
     const d=document.createElement('div');
     d.className='chat-b '+cls+(wait?' wait':'');
@@ -1742,6 +1844,8 @@ chargerDispoNote();
     const p=document.createElement('div');
     p.textContent=text;
     d.appendChild(w); d.appendChild(p);
+    const go=role==='assistant'?boutonAller(bouton):null;
+    if(go) d.appendChild(go);
     msgsEl.appendChild(d);
     msgsEl.scrollTop=msgsEl.scrollHeight;
     return d;
@@ -1749,9 +1853,9 @@ chargerDispoNote();
   function paint(){
     msgsEl.innerHTML='';
     bubble('assistant',HELLO);
-    hist.forEach(m=>bubble(m.role,m.content));
+    hist.forEach(m=>bubble(m.role,m.content,false,m.bouton));
   }
-  function openChat(){ panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); paint(); startPoll(); setTimeout(()=>input.focus(),120); }
+  function openChat(){ panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); paint(); paintRappel(); startPoll(); setTimeout(()=>input.focus(),120); }
   function closeChat(){ panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); stopPoll(); }
 
   /* Matt peut reprendre la main depuis son CRM : on va chercher ses reponses */
@@ -1785,39 +1889,46 @@ chargerDispoNote();
     if(!hist.length||confirm('Effacer cette conversation et repartir de zéro ?')) reset();
   });
 
-  async function send(){
-    const text=input.value.trim();
+  /* texteImpose et rappel : le bouton « Rappelez-moi » envoie lui-meme son message */
+  async function send(texteImpose,rappel){
+    const text=(typeof texteImpose==='string'?texteImpose:input.value).trim();
     if(!text||busy) return;
-    input.value='';
+    if(typeof texteImpose!=='string') input.value='';
     hist.push({role:'user',content:text}); save();
     bubble('user',text);
-    busy=true; sendBtn.disabled=true;
+    busy=true; sendBtn.disabled=true; if(rBtn) rBtn.disabled=true;
     const waitB=bubble('assistant','L\'assistant écrit...',true);
     try{
+      const corps={convId,message:text,
+        history:hist.slice(0,-1).slice(-12).map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}))};
+      const v=visiteur();
+      if(v) corps.visiteur=v;
+      if(rappel===true) corps.rappel=true;
       const r=await fetch(CRM_API+'/mbs-chat',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({convId,message:text,
-          history:hist.slice(0,-1).slice(-12).map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}))})
+        body:JSON.stringify(corps)
       });
       const j=await r.json();
       waitB.remove();
       if(j&&j.convId){ convId=j.convId; save(); startPoll(); }
+      if(rappel===true&&j&&j.ok){ ident.rappel=true; save(); paintRappel(); }
       if(j&&j.manual){
         // Matt a repris la main : pas de reponse automatique
         bubble('assistant',"Message transmis à Matt. Restez sur cette fenêtre, il vous répond ici même.",true);
       }else{
-        const reply=(j&&j.reply)?j.reply:"Je n'arrive pas à répondre pour le moment. Appelez Matt au 06 47 76 54 17 !";
-        hist.push({role:'assistant',content:reply}); save();
-        bubble('assistant',reply);
+        const reply=(j&&j.reply)?j.reply:"Je n'arrive pas à répondre pour le moment. Écrivez à Matt sur WhatsApp, ou appelez-le au 06 47 76 54 17 !";
+        const bouton=(j&&j.bouton&&ALLER[j.bouton.d])?{d:j.bouton.d,code:j.bouton.code||''}:((j&&j.reply)?null:{d:'whatsapp'});
+        hist.push(bouton?{role:'assistant',content:reply,bouton}:{role:'assistant',content:reply}); save();
+        bubble('assistant',reply,false,bouton);
       }
     }catch(e){
       waitB.remove();
-      bubble('assistant',"Petit souci de connexion. Réessayez, ou appelez Matt au 06 47 76 54 17.");
+      bubble('assistant',"Petit souci de connexion. Réessayez, ou écrivez à Matt sur WhatsApp.",false,{d:'whatsapp'});
     }
-    busy=false; sendBtn.disabled=false; input.focus();
+    busy=false; sendBtn.disabled=false; if(rBtn) rBtn.disabled=false; input.focus();
   }
-  sendBtn.addEventListener('click',send);
+  sendBtn.addEventListener('click',()=>send());
   input.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
 })();
 
@@ -1886,6 +1997,14 @@ function voirDimanches(){
   bookState.dimanches=true;   // loadAvailability choisit alors le premier dimanche libre
 }
 document.querySelectorAll('.js-dimanches').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); voirDimanches(); }));
+/* L'annonce des dimanches sans supplement (09/12/2026) : seulement les dimanches a venir, et plus rien apres le
+   dernier. Les textes [data-dimanches] (annonce et encadre de Noel) prennent les memes dates. */
+(function annonceDimanches(){
+  const liste=dimanchesAVenir();
+  if(liste.length) document.querySelectorAll('[data-dimanches]').forEach(el=>{ el.textContent=texteDimanches(liste); });
+  const a=document.getElementById('dimAnnonce');
+  if(a) a.hidden=!liste.length;
+})();
 /* Le bouton « Voir les dates de décembre » du decor de Noel (23/11/2026) : le calendrier des disponibilites, ouvert
    sur decembre, premier jour libre de la periode du decor. */
 function voirDecor(){

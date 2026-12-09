@@ -123,7 +123,9 @@ const heure = t => t.replace(":", "h");
 /* Les dimanches de decembre (demande de Matt, 13/11/2026) : ouverts aux seances habituelles avec un supplement de
    60 euros, regle avec le solde le jour de la seance (l'acompte convenu ne change pas). A GARDER IDENTIQUE a
    DIMANCHES_DECEMBRE dans netlify/mbs-lib.mjs (le serveur l'ajoute au total) et dans js/app.js. */
-const DIMANCHES = { dates: ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"], supplement: 50 };
+/* SUPPLEMENT RETIRE le 09/12/2026 (Matt) : les dimanches restent ouverts, sans supplement. */
+const DIMANCHES = { dates: ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"], supplement: 0 };
+const dimOuvert = iso => DIMANCHES.dates.includes(String(iso || ""));
 const supDim = iso => DIMANCHES.dates.includes(String(iso || "")) ? DIMANCHES.supplement : 0;
 
 let L = null;                // le lien : seance, formule, montants
@@ -212,10 +214,14 @@ function dessinerCal(){
   for(let i = 0; i < debut; i++) cases += '<span class="jour vide"></span>';
   for(let d = 1; d <= nb; d++){
     const iso = y + "-" + pad(m) + "-" + pad(d), libre = !!libres[iso];
-    cases += '<button type="button" class="jour' + (libre ? "" : " off") + (iso === R.date ? " on" : "") + (libre && supDim(iso) ? " dim" : "") + '"' + (libre ? ' data-d="' + iso + '"' : " disabled") + '>' + d + '</button>';
+    cases += '<button type="button" class="jour' + (libre ? "" : " off") + (iso === R.date ? " on" : "") + (libre && dimOuvert(iso) ? " dim" : "") + '"' + (libre ? ' data-d="' + iso + '"' : " disabled") + '>' + d + '</button>';
   }
   /* le petit texte du dimanche : sous le calendrier de decembre, plus precis une fois le dimanche choisi */
-  const noteDim = R.date && libres[R.date] && supDim(R.date)
+  const noteDim = R.date && libres[R.date] && dimOuvert(R.date) && !DIMANCHES.supplement
+    ? '<p class="note dim"><b>Séance un dimanche, sans supplément.</b> J\'ouvre exceptionnellement le studio le dimanche en décembre.</p>'
+    : !DIMANCHES.supplement && DIMANCHES.dates.some(x => x.slice(0, 7) === R.mois && libres[x])
+    ? '<p class="note dim">En décembre, j\'ouvre exceptionnellement le studio le dimanche, <b>sans supplément</b>.</p>'
+    : R.date && libres[R.date] && supDim(R.date)
     ? '<p class="note dim"><b>Séance un dimanche : supplément de ' + eur(DIMANCHES.supplement) + '.</b> Il se règle avec le solde, le jour de la séance : l\'acompte ne change pas.</p>'
     : DIMANCHES.dates.some(x => x.slice(0, 7) === R.mois && libres[x])
     ? '<p class="note dim">En décembre, j\'ouvre exceptionnellement le studio le dimanche : <b>supplément de ' + eur(DIMANCHES.supplement) + '</b> pour une séance ce jour-là.</p>'

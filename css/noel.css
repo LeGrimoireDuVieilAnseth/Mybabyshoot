@@ -122,6 +122,10 @@ html[data-noel] .mlp-txt{color:rgba(255,249,241,.84)}
 html[data-noel] .mlp-txt b{color:#fff}
 html[data-noel] .mlp-res a{background:rgba(255,255,255,.14);color:#fff}
 html[data-noel] .mlp-res a:hover{background:var(--noel-or);color:#3B2A08}
+/* Les dimanches sans supplement (09/12/2026) : en rouge de Noel, l'or pour l'accroche */
+html[data-noel] .dim-annonce{background:linear-gradient(135deg,#D0142F,#9E0C22);box-shadow:0 16px 32px -16px rgba(0,0,0,.6)}
+html[data-noel] .dim-annonce-ic,html[data-noel] .dim-annonce-tag{color:var(--noel-or)}
+html[data-noel] .dim-annonce-go{color:#A50E25}
 html[data-noel] .hero h1{color:#fff}
 html[data-noel] .hero h1 .ser{color:var(--noel-or)}
 html[data-noel] .hero-promesse{background:rgba(255,255,255,.08);border-left-color:var(--noel-or)}
