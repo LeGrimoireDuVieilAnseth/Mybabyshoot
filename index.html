@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<!-- PRODUITS CACHES (18/12/2026, Matt attend ses exemples pour les photos) :
+     la classe « sans-produits » cache le coffret en bois, le lien et l'onglet
+     « Album et coffret ». Pour les rallumer : retirer la classe ici, mettre
+     PRODUITS_EN_VENTE a true dans mbs-panier.mjs (CRM), et retirer la balise
+     robots « noindex » de album-coffret.html. La case album reste en vente. -->
+<html lang="fr" class="sans-produits">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -125,7 +130,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=50">
+<link rel="stylesheet" href="css/styles.css?v=52">
 <link rel="stylesheet" href="css/noel.css?v=5">
 <script>
 /* Le theme retenu de la derniere visite est applique tout de suite, sinon
@@ -150,6 +155,7 @@ try{
     <a href="#avis">Avis</a>
     <a href="#galerie">Galerie</a>
     <a href="#tarifs">Tarif et réservation</a>
+    <a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a>
     <a href="#tarifs" class="js-gift-nav">Bon cadeau</a>
     <a href="#" class="btn btn-coral js-reserve">Réserver ma date</a>
   </nav>
@@ -158,7 +164,7 @@ try{
 
 <div class="mobile-nav" id="mobileNav">
   <button class="close" id="closeNav" aria-label="Fermer">&times;</button>
-  <a href="#avis">Avis</a><a href="#galerie">Galerie</a><a href="#tarifs">Tarif et réservation</a><a href="#tarifs" class="js-gift-nav">Bon cadeau</a><a href="#" class="js-reserve">Réserver</a>
+  <a href="#avis">Avis</a><a href="#galerie">Galerie</a><a href="#tarifs">Tarif et réservation</a><a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a><a href="#tarifs" class="js-gift-nav">Bon cadeau</a><a href="#" class="js-reserve">Réserver</a>
 </div>
 
 <!-- HERO -->
@@ -434,26 +440,10 @@ try{
         <div class="scard">
           <div class="scard-h"><span class="n">2</span><h3>Options</h3><span class="scard-sub">Facultatif</span></div>
 
-          <div class="ext" id="extBloc">
-            <button type="button" class="ext-h" id="extToggle" aria-pressed="false">
-              <span class="ext-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="8" r="3.4"/><path d="M12 8V3M12 8v13M4.5 8h2M17.5 8h2M6.6 2.6l1.4 1.4M16 4l1.4-1.4"/>
-                  <path d="M3 21c2.5-3 5-4.5 9-4.5s6.5 1.5 9 4.5"/></svg>
-              </span>
-              <span class="ext-t">
-                <b>Et si on sortait du studio ?</b>
-                Séance en extérieur, dans un parc, au bord d'un lac, en forêt, ou dans un lieu qui compte pour vous.
-              </span>
-              <span class="ext-sw"><span></span></span>
-            </button>
-            <div class="ext-body" id="extBody" hidden>
-              <label class="ext-lab" for="extAdresse">Où souhaitez-vous faire la séance ?</label>
-              <input id="extAdresse" type="text" autocomplete="off" placeholder="Adresse, ou juste la commune">
-              <div class="ext-sugg" id="extSugg" hidden></div>
-              <div class="ext-msg" id="extMsg">Déplacement offert jusqu'à 20 km autour du studio. Au-delà, seuls le carburant et les péages éventuels de l'aller-retour sont facturés.</div>
-            </div>
-          </div>
+          <!-- L'option « Et si on sortait du studio ? » (seance en exterieur) est
+               RETIREE le 18/12/2026 a la demande de Matt. Le code d'app.js se
+               tait tout seul sans ce bloc (extBloc absent). Pour la remettre :
+               reprendre le bloc dans l'historique git (commit 307b721). -->
 
           <div class="opt-row">
             <div class="ob"><div class="ot">Photos retouchées supplémentaires</div><div class="os">15 € la photo</div></div>
@@ -471,15 +461,32 @@ try{
                ou brillant, et « le cadre n'est pas fourni ». Les boutons
                gardent leurs data-tir-* : app.js les gere comme avant. -->
           <div class="tir-bloc" id="tirBloc">
-            <div class="tir-mur" aria-hidden="true">
-              <span class="tir-ech">À l'échelle</span>
-              <div class="tir-cadres">
+            <!-- Deux murs (18/12/2026, Matt) : les tirages verticaux au-dessus
+                 d'un buffet, et les HORIZONTAUX au-dessus d'un canape, avec
+                 une lampe et une plante. Memes tailles, meme echelle. -->
+            <div class="tir-mur" id="tirMur" data-orient="v">
+              <span class="tir-ech" aria-hidden="true">À l'échelle</span>
+              <div class="tir-cadres tir-v" aria-hidden="true">
                 <div class="tir-c" data-tc="20x30"><div class="tir-pp"><img src="images/galerie-demo/t-05.jpg" alt="" loading="lazy"></div><small>20 × 30</small></div>
                 <div class="tir-c" data-tc="30x45"><div class="tir-pp"><img src="images/galerie-demo/t-08.jpg" alt="" loading="lazy"></div><small>30 × 45</small></div>
                 <div class="tir-c" data-tc="40x60"><div class="tir-pp"><img src="images/galerie-demo/t-09.jpg" alt="" loading="lazy"></div><small>40 × 60</small></div>
               </div>
-              <div class="tir-buffet"></div>
+              <div class="tir-buffet tir-v" aria-hidden="true"></div>
+              <div class="tir-cadres tir-h" aria-hidden="true">
+                <div class="tir-c" data-tc="20x30"><div class="tir-pp"><img src="images/galerie-demo/t-06.jpg" alt="" loading="lazy"></div><small>30 × 20</small></div>
+                <div class="tir-c" data-tc="30x45"><div class="tir-pp"><img src="images/galerie-demo/t-12.jpg" alt="" loading="lazy"></div><small>45 × 30</small></div>
+                <div class="tir-c" data-tc="40x60"><div class="tir-pp"><img src="images/galerie-demo/t-11.jpg" alt="" loading="lazy"></div><small>60 × 40</small></div>
+              </div>
+              <div class="tir-salon tir-h" aria-hidden="true">
+                <span class="tir-lampe"><i></i></span>
+                <span class="tir-canape"><i></i></span>
+                <span class="tir-plante"><i></i><i></i><i></i><i></i></span>
+              </div>
             </div>
+            <div class="tir-orient" role="group" aria-label="Sens des tirages">
+                <button type="button" data-orient="v" class="on" aria-pressed="true"><span class="tir-o-ic v"></span>Verticaux</button>
+                <button type="button" data-orient="h" aria-pressed="false"><span class="tir-o-ic h"></span>Horizontaux</button>
+              </div>
             <div class="tir-tete">
               <b>Vos photos sur papier</b>
               <span>Imprimez vos plus belles photos, livrées chez vous.</span>
@@ -522,12 +529,22 @@ try{
             <div class="tir-apres"><b>Comment ça se passe ?</b> Après la séance, vous recevez votre galerie en ligne. C'est là que vous choisirez les photos à imprimer et que vous indiquerez votre adresse pour recevoir vos tirages. Envoi 5 €, offert à partir de 50 € de tirages.</div>
           </div>
 
-          <!-- Album remis en vente le 16/09/2026, a 150 EUR. -->
+          <!-- Album remis en vente le 16/09/2026, a 150 EUR ; 190 EUR depuis le 18/12/2026 (Matt). -->
           <div class="opt" data-opt="album" id="optAlbum">
             <span class="check"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></span>
-            <div class="ob"><div class="ot">Album photo imprimé</div><div class="os">Vos plus belles images réunies, imprimées et reliées</div></div>
-            <div class="op">+150 €</div>
+            <div class="ob"><div class="ot">Album photo imprimé</div><div class="os">De 25 à 50 photos, que vous choisirez dans votre galerie</div></div>
+            <div class="op">+190 €</div>
           </div>
+          <!-- Le coffret en bois (18/12/2026, Matt) : 150 EUR, 15 photos
+               13 x 18 comprises, choisies dans la galerie (1,90 EUR la photo
+               en plus, la-bas). CACHE pour l'instant (classe sans-produits). Prix : PRIX.coffret (js/app.js) et
+               PRIX_COFFRET (mbs-lib.mjs, CRM). -->
+          <div class="opt produit-vitrine" data-opt="coffret" id="optCoffret">
+            <span class="check"><svg width="13" height="13" viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></span>
+            <div class="ob"><div class="ot">Coffret en bois</div><div class="os">15 photos imprimées en 13 × 18, choisies dans votre galerie</div></div>
+            <div class="op" id="coffretPrix">+150 €</div>
+          </div>
+          <a class="opt-lien produit-vitrine" href="/album-coffret.html">Voir l'album et le coffret en photos <span aria-hidden="true">›</span></a>
         </div>
       </div>
 
@@ -673,7 +690,7 @@ try{
         </a>
       </div>
       <div><h4>Contact</h4><a href="tel:0647765417">06 47 76 54 17</a><a href="https://www.instagram.com/mybabyshoot/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@matt_la_photo" target="_blank" rel="noopener">TikTok</a></div>
-      <div><h4>Le studio</h4><a href="#tarifs">Tarif et réservation</a><a href="#" class="js-reserve">Réserver</a></div>
+      <div><h4>Le studio</h4><a href="#tarifs">Tarif et réservation</a><a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a><a href="#" class="js-reserve">Réserver</a></div>
     </div>
     <div class="fbot"><span>SIRET 807 463 443 &nbsp;·&nbsp; Mybabyshoot</span><span><a href="legal.html">CGV &nbsp;·&nbsp; Mentions légales et confidentialité</a></span></div>
   </div>
@@ -736,6 +753,6 @@ try{
 </div>
 
 <script src="js/bon.js?v=8"></script>
-<script src="js/app.js?v=71"></script>
+<script src="js/app.js?v=73"></script>
 </body>
 </html>

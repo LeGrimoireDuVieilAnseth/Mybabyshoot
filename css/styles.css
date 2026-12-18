@@ -456,6 +456,43 @@ section{padding:100px 0}
 .tir-note{margin:10px 16px 0;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
 .tir-note b{color:var(--ink)}
 .tir-bloc > .ext-msg{padding:0 16px 14px}
+/* Les tirages HORIZONTAUX (18/12/2026, Matt) : un petit salon, canape,
+   lampe et plante. Meme echelle de taille entre les trois, un peu plus
+   petite que le mur vertical (1,8 px par cm) pour tenir sur un telephone. */
+.tir-mur[data-orient="v"] .tir-h,.tir-mur[data-orient="h"] .tir-v{display:none}
+.tir-cadres.tir-h{bottom:104px;gap:14px;align-items:center}
+.tir-h .tir-c[data-tc="20x30"]{width:62px;height:44px}
+.tir-h .tir-c[data-tc="30x45"]{width:89px;height:62px}
+.tir-h .tir-c[data-tc="40x60"]{width:116px;height:80px}
+.tir-h .tir-c small{bottom:-19px}
+.tir-salon{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none;z-index:1}
+.tir-canape{position:absolute;left:50%;bottom:14px;width:236px;height:44px;margin-left:-118px}
+.tir-canape::before{content:"";position:absolute;left:10px;right:10px;top:0;height:26px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#C9B28F,#B79B74)}
+.tir-canape::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;border-radius:9px;background:linear-gradient(180deg,#B39672,#9C8060);box-shadow:0 8px 14px -8px rgba(40,26,14,.55)}
+.tir-canape i{position:absolute;left:58px;top:9px;width:30px;height:22px;border-radius:8px;background:#E9DCC5;z-index:1;box-shadow:92px 0 0 #D8C2A0}
+/* La lampe est posee sur un petit gueridon, a gauche du canape, et la
+   plante a droite : tout reste sous les cadres, rien ne les cache. */
+.tir-lampe{position:absolute;left:calc(50% - 158px);bottom:14px;width:34px;height:68px}
+.tir-lampe::before{content:"";position:absolute;left:0;bottom:0;width:34px;height:30px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,#8A6A4C,#6E523A)}
+.tir-lampe::after{content:"";position:absolute;left:16px;bottom:30px;width:2px;height:18px;background:#5E4430}
+.tir-lampe i{position:absolute;left:3px;bottom:46px;width:28px;height:22px;background:#F3E6CC;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:0 0 30px 8px rgba(255,232,180,.55)}
+.tir-plante{position:absolute;left:calc(50% + 124px);bottom:14px;width:28px;height:66px}
+.tir-plante::before{content:"";position:absolute;left:3px;bottom:0;width:22px;height:24px;border-radius:3px 3px 8px 8px;background:#E7DDD0;box-shadow:inset -4px 0 0 rgba(0,0,0,.06)}
+.tir-plante i{position:absolute;bottom:20px;left:11px;width:6px;height:44px;border-radius:50% 50% 0 0;background:#7C8B62;transform-origin:bottom center}
+.tir-plante i:nth-child(1){transform:rotate(-28deg);height:32px} .tir-plante i:nth-child(2){transform:rotate(-8deg);height:44px}
+.tir-plante i:nth-child(3){transform:rotate(12deg);height:40px;background:#8E9E72} .tir-plante i:nth-child(4){transform:rotate(30deg);height:30px}
+.tir-orient{display:flex;justify-content:center;gap:8px;padding:12px 16px 0}
+.tir-orient button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink)}
+.tir-orient button.on{border-color:var(--cta);background:var(--cta);color:#fff}
+.tir-o-ic{display:inline-block;border:2px solid currentColor;border-radius:2px}
+.tir-o-ic.v{width:10px;height:14px} .tir-o-ic.h{width:15px;height:10px}
+/* Le coffret en bois tant que son prix n'est pas fixe, et le lien vers la
+   page de l'album et du coffret (18/12/2026). */
+.opt.opt-bientot{cursor:default;opacity:.75}
+.opt.opt-bientot .check{opacity:.35}
+.opt.opt-bientot .op{font-size:13px;font-weight:800;color:var(--coral-deep);background:#FFF7E8;border:1px dashed var(--gold);border-radius:999px;padding:3px 10px}
+.opt.opt-bientot:hover{border-color:var(--line)}
+.opt-lien{display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px 4px;font-size:14px;font-weight:700;color:var(--cta);text-decoration:underline;text-underline-offset:3px}
 .tir-apres{margin:10px 16px 14px;padding:11px 13px;border-radius:12px;background:#fff;border:1px dashed var(--gold);font-size:13px;line-height:1.5;color:var(--ink-soft)}
 .tir-apres b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
 .opt-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--cream);margin-bottom:11px}
@@ -591,6 +628,9 @@ footer a:hover{color:var(--coral)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 
+/* L'onglet « Album et coffret » (18/12/2026) : un menu un peu plus serre
+   sur les petits ordinateurs, pour qu'il tienne sur une ligne. */
+@media(min-width:981px) and (max-width:1180px){ .nav{gap:18px} .nav a{font-size:14px} }
 @media(max-width:980px){
   .nav{display:none}.burger{display:block}
   .hero-grid,.config-layout,.reserve-grid{grid-template-columns:1fr;gap:40px}
@@ -996,3 +1036,7 @@ footer a:hover{color:var(--coral)}
 
 /* L'habillage de Noel est dans css/noel.css. */
 
+
+/* Album et coffret caches tant que Matt n'a pas ses exemples (18/12/2026) :
+   voir la classe « sans-produits » de la balise html d'index.html. */
+.sans-produits .produit-vitrine{display:none!important}

@@ -399,6 +399,84 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .rc-plus button{flex:none;padding:9px 14px;font-size:13.5px}
 .pied{text-align:center;font-size:13px;color:var(--ink-soft);margin:26px 0 0}
 .pied a{color:var(--cta)}
+
+/* ---------- PASSER A LA FORMULE SUPERIEURE (18/12/2026, Matt) ---------- */
+.montee{display:grid;gap:8px;margin-top:12px}
+.btn.mt{justify-content:space-between;text-align:left;background:linear-gradient(135deg,#FFF8EC,#FBEFD9);border:1.5px solid #E3CDA4;color:var(--ink);padding:12px 16px;border-radius:16px}
+.btn.mt b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:15.5px}
+.btn.mt small{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.btn.mt em{font-style:normal;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800;color:var(--cta);white-space:nowrap}
+/* la carte unique « Passez a la formule superieure » */
+.carte.monte{border:1.5px solid #E3CDA4;background:linear-gradient(180deg,#FFF8EC,#fff)}
+.monte-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#A9834D}
+.monte-k svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.monte-t{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;line-height:1.2;margin:6px 0 4px}
+.monte-s{margin:0;font-size:14px;color:var(--ink-soft)}
+.monte-l{list-style:none;padding:0;margin:8px 0 12px}
+.monte-l li{position:relative;padding-left:26px;margin-bottom:6px;font-size:14.5px;line-height:1.45}
+.monte-l li::before{content:"";position:absolute;left:2px;top:.42em;width:13px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.monte-autre{display:block;width:100%;margin-top:10px;background:none;border:0;padding:4px 0;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--cta);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.prods-l.seul{grid-template-columns:1fr}
+.case .pick.prix{width:auto;padding:0 9px;border-radius:99px;font-size:12.5px;background:rgba(35,27,25,.6)}
+.dl.verrou{background:linear-gradient(180deg,#FFFBF3,#fff);border-color:#E3CDA4}
+.dl.verrou b{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-size:17px}
+.dl.verrou b svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl.verrou p{margin:6px 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+.feuille-voile{position:fixed;inset:0;z-index:72;background:rgba(24,18,13,.62);display:flex;align-items:flex-end;justify-content:center}
+.feuille-voile[hidden]{display:none}
+.feuille{background:var(--cream);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:impMonte .28s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){.feuille-voile{align-items:center}.feuille{border-radius:22px}}
+.feuille h2{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.feuille .px{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;margin:6px 0 2px}
+.feuille ul{list-style:none;padding:0;margin:10px 0 14px}
+.feuille li{position:relative;padding-left:26px;margin-bottom:8px;font-size:14.5px}
+.feuille li::before{content:"";position:absolute;left:2px;top:.45em;width:13px;height:7px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.feuille .note{text-align:left}
+.feuille-x{float:right;width:38px;height:38px;border-radius:50%;border:0;background:#EFE3D0;font-size:21px;cursor:pointer;line-height:1}
+.ok-montee{background:#F2F8F4;border-color:#CFE6D8}
+.ok-montee b{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;color:var(--ok)}
+
+/* ---------- LE COFFRET EN BOIS ET L'ALBUM (18/12/2026, Matt) ---------- */
+.prods{border-radius:20px;margin:4px 0;background:#fff;border:1px solid var(--line);padding:16px;box-shadow:0 20px 50px -34px rgba(35,27,25,.5)}
+.prods .k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.prods h3{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;margin:4px 0 12px;letter-spacing:-.01em}
+.prods-l{display:grid;gap:12px}
+@media(min-width:760px){.prods-l{grid-template-columns:1fr 1fr}}
+.prod{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.prod.on{border-color:var(--cta)}
+.prod-ph{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#F3EADC,#E7D9C3);display:grid;place-items:center;color:var(--ink-soft);font-size:12.5px;font-weight:600;text-align:center}
+.prod-ph svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 4px}
+.prod-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod-b b{font-family:'Bricolage Grotesque',sans-serif;font-size:18px}
+.prod-b ul{list-style:none;padding:0;margin:0;font-size:13.5px;color:var(--ink-soft)}
+.prod-b li{position:relative;padding-left:18px;margin-bottom:3px}
+.prod-b li::before{content:"";position:absolute;left:1px;top:.5em;width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.prod-px{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;margin-top:2px}
+.prod-px.regle{font-size:15px;color:var(--ok)}
+.prod-b .btn{margin-top:auto;padding:12px 16px;font-size:15px}
+.prod-b .retirer{align-self:center}
+.prod-etat{font-size:13px;font-weight:700;color:var(--cta)}
+/* le choix des photos du coffret ou de l'album */
+.choix-barre{position:fixed;left:0;right:0;top:0;z-index:55;background:var(--cta);color:#fff;box-shadow:0 10px 30px -16px rgba(0,0,0,.6);
+  padding:10px 16px calc(10px + 0px)}
+.choix-barre[hidden]{display:none}
+.choix-barre .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.choix-barre .t{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.choix-barre .t b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px}
+.choix-barre .btn{background:#fff;color:var(--cta);padding:10px 18px;font-size:14.5px}
+body.en-choix{padding-top:64px}
+.case .pick{position:absolute;left:6px;top:6px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(35,27,25,.35);
+  display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800;box-shadow:0 2px 8px -2px rgba(0,0,0,.4)}
+.case .pick.on{background:var(--ok);border-color:var(--ok)}
+.case.choisie img{outline:4px solid var(--ok);outline-offset:-4px}
+.en-choix .case .coeur,.en-choix .case .imp{display:none}
+.v-prods{display:flex;gap:8px;margin-top:9px}
+.v-prods .btn{flex:1;padding:11px 10px;font-size:14px}
+.v-prods .btn.on{background:#F2F8F4;border-color:var(--ok);color:var(--ok)}
+.rc-prod{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.rc-prod p{margin:0;flex:1;line-height:1.45}
+.rc-prod button{flex:none;padding:8px 13px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -432,6 +510,9 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 
 <div class="imp-voile" id="impVoile" hidden role="dialog" aria-modal="true" aria-label="Imprimer cette photo"><div class="imp-f" id="impF"></div></div>
 
+<div class="feuille-voile" id="feuilleVoile" hidden role="dialog" aria-modal="true"><div class="feuille" id="feuille"></div></div>
+<div class="choix-barre" id="choixBarre" hidden><div class="in"><div class="t" id="choixTxt"></div><button class="btn" id="choixFin">Terminé</button></div></div>
+
 <script>
 /* LA GALERIE DE LA CLIENTE.
 
@@ -464,7 +545,7 @@ const zone = document.getElementById("zone");
 
 const esc = s => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const eur = n => String(n).replace(".", ",") + " €";
+const eur = n => (Number.isInteger(+n) ? String(+n) : (+n).toFixed(2)).replace(".", ",") + " €";
 const MOT = { grossesse: "grossesse", naissance: "naissance", bebe: "bébé" };
 
 let G = null, GRILLE = null;
@@ -497,6 +578,208 @@ function brancherPapiers(boite){
   });
 }
 const SANS_CADRE = '<b>Le cadre n\'est pas fourni</b> : vous recevez le tirage seul, prêt à encadrer.';
+
+/* ---------- LE COFFRET EN BOIS ET L'ALBUM (18/12/2026, Matt) ----------
+   Coffret : 150 EUR, 15 photos imprimees en 13 x 18 comprises, 1,90 EUR la
+   photo en plus. Album : 190 EUR, entre 25 et 50 photos. Elle choisit les
+   photos ici (mode « choix » sur la grille). Pris maintenant (produits),
+   ou deja regles a la reservation (G.produitsInclus). Envoi offert. Les
+   prix viennent du serveur (GRILLE.coffret, GRILLE.albumGalerie ;
+   GRILLE.album est le prix seul, celui de payer.html).
+   PAS ENCORE EN VENTE (GRILLE.produitsEnVente, 18/12/2026 : Matt attend ses
+   exemples) : rien n'est propose ; un album ou un coffret DEJA REGLE a la
+   reservation garde sa carte, pour en choisir les photos. */
+const PROD = () => ({ coffret: (GRILLE && GRILLE.coffret) || { prix: 150, photos: 15, format: "13 × 18 cm", photoEnPlus: 1.9, enPlusMax: 60 },
+                      album: (GRILLE && GRILLE.albumGalerie) || { prix: 190, photosMin: 25, photosMax: 50 } });
+const enVente = () => !!(GRILLE && GRILLE.produitsEnVente);
+let produits = { coffret: false, album: false };
+let choix = { coffret: new Set(), album: new Set() };
+let modeChoix = "";
+const prodInclus = () => (G && G.produitsInclus) || {};
+const prodActif = k => !!((enVente() && produits[k]) || prodInclus()[k]);
+const physique = () => totauxTirages().nb > 0 || prodActif("coffret") || prodActif("album");
+const SVG_PHOTO = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+const SVG_COFFRET = '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></svg>';
+/* « 7 / 15 photos » (coffret), « 12 photos sur 25 à 50 » (album). */
+function etatProd(k){
+  const n = choix[k].size, P = PROD()[k];
+  if(k === "coffret"){
+    /* Les photos en plus (1,90 EUR) se choisissent de la meme facon, en
+       continuant a toucher des photos apres les 15 comprises. */
+    const plus = Math.max(0, n - P.photos);
+    if(plus) return P.photos + " photos comprises + " + plus + " en plus (" + eur(plus * P.photoEnPlus) + ")";
+    return n + " / " + P.photos + " photos comprises" + (n === P.photos ? " ✓" : "");
+  }
+  return n + " photo" + (n > 1 ? "s" : "") + " (de " + P.photosMin + " à " + P.photosMax + ")";
+}
+function produitsHtml(){
+  const P = PROD(), vente = enVente();
+  /* pas encore en vente : seulement ce qui est deja regle */
+  const montrer = k => vente || !!prodInclus()[k];
+  if(!montrer("coffret") && !montrer("album")) return "";
+  const tuile = (k, nom, ic, points, prix) => {
+    if(!montrer(k)) return "";
+    const inclus = prodInclus()[k], actif = prodActif(k);
+    return '<div class="prod' + (actif ? " on" : "") + '">'
+      + (vente ? '<div class="prod-ph"><span>' + ic + 'Photo à venir</span><img src="/images/album-coffret/' + k + '.jpg" alt="" loading="lazy" onerror="this.remove()"></div>' : '')
+      + '<div class="prod-b"><b>' + nom + '</b><ul>' + points.map(x => '<li>' + x + '</li>').join("") + '</ul>'
+      + (inclus ? '<div class="prod-px regle">✓ Déjà réglé à la réservation</div>' : '<div class="prod-px">' + eur(prix) + '</div>')
+      + (actif ? '<div class="prod-etat">' + etatProd(k) + '</div><button class="btn btn-plein" data-choisir="' + k + '">Choisir mes photos</button>'
+               + (inclus ? "" : '<button class="retirer" data-retirer-prod="' + k + '">Retirer de ma commande</button>')
+               : '<button class="btn btn-plein" data-ajouter="' + k + '">Ajouter ' + (k === "coffret" ? "le coffret" : "l'album") + ' · ' + eur(prix) + '</button>')
+      + '</div></div>';
+  };
+  const lesDeux = montrer("coffret") && montrer("album");
+  return '<div class="prods" id="prods"><span class="k">' + (vente ? 'Album et coffret' : 'Votre commande') + '</span><h3>'
+    + (vente ? 'Gardez-les près de vous' : lesDeux ? 'Choisissez leurs photos' : 'Choisissez les photos de votre ' + (montrer("album") ? 'album' : 'coffret')) + '</h3><div class="prods-l' + (vente ? '' : ' seul') + '">'
+    + tuile("coffret", "Coffret en bois", SVG_COFFRET, [P.coffret.photos + " photos imprimées en " + P.coffret.format + " comprises, choisies par vous",
+        "Des photos en plus ? " + eur(P.coffret.photoEnPlus) + " l'unité : vous les choisissez de la même façon", "Envoi offert"], P.coffret.prix)
+    + tuile("album", "Album photo imprimé", SVG_PHOTO, ["De " + P.album.photosMin + " à " + P.album.photosMax + " photos, choisies par vous",
+        "Vos plus belles images réunies et reliées", "Envoi offert"], P.album.prix)
+    + '</div></div>';
+}
+function brancherProduits(boite){
+  if(!boite) return;
+  boite.querySelectorAll("[data-ajouter]").forEach(b => b.onclick = () => { produits[b.dataset.ajouter] = true; garderBrouillon(); entrerChoix(b.dataset.ajouter); });
+  boite.querySelectorAll("[data-choisir]").forEach(b => b.onclick = () => entrerChoix(b.dataset.choisir));
+  boite.querySelectorAll("[data-retirer-prod]").forEach(b => b.onclick = () => {
+    const k = b.dataset.retirerProd;
+    if(choix[k].size && !confirm("Retirer " + (k === "coffret" ? "le coffret" : "l'album") + " de votre commande ?")) return;
+    produits[k] = false; choix[k].clear(); garderBrouillon(); dessiner();
+  });
+}
+/* Le mode « choix » : un toucher sur une photo la met dans le coffret (ou
+   l'album), ou l'en retire. Une barre en haut dit ou elle en est. */
+const choixBarre = document.getElementById("choixBarre");
+function entrerChoix(k){
+  if(verrou) return;
+  modeChoix = k; filtre = "tout";
+  document.body.classList.add("en-choix");
+  dessiner(); majChoixBarre();
+  const g2 = document.getElementById("grille"); if(g2) g2.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function sortirChoix(){
+  modeChoix = ""; choixBarre.hidden = true; document.body.classList.remove("en-choix");
+  dessiner();
+  const pr = document.getElementById("prods"); if(pr) pr.scrollIntoView({ block: "center" });
+}
+document.getElementById("choixFin").onclick = sortirChoix;
+function majChoixBarre(){
+  if(!modeChoix){ choixBarre.hidden = true; return; }
+  choixBarre.hidden = false;
+  const P = PROD(), plein = modeChoix === "coffret" && choix.coffret.size >= P.coffret.photos;
+  document.getElementById("choixTxt").innerHTML = '<b>' + (modeChoix === "coffret" ? "Coffret" : "Album") + ' : ' + etatProd(modeChoix) + '</b>'
+    + (plein ? 'Envie d\'en mettre plus ? Touchez d\'autres photos : ' + eur(P.coffret.photoEnPlus) + ' la photo en plus.'
+             : 'Touchez une photo pour l\'ajouter ou la retirer.');
+}
+function basculerChoix(k, id){
+  const P = PROD()[k], set = choix[k];
+  if(set.has(id)) set.delete(id);
+  else {
+    const max = k === "coffret" ? P.photos + P.enPlusMax : P.photosMax;
+    if(set.size >= max){ alert(k === "coffret" ? "Au plus " + max + " photos dans le coffret." : "Au plus " + max + " photos dans l'album."); return; }
+    set.add(id);
+  }
+  garderBrouillon();
+  /* Coffret : en passant le cap des 15 photos comprises, les autres photos
+     affichent (ou n'affichent plus) leur prix « +1,90 € ». */
+  if(k === "coffret" && modeChoix === "coffret" && (set.size === P.photos || set.size === P.photos - 1)){
+    dessinerGrille(); majChoixBarre(); majCompte(); if(vueIdx >= 0) dessinerBasVue(); return;
+  }
+  document.querySelectorAll('.case[data-id="' + id + '"]').forEach(c => {
+    c.classList.toggle("choisie", set.has(id));
+    const pk = c.querySelector(".pick"); if(pk){ pk.classList.toggle("on", set.has(id)); pk.textContent = set.has(id) ? "✓" : "+"; }
+  });
+  majChoixBarre(); majCompte();
+  if(vueIdx >= 0) dessinerBasVue();
+}
+
+/* ---------- PASSER A LA FORMULE SUPERIEURE (18/12/2026, Matt) ----------
+   Le serveur dit ce qui est possible (G.montees) et a quel prix ; elle
+   regle la difference, le webhook change sa formule. */
+const feuilleVoile = document.getElementById("feuilleVoile"), feuille = document.getElementById("feuille");
+let feuilleFond = false;
+feuilleVoile.addEventListener("pointerdown", e => { feuilleFond = e.target === feuilleVoile; });
+feuilleVoile.addEventListener("click", e => { if(e.target === feuilleVoile && feuilleFond) feuilleVoile.hidden = true; feuilleFond = false; });
+const SVG_CADENAS = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+/* Ce que la formule superieure apporte en retouches, en clair : « 15 photos
+   retouchees au lieu de 5, soit 10 de plus ». Les photos offertes par Matt
+   restent offertes en plus. (Retouches comprises par formule : mbs-galeries.) */
+const QUOTA_F = { mini: 5, essentielle: 5, confort: 15, prestige: 0 };
+function gainRetouches(x){
+  if(!x.quota) return '<b>Toutes les plus belles photos retouchées</b>, sans limite' + (G.quota ? ' (au lieu de ' + G.quota + ')' : '');
+  const de = QUOTA_F[x.de] || 0, gagne = Math.max(0, x.quota - de);
+  if(G.duo) return '<b>' + gagne + ' photos retouchées de plus</b> à choisir';
+  const apres = (G.quota || de) + gagne;
+  return '<b>' + apres + ' photos retouchées au lieu de ' + (G.quota || de) + '</b>, soit ' + gagne + ' de plus';
+}
+/* UNE carte pour passer a la formule superieure (18/12/2026, Matt : « j'ai
+   peur qu'ils pensent qu'ils auront juste les photos brutes »). Elle dit
+   tout ce que la formule apporte : les retouches en plus ET les brutes. */
+function carteMonteeHtml(){
+  const m = G.montees || []; if(!m.length || verrou) return "";
+  const x = m[0], nom = esc(x.nom) + (x.seance ? ' pour la séance ' + esc(x.seance) : '');
+  return '<div class="carte monte">'
+    + '<span class="monte-k">' + (x.brutes ? SVG_CADENAS + 'Vos photos brutes sont prêtes' : 'Envie de plus de photos retouchées ?') + '</span>'
+    + '<b class="monte-t">Passez à la formule ' + nom + '</b>'
+    + '<p class="monte-s">Pour ' + eur(x.prix) + ' de plus, vous avez :</p>'
+    + '<ul class="monte-l"><li>' + gainRetouches(x) + '</li>'
+    + (x.brutes ? '<li><b>Toutes les photos brutes</b> de la séance, en pleine qualité, à télécharger tout de suite</li>' : '') + '</ul>'
+    + '<button class="btn btn-plein large" data-montee="0">Passer à la ' + esc(x.nom) + ' · +' + eur(x.prix) + '</button>'
+    + m.slice(1).map((y, j) => '<button class="monte-autre" data-montee="' + (j + 1) + '">Ou la formule ' + esc(y.nom) + (y.seance ? ' (' + esc(y.seance) + ')' : '')
+        + ' pour ' + eur(y.prix) + ' de plus : ' + (y.quota ? y.quota + ' photos retouchées' : 'toutes les plus belles photos retouchées, sans limite')
+        + (y.brutes ? ', et les photos brutes' : '') + ' <span aria-hidden="true">›</span></button>').join("")
+    + '</div>';
+}
+function ouvrirMontee(i){
+  const x = (G.montees || [])[i]; if(!x) return;
+  feuille.innerHTML = '<button class="feuille-x" id="feuilleX" aria-label="Fermer">×</button>'
+    + '<h2>Passer à la formule ' + esc(x.nom) + (x.seance ? ' (' + esc(x.seance) + ')' : '') + '</h2>'
+    + '<p class="note" style="margin:0">Vous réglez seulement la différence avec votre formule actuelle.</p>'
+    + '<p class="px">+' + eur(x.prix) + '</p>'
+    + '<ul><li>' + gainRetouches(x) + '</li>'
+    + (x.brutes ? '<li><b>Toutes les photos brutes</b> de la séance, en pleine qualité, à télécharger tout de suite</li>' : '')
+    + '<li>Vos cœurs déjà posés restent choisis</li></ul>'
+    + '<div class="choixpaie"><button class="btn btn-plein large" data-payer="carte">Payer ' + eur(x.prix) + ' par carte</button>'
+    + (x.prix >= 150 ? '<button class="btn btn-clair large" data-payer="3x">Payer en 3 fois sans frais avec Klarna</button>' : '') + '</div>'
+    + '<div id="feuilleErr"></div>'
+    + '<p class="note">Paiement sécurisé. Votre galerie change de formule dès que le paiement est confirmé.</p>';
+  feuilleVoile.hidden = false;
+  document.getElementById("feuilleX").onclick = () => { feuilleVoile.hidden = true; };
+  feuille.querySelectorAll("[data-payer]").forEach(b => b.onclick = () => payerMontee(x, b.dataset.payer, b));
+}
+async function payerMontee(x, paiement, bouton){
+  const err = document.getElementById("feuilleErr");
+  if(ESSAI){ err.innerHTML = '<div class="erreurs">' + (DEMO ? "C'est une galerie de démonstration : rien n'est payé ici." : "Aperçu : rien n'est payé. Ici, la cliente passerait au paiement de la différence.") + '</div>'; return; }
+  const tous = [...feuille.querySelectorAll("[data-payer]")]; tous.forEach(b => b.disabled = true);
+  const texte = bouton.textContent; bouton.textContent = "Un instant…";
+  let j;
+  try {
+    const r = await fetch(API + "?g=" + JETON, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "monter", vers: x.vers, seance: x.seance || "", paiement }) });
+    j = await r.json();
+  } catch(e){ j = { ok: false, messages: ["Connexion impossible. Réessayez dans un instant."] }; }
+  if(j && j.ok && j.url){ location.href = j.url; return; }
+  tous.forEach(b => b.disabled = false); bouton.textContent = texte;
+  err.innerHTML = '<div class="erreurs">' + esc(((j && j.messages) || [j && j.message || "Une erreur est survenue. Réessayez, ou appelez-moi au 06 47 76 54 17."]).join(" ")) + '</div>';
+}
+function brancherMontees(){
+  document.querySelectorAll("[data-montee]").forEach(b => b.onclick = () => ouvrirMontee(Number(b.dataset.montee)));
+}
+/* Retour du paiement d'une montee : le webhook peut arriver quelques
+   secondes apres elle. On relit jusqu'a voir la nouvelle formule. */
+const RETOUR_MONTEE = params.get("montee") === "1";
+let monteeVue = "";
+async function attendreMontee(){
+  const avant = G.nomFormule;
+  for(let i = 0; i < 10; i++){
+    await new Promise(r => setTimeout(r, 2500));
+    try {
+      const j = await (await fetch(API + "?g=" + JETON, { cache: "no-store" })).json();
+      if(j.ok && j.galerie.nomFormule !== avant){ G = j.galerie; GRILLE = j.grille || GRILLE; monteeVue = G.nomFormule; installer(); return; }
+    } catch(e){}
+  }
+}
 let filtre = "tout";
 let vueIdx = -1;
 let verrou = false;
@@ -545,7 +828,9 @@ function totauxTirages(){
     compris[taille.cle] = c; nbCompris += c;
     if(n - c > 0){ payant[taille.cle] = n - c; papier += (n - c) * taille.prix; }
   });
-  const envoi = papier > 0 && papier < GRILLE.envoiOffertDes && !nbInclus() ? GRILLE.envoi : 0;
+  /* Pas de port pour les tirages s'ils partent avec le coffret ou l'album
+     (envoi offert), ou avec des tirages deja regles. */
+  const envoi = papier > 0 && papier < GRILLE.envoiOffertDes && !nbInclus() && !prodActif("coffret") && !prodActif("album") ? GRILLE.envoi : 0;
   return { t, papier, nb, envoi, compris, payant, nbCompris };
 }
 /* Combien de tirages deja regles d'une taille restent sans photo. */
@@ -580,7 +865,22 @@ function panier(){
     });
     if(nb) lignes.push({ l: "Envoi postal à " + qui, d: "frais de port de cette adresse", m: GRILLE.envoi });
   });
-  return { lignes, total: lignes.reduce((s, x) => s + x.m, 0), papier: tt.nb > 0 };
+  /* Le coffret et l'album (18/12/2026). */
+  const P = PROD();
+  if(prodActif("coffret")){
+    const n = choix.coffret.size, plus = Math.max(0, n - P.coffret.photos);
+    lignes.push(prodInclus().coffret
+      ? { l: "Coffret en bois déjà réglé", d: n + " photo" + (n > 1 ? "s" : "") + " choisie" + (n > 1 ? "s" : "") + " sur " + P.coffret.photos, m: 0 }
+      : { l: "Coffret en bois", d: P.coffret.photos + " photos " + P.coffret.format + " comprises, envoi offert", m: P.coffret.prix });
+    if(plus) lignes.push({ l: plus + " photo" + (plus > 1 ? "s" : "") + " en plus dans le coffret", d: eur(P.coffret.photoEnPlus) + " l'unité", m: Math.round(plus * P.coffret.photoEnPlus * 100) / 100 });
+  }
+  if(prodActif("album")){
+    const n = choix.album.size;
+    lignes.push(prodInclus().album
+      ? { l: "Album photo déjà réglé", d: n + " photo" + (n > 1 ? "s" : "") + " choisie" + (n > 1 ? "s" : ""), m: 0 }
+      : { l: "Album photo imprimé", d: n + " photo" + (n > 1 ? "s" : "") + " choisie" + (n > 1 ? "s" : "") + ", envoi offert", m: P.album.prix });
+  }
+  return { lignes, total: Math.round(lignes.reduce((s, x) => s + x.m, 0) * 100) / 100, papier: physique() };
 }
 /* Le plafond de tiragesMax par taille vaut pour toute la commande, ses
    tirages et ceux des autres adresses ensemble : le serveur fait le meme
@@ -602,7 +902,7 @@ function plafondAtteint(cle, ajout){
 const CLE_BROUILLON = "mbs-galerie-" + JETON;
 function garderBrouillon(){
   if(ESSAI || !JETON) return;
-  try { localStorage.setItem(CLE_BROUILLON, JSON.stringify({ adresse, envois, tirages, finition })); } catch(e){}
+  try { localStorage.setItem(CLE_BROUILLON, JSON.stringify({ adresse, envois, tirages, finition, produits, choixCoffret: [...choix.coffret], choixAlbum: [...choix.album] })); } catch(e){}
 }
 function lireBrouillon(){
   if(ESSAI || !JETON) return;
@@ -612,6 +912,12 @@ function lireBrouillon(){
     const ids = new Set(G.photos.map(p => p.id)), cles = new Set(GRILLE.tailles.map(t => t.cle));
     adresse = (b.adresse && typeof b.adresse === "object") ? b.adresse : {};
     if(PAPIERS.some(x => x.cle === b.finition)) finition = b.finition;
+    /* Le coffret et l'album : ce qu'elle avait commence a choisir. */
+    if(!G.selection && b.produits && typeof b.produits === "object"){
+      produits = { coffret: !!b.produits.coffret, album: !!b.produits.album };
+      const ok = new Set(G.photos.map(x => x.id));
+      choix = { coffret: new Set((b.choixCoffret || []).filter(id => ok.has(id))), album: new Set((b.choixAlbum || []).filter(id => ok.has(id))) };
+    }
     /* Ses propres tirages : ceux du serveur s'il en a (selection en attente
        de paiement), sinon ceux qu'elle avait choisis sur cet appareil. */
     if(!Object.keys(tirages).length && b.tirages && typeof b.tirages === "object"){
@@ -660,6 +966,7 @@ async function charger(){
   /* Retour de Stripe : le paiement est enregistre par le webhook, qui peut
      arriver quelques secondes apres la cliente. On relit jusqu'a le voir. */
   if(RETOUR_OK && G.selection && G.selection.enAttente) attendrePaiement();
+  if(RETOUR_MONTEE) attendreMontee();
 }
 
 function installer(){
@@ -669,6 +976,10 @@ function installer(){
   tirages = s ? JSON.parse(JSON.stringify(s.tirages || {})) : {};
   notes = Object.assign({}, (s ? s.notes : G.notes) || {});
   if(s && PAPIERS.some(x => x.cle === s.finition)) finition = s.finition;
+  /* Le coffret et l'album d'une selection en attente (ou envoyee). */
+  const sp = (s && s.produits) || {};
+  produits = { coffret: !!(sp.coffret && sp.coffret.achat), album: !!(sp.album && sp.album.achat) };
+  choix = { coffret: new Set((sp.coffret && sp.coffret.photos) || []), album: new Set((sp.album && sp.album.photos) || []) };
   verrou = !!(s && !s.enAttente);
   if(verrou) oublierBrouillon(); else lireBrouillon();
   dessiner();
@@ -739,12 +1050,17 @@ function dessiner(){
         + '</p><div class="jauge"><i id="jauge"></i></div><div class="compte" id="compte"></div>'
       : '<p>Toutes les plus belles photos retouchées, sans limite.</p><div class="compte" id="compte" style="margin-top:8px"></div>')
     + '</div>';
+  /* Passer a la formule superieure : une seule carte, juste a cote. */
+  h += carteMonteeHtml();
   /* le telechargement : un lien par seance dans une galerie a deux seances */
   /* Le Mini-shoot ne comprend pas les photos brutes (30/11/2026) : aucun lien
      n'est attendu pour cette seance, la page n'en annonce donc pas. Si un
      lien a quand meme ete pose (elles ont ete offertes), il s'affiche. */
   const liens = liensAttendus();
   const prets = liens.filter(x => x.transfert);
+  /* Les photos brutes du Mini-shoot, bloquees : la carte « Passez a la
+     formule Confort » (carteMonteeHtml) le dit, avec ce qu'apporte la
+     formule (18/12/2026). Plus de carte a part. */
   if (liens.length) h += '<div class="carte dl">'
     + (prets.length
       ? prets.map(x => '<a class="btn btn-plein large" href="' + esc(x.transfert) + '" target="_blank" rel="noopener">Télécharger '
@@ -757,6 +1073,9 @@ function dessiner(){
 
   /* Ses tirages deja regles a la reservation (18/12/2026) : une case a
      part, en haut, ou elle n'a plus qu'a choisir la photo de chacun. */
+  if(monteeVue) h += '<div class="carte ok-montee"><b>C\'est fait : vous êtes en formule ' + esc(monteeVue) + ' !</b>'
+    + '<p style="margin:6px 0 0;color:var(--ink-soft);font-size:14.5px">' + (G.quota ? 'Vous pouvez maintenant choisir ' + G.quota + ' photos à retoucher.' : 'Mettez un cœur sur vos préférées.')
+    + (G.transfert ? ' Vos photos brutes se téléchargent avec le bouton ci-dessus.' : '') + '</p></div>';
   if(nbInclus() && !verrou) h += '<div class="carte inclus" id="inclus">' + inclusHtml() + '</div>';
 
   if(s && s.enAttente && !DEMO){
@@ -780,6 +1099,8 @@ function dessiner(){
     if(cv && pc) cv.onclick = () => ouvrir(G.photos.indexOf(pc), G.photos);
   }
   brancherInclus();
+  brancherMontees();
+  if(!modeChoix){ choixBarre.hidden = true; document.body.classList.remove("en-choix"); } else majChoixBarre();
   if(DEMO) zone.querySelectorAll(".dl a").forEach(a => a.onclick = (e) => {
     e.preventDefault();
     alert("Dans votre galerie, ce bouton ouvre un lien WeTransfer ou SwissTransfer : toutes les photos de la séance, en pleine qualité.");
@@ -795,6 +1116,8 @@ function filtresHtml(){
     + (deuxSeances() ? seancesEnLigne().map(k => '<button data-f="' + k + '" class="' + (filtre === k ? "on" : "") + '">'
         + (k === "grossesse" ? "Grossesse" : "Naissance") + ' (' + G.photos.filter(p => p.s === k).length + ')</button>').join("") : "")
     + '<button data-f="coeurs" class="' + (filtre === "coeurs" ? "on" : "") + '">Mes cœurs (<span id="nbC">' + coeurs.size + '</span>)</button>'
+    + ["coffret", "album"].filter(k => prodActif(k) && (choix[k].size || filtre === k)).map(k => '<button data-f="' + k + '" class="' + (filtre === k ? "on" : "") + '">'
+        + (k === "coffret" ? "Coffret" : "Album") + ' (' + choix[k].size + ')</button>').join("")
     + (Object.keys(tirages).length || filtre === "tirages" ? '<button data-f="tirages" class="' + (filtre === "tirages" ? "on" : "") + '">Mes tirages (' + totauxTirages().nb + ')</button>' : "");
 }
 function brancherFiltres(){
@@ -861,6 +1184,7 @@ function allerASeance(cle){
 function photosVisibles(){
   if(filtre === "coeurs") return G.photos.filter(p => coeurs.has(p.id));
   if(filtre === "tirages") return G.photos.filter(p => tirages[p.id]);
+  if(filtre === "coffret" || filtre === "album") return G.photos.filter(p => choix[filtre].has(p.id));
   if(DUO.includes(filtre)) return G.photos.filter(p => p.s === filtre);
   return G.photos;
 }
@@ -918,6 +1242,9 @@ function aideHtml(){
     + '<div class="aide-plus">'
     + (G.duo && seanceAVenir() ? '<p><b>Deux séances, une seule galerie.</b> Vous pouvez valider dès maintenant vos photos de grossesse : quand celles de la naissance arriveront, ici même, vous choisirez avec ce qui vous reste. Ou bien attendre de tout voir pour choisir en une fois.</p>' : "")
     + '<p><b>Une demande précise sur une photo ?</b> Agrandissez une photo choisie : sous le cœur, écrivez-moi ce que vous voulez que je retouche (un bouton à effacer, le fond à éclaircir…).</p>'
+    + (enVente() ? '<p><b>L\'album et le coffret en bois</b> se commandent plus bas dans la galerie : vous choisissez vous-même leurs photos.</p>'
+       : (prodInclus().album || prodInclus().coffret) ? '<p><b>' + (prodInclus().album && prodInclus().coffret ? 'Votre album et votre coffret' : prodInclus().album ? 'Votre album' : 'Votre coffret')
+         + '</b> : vous choisissez vous-même leurs photos, plus bas dans la galerie.</p>' : '')
     + '<p><b>Vos cœurs sont enregistrés au fur et à mesure.</b> Vous pouvez revenir plus tard, depuis votre téléphone ou votre ordinateur. Le filtre « Mes cœurs » les regroupe.</p>'
     + (liensAttendus().length ? '<p><b>Toutes les photos brutes, en pleine qualité,</b> se téléchargent avec le bouton ' + (G.duo ? '« Télécharger les photos » de chaque séance' : '« Télécharger toutes les photos »') + '. Le lien a une durée limitée : enregistrez-les sans attendre.</p>' : "")
     + '<p><b>Vos photos retouchées</b> sont livrées entre 10 et 15 jours après votre sélection, selon la charge de travail. Vous les recevez par mail, et elles apparaissent aussi en haut de cette galerie.</p>'
@@ -1006,13 +1333,19 @@ function dessinerGrille(){
   grille.style.gap = ecart + "px";
   /* La carte des tirages se glisse apres les premieres rangees de toutes
      les photos : elle se voit sans cacher le debut de la galerie. */
-  const pub = filtre === "tout" && !verrou ? pubTirages() : "";
+  const pub = filtre === "tout" && !verrou && !modeChoix ? pubTirages() : "";
+  /* L'album et le coffret (18/12/2026), un peu plus loin dans la galerie. */
+  const prods = filtre === "tout" && !verrou && !modeChoix ? produitsHtml() : "";
   grille.innerHTML = sections.map((sec, k) => (sec.titre ? '<div class="sec-t" id="sec-' + sec.cle + '">' + sec.titre + ' <span>' + sec.photos.length + ' photos</span></div>' : "")
-    + rangeesHtml(sec.photos, W, k === 0 ? pub : "")).join("");
+    + rangeesHtml(sec.photos, W, k === 0 ? pub : "", k === 0 ? prods : "")).join("");
   grille.querySelectorAll(".case").forEach(c => c.onclick = (e) => {
     if(e.target.closest(".coeur") || e.target.closest(".imp")) return;
+    /* En train de choisir les photos du coffret ou de l'album : un toucher
+       ajoute ou retire la photo. */
+    if(modeChoix){ basculerChoix(modeChoix, c.dataset.id); return; }
     ouvrir(liste.findIndex(p => p.id === c.dataset.id), liste);
   });
+  brancherProduits(document.getElementById("prods"));
   grille.querySelectorAll(".coeur").forEach(b => b.onclick = (e) => { e.stopPropagation(); basculer(b.dataset.c); });
   grille.querySelectorAll(".case .imp").forEach(b => b.onclick = (e) => { e.stopPropagation(); ouvrirImpression(b.dataset.imp); });
   const go = document.getElementById("pubGo");
@@ -1027,9 +1360,11 @@ function dessinerGrille(){
 }
 /* apres : un bloc a glisser apres la 3e rangee (ou la derniere, s'il y en
    a moins). */
-function rangeesHtml(liste, W, apres){
+function rangeesHtml(liste, W, apres, apres2){
   const { rows, ecart } = rangeesGal(liste, W);
   const ici = Math.min(3, rows.length) - 1;
+  /* le second bloc (album et coffret) : apres la 8e rangee, sinon a la fin */
+  const ici2 = Math.max(ici, Math.min(8, rows.length) - 1);
   return rows.map((row, r) => {
     const h = Math.round(row.h);
     /* Des largeurs entieres, et le reste des arrondis sur la derniere photo :
@@ -1038,7 +1373,7 @@ function rangeesHtml(liste, W, apres){
     if(!row.libre){ const reste = W - ecart * (row.items.length - 1) - larg.reduce((a, b) => a + b, 0); larg[larg.length - 1] += reste; }
     return '<div class="rangee" style="height:' + h + 'px;gap:' + ecart + 'px">'
       + row.items.map((p, k) => caseHtml(p, larg[k])).join("") + '</div>'
-      + (apres && r === ici ? apres : "");
+      + (apres && r === ici ? apres : "") + (apres2 && r === ici2 ? apres2 : "");
   }).join("");
 }
 /* La largeur change (telephone tourne, fenetre redimensionnee) : on refait
@@ -1053,6 +1388,16 @@ addEventListener("resize", () => {
 });
 function caseHtml(p, largeur){
     const nbT = Object.values(tirages[p.id] || {}).reduce((s, n) => s + n, 0);
+    if(modeChoix){
+      const on = choix[modeChoix].has(p.id);
+      return '<div class="case' + (on ? " choisie" : "") + '" data-id="' + p.id + '" style="width:' + largeur + 'px">'
+        + '<img src="' + esc(vignette(p.id)) + '" alt="Photo ' + esc(p.nom) + '" loading="lazy" decoding="async" onload="vignetteVue(this)">'
+        + '<span class="num">' + esc(p.nom) + '</span>'
+        /* Coffret plein (15 photos comprises) : les autres disent leur prix. */
+        + (!on && modeChoix === "coffret" && choix.coffret.size >= PROD().coffret.photos
+            ? '<span class="pick prix">+' + eur(PROD().coffret.photoEnPlus) + '</span>'
+            : '<span class="pick' + (on ? " on" : "") + '">' + (on ? "✓" : "+") + '</span>') + '</div>';
+    }
     return '<div class="case" data-id="' + p.id + '" style="width:' + largeur + 'px">'
       + '<img src="' + esc(vignette(p.id)) + '" alt="Photo ' + esc(p.nom) + '" loading="lazy" decoding="async" onload="vignetteVue(this)">'
       + '<span class="num">' + esc(p.nom) + '</span>'
@@ -1244,7 +1589,12 @@ function dessinerBasVue(){
     h += '<button class="btn v-imp" id="vImp">' + SVG_IMP + (resume ? 'Imprimer encore cette photo' : 'Je veux imprimer cette photo') + '</button>';
     if(resume) h += '<div class="v-imp-deja">Dans vos tirages : <b>' + esc(resume) + '</b> <button id="vImpMod">Modifier</button></div>';
   }
+  /* Le coffret et l'album, s'ils sont dans sa commande (18/12/2026). */
+  const vp = ["coffret", "album"].filter(prodActif);
+  if(vp.length && !verrou) h += '<div class="v-prods">' + vp.map(k => '<button class="btn btn-clair' + (choix[k].has(p.id) ? " on" : "") + '" data-vprod="' + k + '">'
+    + (choix[k].has(p.id) ? "✓ Dans " + (k === "coffret" ? "le coffret" : "l'album") : "+ " + (k === "coffret" ? "Au coffret" : "À l'album")) + '</button>').join("") + '</div>';
   document.getElementById("vBas").innerHTML = h;
+  document.querySelectorAll("#vBas [data-vprod]").forEach(b => b.onclick = () => basculerChoix(b.dataset.vprod, p.id));
   document.getElementById("vCoeur").onclick = () => basculer(p.id);
   const vNote = document.getElementById("vNote");
   if(vNote) vNote.oninput = () => noter(p.id, vNote.value);
@@ -1476,6 +1826,20 @@ function recap(garder){
      n'est pas pris maintenant lui reste pour plus tard, rien a confirmer. */
   if(libres > 0 && !seanceAVenir() && !confirm("Il vous reste " + libres + " photo" + (libres > 1 ? "s" : "") + " comprise" + (libres > 1 ? "s" : "")
     + " dans votre formule à choisir.\n\nValider quand même ?")) return;
+  /* Le coffret et l'album (18/12/2026) : l'album veut entre 25 et 50
+     photos ; le coffret en comprend 15. */
+  const PP = PROD();
+  if((enVente() && produits.album) || (prodInclus().album && choix.album.size)){
+    const na = choix.album.size;
+    if(na < PP.album.photosMin || na > PP.album.photosMax){
+      alert("Votre album demande entre " + PP.album.photosMin + " et " + PP.album.photosMax + " photos : vous en avez choisi " + na + ".\n\nTouchez « Choisir mes photos » dans l'album pour compléter.");
+      entrerChoix("album"); return;
+    }
+  }
+  if(enVente() && produits.coffret && !choix.coffret.size){ alert("Choisissez les photos de votre coffret en bois."); entrerChoix("coffret"); return; }
+  if(prodActif("coffret") && choix.coffret.size < PP.coffret.photos && !confirm("Votre coffret comprend " + PP.coffret.photos + " photos : vous en avez choisi "
+    + choix.coffret.size + ".\n\nValider quand même ? Je vous demanderai les autres.")) return;
+  if(prodInclus().album && !choix.album.size && !confirm("Vous n'avez pas encore choisi les photos de votre album.\n\nValider quand même ? Je vous les demanderai.")) return;
   /* Des tirages deja regles sans photo choisie (18/12/2026). */
   const sansPhoto = GRILLE.tailles.reduce((s2, t) => s2 + inclusRestant(t.cle), 0);
   if(sansPhoto > 0 && !confirm("Vous n'avez pas encore choisi la photo de " + sansPhoto + " tirage" + (sansPhoto > 1 ? "s" : "")
@@ -1520,8 +1884,14 @@ function recap(garder){
     h += '<div class="rc-plus" style="margin-top:16px"><p><b>Et un tirage de votre photo préférée ?</b> À partir de ' + prixMin + ' €, livré chez vous.</p>'
       + '<button class="btn btn-clair" id="rcEncore">Choisir des tirages</button></div>';
   }
+  /* Le coffret et l'album, et un lien pour revenir choisir leurs photos. */
+  if(prodActif("coffret") || prodActif("album")){
+    h += '<div class="titre-sec">Album et coffret</div>' + ["coffret", "album"].filter(prodActif).map(k =>
+      '<div class="rc-prod"><p><b>' + (k === "coffret" ? "Coffret en bois" : "Album photo") + '</b><br>' + etatProd(k) + '</p>'
+      + '<button class="btn btn-clair" data-rc-choisir="' + k + '">Choisir mes photos</button></div>').join("");
+  }
   if(p.papier){
-    h += '<div class="titre-sec">Où envoyer vos tirages</div>'
+    h += '<div class="titre-sec">' + (prodActif("coffret") || prodActif("album") ? "Où envoyer votre commande" : "Où envoyer vos tirages") + '</div>'
       + champ("adNom", "Nom inscrit sur la boîte aux lettres", adresse.nom)
       + champ("adL1", "Adresse", adresse.ligne1)
       + champ("adL2", "Complément d'adresse (facultatif)", adresse.ligne2)
@@ -1633,6 +2003,7 @@ function brancherRecap(carte){
       changerTirage(id, cle, d.rtp ? 1 : -1);
       recap(true); return;
     }
+    if(d.rcChoisir){ lireAdresse(); garderBrouillon(); entrerChoix(d.rcChoisir); return; }
     if(b.id === "rcEncore"){ lireAdresse(); garderBrouillon(); dessiner();
       const gr = document.getElementById("grille"); if(gr) gr.scrollIntoView({ block: "start" }); return; }
     if(d.plus || d.moins){
@@ -1699,6 +2070,7 @@ async function envoyer(paiement, bouton){
   try {
     r = await fetch(API + "?g=" + JETON, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "valider", coeurs: [...coeurs], notes: notesAEnvoyer(), tirages, adresse, paiement, finition,
+        produits: { coffret: enVente() && !!produits.coffret, album: enVente() && !!produits.album }, photosCoffret: [...choix.coffret], photosAlbum: [...choix.album],
         envois: envois.map(e => ({ adresse: e.adresse, tirages: versTirages(e.lignes) })) }) });
     j = await r.json();
   } catch(e){ j = { ok: false, messages: ["Connexion impossible. Réessayez dans un instant."] }; }
@@ -1724,10 +2096,22 @@ function demo(){
         demoV: Object.fromEntries(photos.map((p, i) => [p.id, "/images/galerie-demo/v-" + num(i) + ".jpg"])) };
   /* ?demo=1&inclus=1 : une cliente qui a pris deux tirages en reservant. */
   if(params.get("inclus") === "1") G.tiragesInclus = { "20x30": 2, "40x60": 1 };
+  /* ?demo=1&mini=1 : une cliente en Mini-shoot, photos brutes bloquees. */
+  if(params.get("mini") === "1") Object.assign(G, { formule: "mini", nomFormule: "Mini-shoot", quota: 5, transfert: "", brutesBloquees: true, sansBrutes: true,
+    montees: [{ seance: "", de: "mini", vers: "confort", nom: "Confort", prix: 100, quota: 15, brutes: true },
+              { seance: "", de: "mini", vers: "prestige", nom: "Prestige", prix: 200, quota: 0, brutes: true }] });
+  else G.montees = [{ seance: "", de: "confort", vers: "prestige", nom: "Prestige", prix: 100, quota: 0, brutes: false }];
+  /* ?demo=1&coffret=1 : le coffret deja regle a la reservation ; &album=1 : l'album. */
+  if(params.get("coffret") === "1" || params.get("album") === "1")
+    G.produitsInclus = { coffret: params.get("coffret") === "1", album: params.get("album") === "1" };
   GRILLE = { photo: 15, photoDes10: 10, grosDes: 5, photosMax: 60,
              tailles: [{ cle: "20x30", nom: "20 × 30 cm", prix: 15 }, { cle: "30x45", nom: "30 × 45 cm", prix: 20 },
                        { cle: "40x60", nom: "40 × 60 cm", prix: 25 }],
-             tiragesMax: 30, envoi: 5, envoiOffertDes: 50 };
+             tiragesMax: 30, envoi: 5, envoiOffertDes: 50,
+             album: 190, coffret: { prix: 150, photos: 15, format: "13 × 18 cm", photoEnPlus: 1.9, enPlusMax: 60 },
+             albumGalerie: { prix: 190, photosMin: 25, photosMax: 50 },
+             /* ?demo=1&produits=1 : l'album et le coffret en vente */
+             produitsEnVente: params.get("produits") === "1" };
   installer();
 }
 

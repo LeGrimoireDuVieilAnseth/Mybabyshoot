@@ -2,7 +2,12 @@
 /* =====================================================================
    1) PRIX  (modifie librement)
    ===================================================================== */
-const PRIX = { photoSupp:15, album:150, seuilAcompte:590, acompteBas:90, acompteHaut:190 };
+const PRIX = { photoSupp:15, album:190, seuilAcompte:590, acompteBas:90, acompteHaut:190,
+  /* Le coffret en bois (18/12/2026, Matt) : 150 EUR, 15 photos 13 x 18
+     comprises, choisies dans la galerie. Le meme prix dans PRIX_COFFRET
+     (mbs-lib.mjs, CRM) : sinon la reservation est refusee. Vide = option
+     « Bientot », qui ne se coche pas. */
+  coffret:150 };
 
 /* Tirages papier commandes des la reservation.
    LES MEMES PRIX QUE netlify/mbs-panier.mjs COTE CRM : le serveur recalcule
@@ -697,7 +702,7 @@ function dureeInc(t){
 function resolveInc(i){ return i.replace('@T', motSeance()).replace('@D', dureeInc()); }
 /* Les 100 euros de Noel d'une seance unique (le pack a les siens). */
 function remiseNoelSeance(){ return (state.section==='simple' && offreNoelActive()) ? REMISE_NOEL.montant : 0; }
-function total(){return prixBase()-remiseNoelSeance()+state.photos*PRIX.photoSupp+(state.album?PRIX.album:0)+tiragesDetail().total+(state.ext?state.extFrais:0);}
+function total(){return prixBase()-remiseNoelSeance()+state.photos*PRIX.photoSupp+(state.album?PRIX.album:0)+(state.coffret&&PRIX.coffret?PRIX.coffret:0)+tiragesDetail().total+(state.ext?state.extFrais:0);}
 const totalEl=document.getElementById('totalVal');
 
 /* ---------------------------------------------------------------
@@ -844,6 +849,12 @@ function render(){
   if(dn) dn.style.display=state.section==='mini'?'none':'';
   const album=document.getElementById('optAlbum');
   if(album) album.classList.toggle('active',state.album);
+  const coffret=document.getElementById('optCoffret');
+  if(coffret){
+    coffret.classList.toggle('active',!!(state.coffret&&PRIX.coffret));
+    coffret.classList.toggle('opt-bientot',!PRIX.coffret);
+    const cp=document.getElementById('coffretPrix'); if(cp) cp.textContent=PRIX.coffret?'+'+PRIX.coffret+' €':'Bientôt';
+  }
   document.getElementById('photoVal').textContent=state.photos;
   document.querySelectorAll('[data-tir-val]').forEach(el=>{el.textContent=state.tirages[el.dataset.tirVal]||0;});
   /* Le mur des tirages : les tailles commandees s'allument, avec leur
@@ -879,7 +890,8 @@ function render(){
     if(remiseNoelSeance()) L.push({n:'Prix de Noël',s:'100 € de moins sur votre séance',p:-remiseNoelSeance()});
   }
   if(state.photos>0)L.push({n:state.photos+' photo'+(state.photos>1?'s':'')+' supplémentaire'+(state.photos>1?'s':''),s:euro(PRIX.photoSupp)+' la photo',p:state.photos*PRIX.photoSupp});
-  if(state.album)L.push({n:'Album photo imprimé',s:'Vos plus belles images réunies',p:PRIX.album});
+  if(state.album)L.push({n:'Album photo imprimé',s:'25 à 50 photos, choisies dans votre galerie',p:PRIX.album});
+  if(state.coffret&&PRIX.coffret)L.push({n:'Coffret en bois',s:'15 photos 13 × 18, choisies dans votre galerie',p:PRIX.coffret});
   tiragesDetail().lignes.forEach(l=>L.push(l));
   if(state.ext&&state.extLabel){
     L.push({n:'Séance en extérieur',
@@ -1028,6 +1040,13 @@ document.addEventListener('click',e=>{
   state.tirages[cle]=Math.max(0,Math.min(n+(plus?1:-1),TIRAGE_MAX));
   render();
 });
+/* Le mur des tirages : verticaux (buffet) ou horizontaux (petit salon). */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.tir-orient [data-orient]'); if(!b) return;
+  const mur=document.getElementById('tirMur'); if(!mur) return;
+  mur.dataset.orient=b.dataset.orient;
+  document.querySelectorAll('.tir-orient [data-orient]').forEach(x=>{const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);});
+});
 /* Le papier des tirages : satine ou brillant. */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-papier]'); if(!b) return;
@@ -1050,6 +1069,11 @@ majAnnonceDuo();
 
 const optAlbum=document.getElementById('optAlbum');
 if(optAlbum) optAlbum.addEventListener('click',()=>{state.album=!state.album;render();});
+/* Coffret cache (classe « sans-produits » d'index.html, 18/12/2026) : il
+   ne se coche pas, ne compte pas et ne part pas au serveur. */
+if(document.documentElement.classList.contains('sans-produits')) PRIX.coffret=0;
+const optCoffret=document.getElementById('optCoffret');
+if(optCoffret) optCoffret.addEventListener('click',()=>{ if(!PRIX.coffret) return; state.coffret=!state.coffret; render(); });
 
 /* Les nombres de retouches annonces dans la section Avant/apres. Ecrits en
    dur dans le HTML, ils mentiraient le jour ou Matt change la grille : ils
@@ -1107,7 +1131,7 @@ function openBooking(viewOnly,choixMini){
     /* Le pack : une formule par seance. Le serveur refait le calcul et son
        montant seul compte ; ceci ne fait que le lui dire. */
     gammes:state.section==='duo'?{grossesse:state.duo.grossesse,naissance:state.duo.naissance}:null,
-    photos:state.photos,album:!!state.album,tirages:state.tirages,finition:state.finition,
+    photos:state.photos,album:!!state.album,coffret:!!(state.coffret&&PRIX.coffret),tirages:state.tirages,finition:state.finition,
     exterieur:(state.ext&&state.extLabel)?{adresse:state.extLabel,km:state.extKm,frais:state.extFrais}:null};
   paiementVoulu='acompte';   // ne vaut que pour l'ouverture qui vient de se faire
   bookModal.classList.add('show');
@@ -1492,7 +1516,7 @@ async function submitBooking(){
       // et le serveur disent bien la meme chose.
       body:JSON.stringify({type:bookState.type,
         section:bookState.section,gamme:bookState.gamme,gammes:bookState.gammes||null,
-        photos:bookState.photos,album:bookState.album,
+        photos:bookState.photos,album:bookState.album,coffret:!!bookState.coffret,
         tirages:bookState.tirages||{},
         finition:bookState.finition||'satin',
         /* le supplement du dimanche compte : le serveur refuse un ecran qui ne l'annonce pas */
