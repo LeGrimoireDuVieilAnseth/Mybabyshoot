@@ -7,10 +7,11 @@ const PRIX = { photoSupp:15, album:150, seuilAcompte:590, acompteBas:90, acompte
 /* Tirages papier commandes des la reservation.
    LES MEMES PRIX QUE netlify/mbs-panier.mjs COTE CRM : le serveur recalcule
    le total et refuse la reservation si les deux grilles divergent. */
+/* Prix du 18/12/2026 (Matt) : 15, 20 et 25 euros. */
 const TIRAGES = [
-  { cle:'20x30', nom:'20 × 30 cm', prix:10 },
-  { cle:'30x45', nom:'30 × 45 cm', prix:15 },
-  { cle:'40x60', nom:'40 × 60 cm', prix:20 }
+  { cle:'20x30', nom:'20 × 30 cm', prix:15 },
+  { cle:'30x45', nom:'30 × 45 cm', prix:20 },
+  { cle:'40x60', nom:'40 × 60 cm', prix:25 }
 ];
 const TIRAGE_ENVOI = 5, TIRAGE_ENVOI_OFFERT = 50, TIRAGE_MAX = 30;
 
@@ -22,7 +23,7 @@ function tiragesDetail(){
     const n=Math.max(0,Math.min(state.tirages[t.cle]||0,TIRAGE_MAX));
     if(!n) return;
     const p=n*t.prix; papier+=p; nb+=n;
-    lignes.push({n:n+' tirage'+(n>1?'s':'')+' '+t.nom, s:t.prix+' € le tirage', p:p});
+    lignes.push({n:n+' tirage'+(n>1?'s':'')+' '+t.nom, s:t.prix+' € le tirage, papier '+(state.finition==='brillant'?'brillant':'satiné'), p:p});
   });
   const envoi=(nb>0 && papier<TIRAGE_ENVOI_OFFERT)?TIRAGE_ENVOI:0;
   if(envoi) lignes.push({n:'Envoi postal', s:'offert à partir de '+TIRAGE_ENVOI_OFFERT+' € de tirages', p:envoi});
@@ -664,6 +665,8 @@ const COMPAROS = [
    4) Configurateur
    ===================================================================== */
 const state={section:'simple',type:'grossesse',gamme:GAMMES.simple[0].id,photos:0,album:false,tirages:{},
+  /* Le papier des tirages (18/12/2026) : 'satin' ou 'brillant', au meme prix. */
+  finition:'satin',
   /* Le pack n'a pas une formule mais deux, une par seance. */
   duo:{grossesse:'confort',naissance:'confort'},
   ext:false,extLabel:'',extKm:0,extFrais:0};
@@ -843,6 +846,17 @@ function render(){
   if(album) album.classList.toggle('active',state.album);
   document.getElementById('photoVal').textContent=state.photos;
   document.querySelectorAll('[data-tir-val]').forEach(el=>{el.textContent=state.tirages[el.dataset.tirVal]||0;});
+  /* Le mur des tirages : les tailles commandees s'allument, avec leur
+     nombre ; le papier choisi est coche. */
+  document.querySelectorAll('[data-tc]').forEach(el=>{
+    const n=state.tirages[el.dataset.tc]||0;
+    el.classList.toggle('on',n>0);
+    let b=el.querySelector('.nb');
+    if(n&&!b){b=document.createElement('span');b.className='nb';el.appendChild(b);}
+    if(b){ if(n) b.textContent='× '+n; else b.remove(); }
+  });
+  document.querySelectorAll('[data-tir-val]').forEach(el=>{const l=el.closest('.tir-l'); if(l) l.classList.toggle('on',(state.tirages[el.dataset.tirVal]||0)>0);});
+  document.querySelectorAll('[data-papier]').forEach(b=>{const on=b.dataset.papier===state.finition; b.classList.toggle('on',on); b.setAttribute('aria-checked',on);});
   const L=[];
   if(state.section==='duo'){
     /* Le pack se lit ligne par ligne : chaque seance avec SA formule, puis
@@ -1014,6 +1028,12 @@ document.addEventListener('click',e=>{
   state.tirages[cle]=Math.max(0,Math.min(n+(plus?1:-1),TIRAGE_MAX));
   render();
 });
+/* Le papier des tirages : satine ou brillant. */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-papier]'); if(!b) return;
+  state.finition=b.dataset.papier==='brillant'?'brillant':'satin';
+  render();
+});
 /* L'annonce de la remise, sous le titre "Votre formule" : celles qui
    hesitent entre une seance et deux doivent le voir AVANT de choisir. */
 const bandeauDuo=document.getElementById('duoAnnonce');
@@ -1087,7 +1107,7 @@ function openBooking(viewOnly,choixMini){
     /* Le pack : une formule par seance. Le serveur refait le calcul et son
        montant seul compte ; ceci ne fait que le lui dire. */
     gammes:state.section==='duo'?{grossesse:state.duo.grossesse,naissance:state.duo.naissance}:null,
-    photos:state.photos,album:!!state.album,tirages:state.tirages,
+    photos:state.photos,album:!!state.album,tirages:state.tirages,finition:state.finition,
     exterieur:(state.ext&&state.extLabel)?{adresse:state.extLabel,km:state.extKm,frais:state.extFrais}:null};
   paiementVoulu='acompte';   // ne vaut que pour l'ouverture qui vient de se faire
   bookModal.classList.add('show');
@@ -1474,6 +1494,7 @@ async function submitBooking(){
         section:bookState.section,gamme:bookState.gamme,gammes:bookState.gammes||null,
         photos:bookState.photos,album:bookState.album,
         tirages:bookState.tirages||{},
+        finition:bookState.finition||'satin',
         /* le supplement du dimanche compte : le serveur refuse un ecran qui ne l'annonce pas */
         totalAffiche:bookState.total+supBook(),
         origine:origineMemorisee(),

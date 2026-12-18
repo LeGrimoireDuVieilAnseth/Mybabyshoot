@@ -125,7 +125,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=49">
+<link rel="stylesheet" href="css/styles.css?v=50">
 <link rel="stylesheet" href="css/noel.css?v=5">
 <script>
 /* Le theme retenu de la derniere visite est applique tout de suite, sinon
@@ -465,32 +465,62 @@ try{
           </div>
           <!-- Tirages papier, commandes des la reservation. Les numeros des
                photos et l'adresse sont demandes apres la seance : au moment
-               de reserver, les photos n'existent pas encore. -->
-          <div class="opt-row">
-            <div class="ob"><div class="ot">Tirage 20 × 30 cm</div><div class="os">10 € le tirage</div></div>
-            <div class="stepper" role="group" aria-label="Tirages 20 par 30">
-              <button type="button" data-tir-moins="20x30" aria-label="Retirer">&minus;</button>
-              <span class="val" data-tir-val="20x30">0</span>
-              <button type="button" data-tir-plus="20x30" aria-label="Ajouter">+</button>
+               de reserver, les photos n'existent pas encore.
+               MIS EN AVANT le 18/12/2026 (Matt) comme dans la galerie : les
+               trois tailles encadrees au mur, a l'echelle, le papier satine
+               ou brillant, et « le cadre n'est pas fourni ». Les boutons
+               gardent leurs data-tir-* : app.js les gere comme avant. -->
+          <div class="tir-bloc" id="tirBloc">
+            <div class="tir-mur" aria-hidden="true">
+              <span class="tir-ech">À l'échelle</span>
+              <div class="tir-cadres">
+                <div class="tir-c" data-tc="20x30"><div class="tir-pp"><img src="images/galerie-demo/t-05.jpg" alt="" loading="lazy"></div><small>20 × 30</small></div>
+                <div class="tir-c" data-tc="30x45"><div class="tir-pp"><img src="images/galerie-demo/t-08.jpg" alt="" loading="lazy"></div><small>30 × 45</small></div>
+                <div class="tir-c" data-tc="40x60"><div class="tir-pp"><img src="images/galerie-demo/t-09.jpg" alt="" loading="lazy"></div><small>40 × 60</small></div>
+              </div>
+              <div class="tir-buffet"></div>
             </div>
-          </div>
-          <div class="opt-row">
-            <div class="ob"><div class="ot">Tirage 30 × 45 cm</div><div class="os">15 € le tirage</div></div>
-            <div class="stepper" role="group" aria-label="Tirages 30 par 45">
-              <button type="button" data-tir-moins="30x45" aria-label="Retirer">&minus;</button>
-              <span class="val" data-tir-val="30x45">0</span>
-              <button type="button" data-tir-plus="30x45" aria-label="Ajouter">+</button>
+            <div class="tir-tete">
+              <b>Vos photos sur papier</b>
+              <span>Imprimez vos plus belles photos, livrées chez vous.</span>
             </div>
-          </div>
-          <div class="opt-row">
-            <div class="ob"><div class="ot">Tirage 40 × 60 cm</div><div class="os">20 € le tirage</div></div>
-            <div class="stepper" role="group" aria-label="Tirages 40 par 60">
-              <button type="button" data-tir-moins="40x60" aria-label="Retirer">&minus;</button>
-              <span class="val" data-tir-val="40x60">0</span>
-              <button type="button" data-tir-plus="40x60" aria-label="Ajouter">+</button>
+            <div class="tir-l">
+              <span class="tir-ic" style="width:12px;height:18px" aria-hidden="true"></span>
+              <div class="ob"><div class="ot">20 × 30 cm <b class="tir-px">15 €</b></div><div class="os">Une étagère, un bureau</div></div>
+              <div class="stepper" role="group" aria-label="Tirages 20 par 30">
+                <button type="button" data-tir-moins="20x30" aria-label="Retirer">&minus;</button>
+                <span class="val" data-tir-val="20x30">0</span>
+                <button type="button" data-tir-plus="20x30" aria-label="Ajouter">+</button>
+              </div>
             </div>
+            <div class="tir-l">
+              <span class="tir-ic" style="width:16px;height:24px" aria-hidden="true"></span>
+              <div class="ob"><div class="ot">30 × 45 cm <b class="tir-px">20 €</b></div><div class="os">Une chambre, un couloir</div></div>
+              <div class="stepper" role="group" aria-label="Tirages 30 par 45">
+                <button type="button" data-tir-moins="30x45" aria-label="Retirer">&minus;</button>
+                <span class="val" data-tir-val="30x45">0</span>
+                <button type="button" data-tir-plus="30x45" aria-label="Ajouter">+</button>
+              </div>
+            </div>
+            <div class="tir-l">
+              <span class="tir-ic" style="width:20px;height:30px" aria-hidden="true"></span>
+              <div class="ob"><div class="ot">40 × 60 cm <b class="tir-px">25 €</b></div><div class="os">Au-dessus du canapé</div></div>
+              <div class="stepper" role="group" aria-label="Tirages 40 par 60">
+                <button type="button" data-tir-moins="40x60" aria-label="Retirer">&minus;</button>
+                <span class="val" data-tir-val="40x60">0</span>
+                <button type="button" data-tir-plus="40x60" aria-label="Ajouter">+</button>
+              </div>
+            </div>
+            <div class="tir-papier">
+              <div class="tir-papier-t">Le papier <small>(au même prix)</small></div>
+              <div class="tir-papiers" role="radiogroup" aria-label="Papier des tirages">
+                <button type="button" role="radio" data-papier="satin" class="on" aria-checked="true"><b>Satiné</b><span>Doux, peu de reflets</span></button>
+                <button type="button" role="radio" data-papier="brillant" aria-checked="false"><b>Brillant</b><span>Couleurs éclatantes, plus de reflets</span></button>
+              </div>
+            </div>
+            <p class="tir-note"><b>Le cadre n'est pas fourni</b> : vous recevez le tirage seul, prêt à encadrer.</p>
+            <div class="tir-apres"><b>Comment ça se passe ?</b> Après la séance, vous recevez votre galerie en ligne. C'est là que vous choisirez les photos à imprimer et que vous indiquerez votre adresse pour recevoir vos tirages. Envoi 5 €, offert à partir de 50 € de tirages.</div>
           </div>
-          <div class="ext-msg" style="margin-top:2px">Vous choisirez les photos à tirer après la séance, et vous me donnerez votre adresse à ce moment-là. Envoi 5 €, offert à partir de 50 € de tirages.</div>
 
           <!-- Album remis en vente le 16/09/2026, a 150 EUR. -->
           <div class="opt" data-opt="album" id="optAlbum">
@@ -706,6 +736,6 @@ try{
 </div>
 
 <script src="js/bon.js?v=8"></script>
-<script src="js/app.js?v=70"></script>
+<script src="js/app.js?v=71"></script>
 </body>
 </html>

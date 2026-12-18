@@ -413,6 +413,51 @@ section{padding:100px 0}
 .gamme-inc li.inc-fort{font-size:15px;line-height:1.35}
 .gamme-inc li.inc-fort b{font-size:16.5px;font-weight:800;color:var(--ink)}
 .gamme-inc li.inc-fort::before{top:7px;width:13px;height:7px;border-left-width:2.8px;border-bottom-width:2.8px}
+/* LES TIRAGES MIS EN AVANT dans les options (18/12/2026, Matt), comme dans
+   la galerie : les trois tailles encadrees au mur, a l'echelle (2,2 px par
+   cm), celles qu'elle commande s'allument ; le papier ; « cadre non fourni ». */
+.tir-bloc{border:1.5px solid var(--line);border-radius:16px;background:var(--cream);overflow:hidden;margin-bottom:11px}
+.tir-mur{position:relative;height:212px;background:radial-gradient(120% 90% at 30% 20%,#F4ECDF 0%,#E9DCC8 62%,#DCCBB2 100%)}
+.tir-mur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,#B99572,#9C7A58)}
+.tir-buffet{position:absolute;left:50%;bottom:0;width:262px;height:30px;margin-left:-131px;z-index:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#8A6A4C,#6E523A)}
+.tir-buffet::before{content:"";position:absolute;left:-6px;right:-6px;top:-7px;height:8px;border-radius:3px;background:#5E4430}
+.tir-ech{position:absolute;left:10px;top:10px;z-index:3;font-size:11px;font-weight:700;color:#7A6650;background:rgba(255,255,255,.7);border-radius:99px;padding:3px 9px}
+.tir-cadres{position:absolute;left:0;right:0;bottom:60px;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:18px}
+.tir-c{position:relative;background:#2E241B;padding:4px;box-shadow:0 12px 18px -10px rgba(40,26,14,.55);transition:box-shadow .25s,transform .25s}
+.tir-c[data-tc="20x30"]{width:52px;height:74px}
+.tir-c[data-tc="30x45"]{width:74px;height:107px}
+.tir-c[data-tc="40x60"]{width:96px;height:140px}
+.tir-pp{width:100%;height:100%;background:#FBF8F2;padding:9%;box-sizing:border-box}
+.tir-pp img{width:100%;height:100%;object-fit:cover;display:block}
+.tir-c small{position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#5E4430;white-space:nowrap}
+.tir-c.on{box-shadow:0 0 0 3px var(--gold),0 14px 22px -10px rgba(40,26,14,.6);transform:translateY(-3px)}
+.tir-c .nb{position:absolute;top:-9px;right:-9px;background:var(--gold);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px}
+.tir-tete{padding:14px 16px 6px;display:flex;flex-direction:column;gap:2px}
+.tir-tete b{font-family:var(--display);font-size:18px;letter-spacing:-.01em}
+.tir-tete span{font-size:13px;color:var(--ink-soft);line-height:1.45}
+.tir-l{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+.tir-l .tir-ic{flex:none;border:2px solid var(--ink-soft);border-radius:2px;opacity:.75}
+.tir-l .ob{flex:1;min-width:0}
+.tir-l .ot{font-weight:700;font-size:15px}
+.tir-l .tir-px{color:var(--cta);margin-left:4px}
+.tir-l .os{font-size:12.5px;color:var(--ink-soft)}
+.tir-l .stepper button{width:38px;height:38px}
+.tir-l .stepper .val{min-width:34px;font-size:16px}
+.tir-l.on .tir-ic{border-color:var(--gold);opacity:1}
+.tir-papier{padding:10px 16px 0;border-top:1px solid var(--line)}
+.tir-papier-t{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.tir-papier-t small{font-weight:600;letter-spacing:0;text-transform:none}
+.tir-papiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tir-papiers button{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:1px}
+.tir-papiers button b{font-family:var(--display);font-size:15px}
+.tir-papiers button span{font-size:12px;color:var(--ink-soft);line-height:1.3}
+.tir-papiers button.on{border-color:var(--cta);box-shadow:0 0 0 1.5px var(--cta) inset}
+.tir-papiers button.on::after{content:"✓";position:absolute;right:10px;top:8px;font-weight:800;color:var(--cta)}
+.tir-note{margin:10px 16px 0;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.tir-note b{color:var(--ink)}
+.tir-bloc > .ext-msg{padding:0 16px 14px}
+.tir-apres{margin:10px 16px 14px;padding:11px 13px;border-radius:12px;background:#fff;border:1px dashed var(--gold);font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.tir-apres b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
 .opt-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--cream);margin-bottom:11px}
 .opt-row .ot{font-weight:700;font-size:15px}
 .opt-row .os{font-size:12.5px;color:var(--ink-soft)}

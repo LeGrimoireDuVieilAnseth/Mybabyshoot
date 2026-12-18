@@ -363,6 +363,37 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .rc-tir .nm{font-size:13.5px;font-weight:800}
 .rc-tir .dt{font-size:13px;color:var(--ink-soft);grid-column:2}
 .rc-tir .pas{grid-row:1 / span 2;grid-column:3}
+/* le papier (satine ou brillant) et « cadre non fourni » (18/12/2026) */
+.sans-cadre{margin:8px 16px 0;font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.45}
+.sans-cadre b{color:var(--ink)}
+.papier{padding:10px 14px 0}
+.papier-t{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.papier-t small{font-weight:600;letter-spacing:0;text-transform:none}
+.papiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.papiers button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 10px;cursor:pointer;font-family:inherit;color:var(--ink);
+  text-align:left;display:flex;flex-direction:column;gap:1px;position:relative}
+.papiers button b{font-family:'Bricolage Grotesque',sans-serif;font-size:15px}
+.papiers button span{font-size:12px;color:var(--ink-soft);line-height:1.3}
+.papiers button.on{border-color:var(--cta);box-shadow:0 0 0 1.5px var(--cta) inset;background:#FFFCF7}
+.papiers button.on::after{content:"✓";position:absolute;right:10px;top:8px;font-weight:800;color:var(--cta)}
+.rc-papier{margin-top:12px}
+/* LES TIRAGES DEJA REGLES a la reservation (18/12/2026) : elle n'a plus
+   qu'a choisir la photo de chacun. */
+.inclus{border-color:#E3CDA4;background:linear-gradient(180deg,#FFFBF3,#fff)}
+.inclus-t{display:flex;align-items:center;gap:10px}
+.inclus-t .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center}
+.inclus-t .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inclus-t b{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;line-height:1.2}
+.inclus-t b small{display:block;font-family:Mulish,sans-serif;font-size:12.5px;font-weight:700;color:var(--ok)}
+.inclus > p{margin:8px 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.5}
+.slot{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.slot .vg{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#F1E7D7;grid-row:span 2;display:grid;place-items:center;color:var(--ink-soft);font-size:22px;font-weight:800}
+.slot .lb{font-size:14px;font-weight:800}
+.slot .lb small{font-weight:700;color:var(--ok);margin-left:6px}
+.slot select{width:100%;min-width:0;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.slot.vide select{border-color:var(--gold);background:#FFFBF3}
+.inclus .papier{padding:10px 0 0}
+.inclus .sans-cadre{margin:10px 0 0;text-align:left}
 .rc-plus{display:flex;align-items:center;gap:10px;margin-top:10px;background:#FFF7E8;border:1px solid #EAD6B0;border-radius:14px;padding:10px 14px;font-size:13.5px}
 .rc-plus p{margin:0;flex:1;line-height:1.45}
 .rc-plus button{flex:none;padding:9px 14px;font-size:13.5px}
@@ -447,6 +478,25 @@ let adresse = {};
    [{ adresse:{nom,ligne1,ligne2,cp,ville}, lignes:[{ id:"p004", cle:"20x30", n:2 }] }] */
 let envois = [];
 const ENVOIS_MAX = 5, LIGNES_MAX = 20;
+/* Le papier des tirages (18/12/2026, Matt) : satine ou brillant, au meme
+   prix, un seul choix pour toute la commande. Le serveur ne garde que ces
+   deux cles. */
+const PAPIERS = [{ cle: "satin", nom: "Satiné", d: "Doux, peu de reflets" },
+                 { cle: "brillant", nom: "Brillant", d: "Couleurs éclatantes, plus de reflets" }];
+let finition = "satin";
+function papiersHtml(){
+  return '<div class="papiers" role="radiogroup" aria-label="Papier des tirages">' + PAPIERS.map(x =>
+    '<button type="button" role="radio" aria-checked="' + (x.cle === finition) + '" data-fin="' + x.cle + '" class="' + (x.cle === finition ? "on" : "") + '">'
+    + '<b>' + x.nom + '</b><span>' + x.d + '</span></button>').join("") + '</div>';
+}
+function brancherPapiers(boite){
+  (boite || document).querySelectorAll("[data-fin]").forEach(b => b.onclick = () => {
+    finition = b.dataset.fin;
+    document.querySelectorAll("[data-fin]").forEach(x => { const on = x.dataset.fin === finition; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    garderBrouillon();
+  });
+}
+const SANS_CADRE = '<b>Le cadre n\'est pas fourni</b> : vous recevez le tirage seul, prêt à encadrer.';
 let filtre = "tout";
 let vueIdx = -1;
 let verrou = false;
@@ -476,16 +526,30 @@ const deuxSeances = () => G.duo && seancesEnLigne().length > 1;
 function dernieres(){ const l = G.seances || [], m = Math.max(0, ...l.map(x => x.at || 0)); return l.filter(x => (x.at || 0) === m).map(x => x.cle); }
 const motsDe = l => l.join(" et de ");
 function seancesDe(ids){ const s = new Set(G.photos.filter(p => ids.includes(p.id)).map(p => p.s)); return DUO.filter(k => s.has(k)); }
+/* Les tirages DEJA REGLES a la reservation (18/12/2026) : { "20x30": 2 }.
+   Ils se deduisent de sa commande, taille par taille, et leur envoi est
+   deja paye : pas de second port (meme calcul que mbs-galerie-cliente). */
+const inclusDe = () => (G && G.tiragesInclus) || {};
+const nbInclus = () => Object.values(inclusDe()).reduce((s, n) => s + (n || 0), 0);
 function totauxTirages(){
-  const t = {}; let papier = 0, nb = 0;
+  const t = {}; let nb = 0;
   for(const q of Object.values(tirages)) for(const [cle, n] of Object.entries(q)){
-    if(!n) continue;
-    const taille = GRILLE.tailles.find(x => x.cle === cle); if(!taille) continue;
-    t[cle] = (t[cle] || 0) + n; papier += n * taille.prix; nb += n;
+    if(!n || !GRILLE.tailles.some(x => x.cle === cle)) continue;
+    t[cle] = (t[cle] || 0) + n; nb += n;
   }
-  const envoi = nb > 0 && papier < GRILLE.envoiOffertDes ? GRILLE.envoi : 0;
-  return { t, papier, nb, envoi };
+  /* compris : la part deja reglee ; payant : le reste, seul facture. */
+  const compris = {}, payant = {}; let papier = 0, nbCompris = 0;
+  GRILLE.tailles.forEach(taille => {
+    const n = t[taille.cle] || 0; if(!n) return;
+    const c = Math.min(n, inclusDe()[taille.cle] || 0);
+    compris[taille.cle] = c; nbCompris += c;
+    if(n - c > 0){ payant[taille.cle] = n - c; papier += (n - c) * taille.prix; }
+  });
+  const envoi = papier > 0 && papier < GRILLE.envoiOffertDes && !nbInclus() ? GRILLE.envoi : 0;
+  return { t, papier, nb, envoi, compris, payant, nbCompris };
 }
+/* Combien de tirages deja regles d'une taille restent sans photo. */
+const inclusRestant = cle => Math.max(0, (inclusDe()[cle] || 0) - (totauxTirages().t[cle] || 0));
 function panier(){
   const lignes = [];
   const n = enPlus();
@@ -495,11 +559,13 @@ function panier(){
       m: prixPhotos(n) });
   }
   const tt = totauxTirages();
+  if(tt.nbCompris) lignes.push({ l: tt.nbCompris + " tirage" + (tt.nbCompris > 1 ? "s" : "") + " déjà réglé" + (tt.nbCompris > 1 ? "s" : ""),
+    d: "à la réservation, envoi compris", m: 0 });
   GRILLE.tailles.forEach(taille => {
-    const q = tt.t[taille.cle]; if(!q) return;
-    lignes.push({ l: q + " tirage" + (q > 1 ? "s" : "") + " " + taille.nom, d: taille.prix + " € le tirage", m: q * taille.prix });
+    const q = tt.payant[taille.cle]; if(!q) return;
+    lignes.push({ l: q + " tirage" + (q > 1 ? "s" : "") + " " + taille.nom + (tt.compris[taille.cle] ? " en plus" : ""), d: taille.prix + " € le tirage", m: q * taille.prix });
   });
-  if(tt.envoi) lignes.push({ l: envois.some(e => e.lignes.length) ? "Envoi postal chez vous" : "Envoi postal",
+  if(tt.envoi) lignes.push({ l: "Envoi postal",
     d: "offert à partir de " + GRILLE.envoiOffertDes + " € de vos tirages", m: tt.envoi });
   /* Les autres adresses : leurs tirages, et le port de chacune, jamais
      offert (meme calcul que lignesAutresEnvois, dans mbs-panier.mjs). */
@@ -536,7 +602,7 @@ function plafondAtteint(cle, ajout){
 const CLE_BROUILLON = "mbs-galerie-" + JETON;
 function garderBrouillon(){
   if(ESSAI || !JETON) return;
-  try { localStorage.setItem(CLE_BROUILLON, JSON.stringify({ adresse, envois, tirages })); } catch(e){}
+  try { localStorage.setItem(CLE_BROUILLON, JSON.stringify({ adresse, envois, tirages, finition })); } catch(e){}
 }
 function lireBrouillon(){
   if(ESSAI || !JETON) return;
@@ -545,6 +611,7 @@ function lireBrouillon(){
     if(!b) return;
     const ids = new Set(G.photos.map(p => p.id)), cles = new Set(GRILLE.tailles.map(t => t.cle));
     adresse = (b.adresse && typeof b.adresse === "object") ? b.adresse : {};
+    if(PAPIERS.some(x => x.cle === b.finition)) finition = b.finition;
     /* Ses propres tirages : ceux du serveur s'il en a (selection en attente
        de paiement), sinon ceux qu'elle avait choisis sur cet appareil. */
     if(!Object.keys(tirages).length && b.tirages && typeof b.tirages === "object"){
@@ -555,7 +622,8 @@ function lireBrouillon(){
         if(Object.keys(ok).length) tirages[id] = ok;
       });
     }
-    envois = (Array.isArray(b.envois) ? b.envois : []).slice(0, ENVOIS_MAX).map(e => ({
+    envois = [];   // plus d'envoi chez les proches (18/12/2026)
+    if(false) envois = (Array.isArray(b.envois) ? b.envois : []).slice(0, ENVOIS_MAX).map(e => ({
       adresse: (e && e.adresse && typeof e.adresse === "object") ? e.adresse : {},
       lignes: (e && Array.isArray(e.lignes) ? e.lignes : [])
         .filter(x => x && ids.has(x.id) && cles.has(x.cle) && x.n > 0).slice(0, LIGNES_MAX)
@@ -600,6 +668,7 @@ function installer(){
   coeurs = new Set((s ? s.coeurs : G.coeurs).filter(id => !deja.has(id)));
   tirages = s ? JSON.parse(JSON.stringify(s.tirages || {})) : {};
   notes = Object.assign({}, (s ? s.notes : G.notes) || {});
+  if(s && PAPIERS.some(x => x.cle === s.finition)) finition = s.finition;
   verrou = !!(s && !s.enAttente);
   if(verrou) oublierBrouillon(); else lireBrouillon();
   dessiner();
@@ -686,6 +755,10 @@ function dessiner(){
     + '</div>';
   h += '</div>';
 
+  /* Ses tirages deja regles a la reservation (18/12/2026) : une case a
+     part, en haut, ou elle n'a plus qu'a choisir la photo de chacun. */
+  if(nbInclus() && !verrou) h += '<div class="carte inclus" id="inclus">' + inclusHtml() + '</div>';
+
   if(s && s.enAttente && !DEMO){
     h += '<div class="carte" style="border-color:var(--gold)"><b>Votre paiement n\'est pas encore arrivé.</b>'
       + '<p style="margin:6px 0 0;color:var(--ink-soft);font-size:14.5px">' + (verification
@@ -706,6 +779,7 @@ function dessiner(){
     const pc = G.duo && seancesEnLigne().length ? couvertureDe(seancesEnLigne()[0]) : photoDeCouverture();
     if(cv && pc) cv.onclick = () => ouvrir(G.photos.indexOf(pc), G.photos);
   }
+  brancherInclus();
   if(DEMO) zone.querySelectorAll(".dl a").forEach(a => a.onclick = (e) => {
     e.preventDefault();
     alert("Dans votre galerie, ce bouton ouvre un lien WeTransfer ou SwissTransfer : toutes les photos de la séance, en pleine qualité.");
@@ -730,6 +804,54 @@ function brancherFiltres(){
 function majFiltres(){
   const f = document.getElementById("filtres"); if(!f) return;
   f.innerHTML = filtresHtml(); brancherFiltres();
+}
+/* ---------- LES TIRAGES DEJA REGLES (18/12/2026, Matt) ----------
+   Une ligne par tirage regle : elle choisit sa photo par son numero. Les
+   tirages sont les memes que ceux du bouton « Imprimer » (objet tirages) :
+   pour chaque taille, les premiers de la commande sont les deja regles. */
+function emplacementsInclus(){
+  const l = [];
+  GRILLE.tailles.forEach(t => {
+    const n = inclusDe()[t.cle] || 0; if(!n) return;
+    const pris = [];
+    G.photos.forEach(p => { const k = (tirages[p.id] || {})[t.cle] || 0; for(let i = 0; i < k; i++) pris.push(p.id); });
+    for(let i = 0; i < n; i++) l.push({ cle: t.cle, nom: t.nom, id: pris[i] || "" });
+  });
+  return l;
+}
+function inclusHtml(){
+  const em = emplacementsInclus(), faits = em.filter(x => x.id).length;
+  const nomDe = Object.fromEntries(G.photos.map(x => [x.id, x.nom]));
+  const aimees = G.photos.filter(p => coeurs.has(p.id)), autres = G.photos.filter(p => !coeurs.has(p.id));
+  const options = choisie => '<option value="">Choisir la photo (numéro)…</option>'
+    + (aimees.length ? '<optgroup label="Vos cœurs">' + aimees.map(p => '<option value="' + p.id + '"' + (p.id === choisie ? " selected" : "") + '>' + esc(p.nom) + '</option>').join("") + '</optgroup>' : "")
+    + '<optgroup label="' + (aimees.length ? "Les autres photos" : "Toutes les photos") + '">' + autres.map(p => '<option value="' + p.id + '"' + (p.id === choisie ? " selected" : "") + '>' + esc(p.nom) + '</option>').join("") + '</optgroup>';
+  return '<div class="inclus-t"><span class="ic">' + SVG_IMP + '</span><b>Vos tirages déjà réglés<small>✓ Payés à la réservation, envoi compris</small></b></div>'
+    + '<p>Il ne vous reste qu\'à choisir la photo de chacun' + (em.length > 1 ? ' (' + faits + ' sur ' + em.length + ' choisies)' : '')
+    + '. Envie d\'en commander d\'autres ? Touchez « Imprimer » sur une photo.</p>'
+    + em.map((x, i) => '<div class="slot' + (x.id ? "" : " vide") + '">'
+        + (x.id ? '<img class="vg" src="' + esc(vignette(x.id)) + '" alt="">' : '<span class="vg">?</span>')
+        + '<span class="lb">Tirage ' + esc(x.nom) + '<small>déjà réglé</small></span>'
+        + '<select data-slot="' + i + '" aria-label="Photo du tirage ' + esc(x.nom) + '">' + options(x.id) + '</select></div>').join("")
+    + '<div class="papier"><div class="papier-t">Le papier <small>(pour tous vos tirages)</small></div>' + papiersHtml() + '</div>'
+    + '<p class="sans-cadre">' + SANS_CADRE + '</p>';
+}
+function brancherInclus(){
+  const box = document.getElementById("inclus"); if(!box) return;
+  brancherPapiers(box);
+  box.querySelectorAll("[data-slot]").forEach(sel => sel.onchange = () => {
+    const x = emplacementsInclus()[Number(sel.dataset.slot)]; if(!x) return;
+    /* La photo d'avant laisse sa place a la nouvelle, sans payer. */
+    if(x.id){ const q = tirages[x.id] || {}; q[x.cle] = Math.max(0, (q[x.cle] || 0) - 1); if(!q[x.cle]) delete q[x.cle]; if(!Object.keys(q).length) delete tirages[x.id]; }
+    if(sel.value){ const q = tirages[sel.value] = tirages[sel.value] || {}; q[x.cle] = (q[x.cle] || 0) + 1; }
+    garderBrouillon(); majInclus();
+    if(document.getElementById("grille")){ dessinerGrille(); majFiltres(); }
+    majCompte();
+  });
+}
+function majInclus(){
+  const box = document.getElementById("inclus"); if(!box) return;
+  box.innerHTML = inclusHtml(); brancherInclus();
 }
 function allerASeance(cle){
   if(filtre !== "tout"){ filtre = "tout"; dessiner(); }
@@ -787,7 +909,7 @@ function aideHtml(){
          + "Vous pouvez en choisir davantage : " + euro(g.photo) + " la photo, et " + euro(g.photoDes10) + " l'unité à partir de " + g.grosDes + "."]
       : ["Guidez-moi avec vos cœurs ♡", "Votre formule Prestige comprend toutes les plus belles photos de la séance. Mettez un cœur sur vos préférées si vous le souhaitez : elles me guident, sans rien changer au prix."],
     ["Des tirages, si vous le souhaitez.", "Touchez « Imprimer » sur une photo, puis choisissez la taille : " + tailles + ". "
-      + "Envoi postal " + euro(g.envoi) + ", offert dès " + euro(g.envoiOffertDes) + " de tirages. Vous pouvez aussi faire envoyer des tirages directement chez vos proches."],
+      + "Envoi postal " + euro(g.envoi) + ", offert dès " + euro(g.envoiOffertDes) + " de tirages."],
     ["Validez votre sélection.", "Avec le bouton en bas de l'écran. S'il n'y a rien à régler, elle m'est envoyée tout de suite ; sinon, vous réglez en ligne, par carte, ou en 3 fois à partir de 150 €."],
   ];
   return '<details class="carte aide" id="aide"' + (aideOuverte() ? " open" : "") + '>'
@@ -1023,6 +1145,8 @@ addEventListener("pagehide", () => {
 });
 
 function majCompte(){
+  /* La case des tirages deja regles suit la commande (bouton Imprimer). */
+  if(!document.querySelector("#inclus select:focus")) majInclus();
   const n = coeurs.size, nbC = document.getElementById("nbC");
   if(nbC) nbC.textContent = n;
   const compte = document.getElementById("compte");
@@ -1201,6 +1325,7 @@ function dessinerImpression(){
     + '<div class="scene" aria-hidden="true"><span class="echelle">À l\'échelle</span>'
     + '<div class="cadre" id="impCadre"><div class="pp"><img src="' + esc(apercu(p.id)) + '" alt=""></div></div>'
     + '<div class="vase"><i></i><i></i><i></i></div><div class="buffet"></div></div>'
+    + '<p class="sans-cadre">' + SANS_CADRE + '</p>'
     + '<div class="tailles" role="radiogroup" aria-label="Taille du tirage">'
     + GRILLE.tailles.map(t => {
         const [a, b] = dimsDe(t.cle), k = .5;
@@ -1214,6 +1339,7 @@ function dessinerImpression(){
           + (USAGES[t.cle] ? '<span class="us">' + USAGES[t.cle] + '</span>' : "") + '</button>';
       }).join("")
     + '</div>'
+    + '<div class="papier"><div class="papier-t">Le papier <small>(au même prix, pour tous vos tirages)</small></div>' + papiersHtml() + '</div>'
     + '<div class="imp-act"><div class="pas"><button id="impMoins" aria-label="Un de moins">−</button><span class="q" id="impQ">1</span>'
     + '<button id="impPlus" aria-label="Un de plus">+</button></div>'
     + '<button class="btn btn-plein" id="impAjout"></button></div>'
@@ -1224,9 +1350,7 @@ function dessinerImpression(){
         ? '<div class="imp-conseil" id="impConseil"><p><b>Mon conseil :</b> choisissez-la aussi pour la retouche, elle rendra encore mieux sur papier.</p>'
           + '<button class="btn btn-clair" id="impCoeur">♡ La choisir</button></div>' : "")
     + '<div class="imp-bas"><button class="btn btn-clair" id="impFin">Continuer à regarder</button>'
-    + '<button class="btn btn-plein" id="impCommande"' + (totauxTirages().nb ? "" : " hidden") + '>Voir ma commande</button></div>'
-    + '<p class="imp-proches">Au moment de valider, vous pourrez aussi faire envoyer des tirages directement chez vos proches ('
-    + GRILLE.envoi + ' € de port par adresse).</p>';
+    + '<button class="btn btn-plein" id="impCommande"' + (totauxTirages().nb ? "" : " hidden") + '>Voir ma commande</button></div>';
   impF.innerHTML = h;
   const cadre = document.getElementById("impCadre");
   /* La premiere taille s'affiche sans animation, les suivantes glissent. */
@@ -1238,6 +1362,7 @@ function dessinerImpression(){
   document.getElementById("impMoins").onclick = () => { impQte = Math.max(1, impQte - 1); majImpression(); };
   document.getElementById("impPlus").onclick = () => { impQte = Math.min(GRILLE.tiragesMax, impQte + 1); majImpression(); };
   document.getElementById("impAjout").onclick = ajouterTirage;
+  brancherPapiers(impF);
   const ic = document.getElementById("impCoeur");
   if(ic) ic.onclick = () => { basculer(impId); const c = document.getElementById("impConseil");
     if(c) c.innerHTML = '<p><b>♥ Choisie pour la retouche.</b></p>'; };
@@ -1256,7 +1381,11 @@ function majImpression(){
   document.getElementById("impQ").textContent = impQte;
   document.getElementById("impMoins").disabled = impQte <= 1;
   const t = GRILLE.tailles.find(x => x.cle === impCle) || { nom: "", prix: 0 };
-  document.getElementById("impAjout").textContent = "Ajouter " + (impQte > 1 ? impQte + " tirages" : "au panier") + " · " + eur(impQte * t.prix);
+  /* Des tirages deja regles de cette taille sans photo : ils passent en
+     premier, sans rien a payer (18/12/2026). */
+  const dispo = inclusRestant(impCle), gratuits = Math.min(dispo, impQte), aPayer = impQte - gratuits;
+  document.getElementById("impAjout").textContent = "Ajouter " + (impQte > 1 ? impQte + " tirages" : "au panier") + " · "
+    + (aPayer ? (gratuits ? gratuits + " déjà réglé" + (gratuits > 1 ? "s" : "") + " + " : "") + eur(aPayer * t.prix) : "déjà réglé" + (impQte > 1 ? "s" : ""));
   /* Les tirages deja commandes de cette photo, modifiables ici. */
   const q = tirages[impId] || {};
   const lignes = GRILLE.tailles.filter(x => q[x.cle]);
@@ -1270,14 +1399,20 @@ function majImpression(){
   document.querySelectorAll("#impPanier [data-im]").forEach(x => x.onclick = () => { changerTirage(impId, x.dataset.im, -1); majImpression(); });
   impF.querySelectorAll(".taille").forEach(x => {
     const n = q[x.dataset.t] || 0; let dj = x.querySelector(".dj");
+    const r = inclusRestant(x.dataset.t);
+    let rg = x.querySelector(".rg");
+    if(r && !rg){ rg = document.createElement("span"); rg.className = "us rg"; rg.style.cssText = "color:var(--ok);font-weight:800"; x.appendChild(rg); }
+    if(rg){ if(r) rg.textContent = r + " déjà réglé" + (r > 1 ? "s" : ""); else rg.remove(); }
     if(n && !dj){ dj = document.createElement("span"); dj.className = "dj"; x.prepend(dj); }
     if(dj){ if(n) dj.textContent = "× " + n; else dj.remove(); }
   });
   /* La livraison : ce qu'il manque pour qu'elle soit offerte. */
   const tt = totauxTirages(), seuil = GRILLE.envoiOffertDes, manque = Math.max(0, seuil - tt.papier);
   const livr = document.getElementById("impLivr");
-  livr.className = "livr" + (tt.nb && !manque ? " offert" : "");
-  livr.innerHTML = !tt.nb
+  livr.className = "livr" + ((tt.nb && !manque) || nbInclus() ? " offert" : "");
+  livr.innerHTML = nbInclus()
+    ? '✓ <b>Livraison déjà réglée</b> avec vos tirages de la réservation.'
+    : !tt.nb
     ? 'Livraison chez vous : ' + GRILLE.envoi + ' €, <b>offerte dès ' + seuil + ' € de tirages</b>.'
     : manque
       ? 'Plus que <b>' + eur(manque) + '</b> de tirages et la livraison chez vous est offerte.<div class="jg"><i style="width:' + Math.round(tt.papier / seuil * 100) + '%"></i></div>'
@@ -1319,7 +1454,8 @@ function pubTirages(){
     + '<div class="pub-txt"><span class="k">Tirages photo</span><h3>Et si vous les imprimiez ?</h3>'
     + '<p>Vos plus belles photos sur papier, livrées chez vous. Du ' + esc(noms[0].replace(/\s*cm$/, "")) + ' au ' + esc(noms[noms.length - 1])
     + ', <b>à partir de ' + prixMin + ' €</b>.</p>'
-    + '<p>Livraison offerte dès ' + GRILLE.envoiOffertDes + ' € de tirages. Un cadeau tout trouvé pour les grands-parents.</p>'
+    + '<p>Papier satiné ou brillant, au même prix. Tirage seul, le cadre n\'est pas fourni.</p>'
+    + '<p>Livraison offerte dès ' + GRILLE.envoiOffertDes +' € de tirages. Un cadeau tout trouvé pour les grands-parents.</p>'
     + '<button class="btn" id="pubGo">' + SVG_IMP.replace('<svg', '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2"') + 'Choisir une photo à imprimer</button></div>'
     + '</div>';
 }
@@ -1340,6 +1476,10 @@ function recap(garder){
      n'est pas pris maintenant lui reste pour plus tard, rien a confirmer. */
   if(libres > 0 && !seanceAVenir() && !confirm("Il vous reste " + libres + " photo" + (libres > 1 ? "s" : "") + " comprise" + (libres > 1 ? "s" : "")
     + " dans votre formule à choisir.\n\nValider quand même ?")) return;
+  /* Des tirages deja regles sans photo choisie (18/12/2026). */
+  const sansPhoto = GRILLE.tailles.reduce((s2, t) => s2 + inclusRestant(t.cle), 0);
+  if(sansPhoto > 0 && !confirm("Vous n'avez pas encore choisi la photo de " + sansPhoto + " tirage" + (sansPhoto > 1 ? "s" : "")
+    + " déjà réglé" + (sansPhoto > 1 ? "s" : "") + ".\n\nValider quand même ? Je vous la demanderai.")) return;
   }
   const y = window.scrollY;
 
@@ -1367,13 +1507,15 @@ function recap(garder){
       + Object.entries(tirages).flatMap(([id, q]) => GRILLE.tailles.filter(t => q[t.cle]).map(t =>
           '<div class="rc-tir"><img src="' + esc(vignette(id)) + '" alt="">'
           + '<span class="nm">' + esc(nomDe[id] || id) + '</span>'
-          + '<span class="dt">' + esc(t.nom) + ' · ' + t.prix + ' € le tirage</span>'
+          + '<span class="dt">' + esc(t.nom) + (inclusDe()[t.cle] ? '' : ' · ' + t.prix + '\u00a0€ le tirage') + '</span>'
           + '<div class="pas"><button data-rtm="' + id + '|' + t.cle + '" aria-label="Un de moins">−</button><span class="q">' + q[t.cle] + '</span>'
           + '<button data-rtp="' + id + '|' + t.cle + '" aria-label="Un de plus">+</button></div></div>')).join("")
       + '</div>'
-      + (manque ? '<div class="rc-plus"><p>Plus que <b>' + eur(manque) + '</b> de tirages et la livraison vous est offerte.</p>'
+      + '<div class="rc-papier"><div class="papier-t">Le papier <small>(au même prix, pour tous vos tirages)</small></div>' + papiersHtml() + '</div>'
+      + '<p class="sans-cadre" style="margin:10px 0 0;text-align:left">' + SANS_CADRE + '</p>'
+      + (manque && !nbInclus() ? '<div class="rc-plus"><p>Plus que <b>' + eur(manque) + '</b> de tirages et la livraison vous est offerte.</p>'
           + '<button class="btn btn-clair" id="rcEncore">Ajouter des tirages</button></div>' : "");
-  } else if(!envois.length){
+  } else {
     const prixMin = Math.min(...GRILLE.tailles.map(t => t.prix));
     h += '<div class="rc-plus" style="margin-top:16px"><p><b>Et un tirage de votre photo préférée ?</b> À partir de ' + prixMin + ' €, livré chez vous.</p>'
       + '<button class="btn btn-clair" id="rcEncore">Choisir des tirages</button></div>';
@@ -1385,11 +1527,9 @@ function recap(garder){
       + champ("adL2", "Complément d'adresse (facultatif)", adresse.ligne2)
       + '<div class="duo">' + champ("adCp", "Code postal", adresse.cp) + champ("adVille", "Ville", adresse.ville) + '</div>';
   }
-  h += '<div id="rcEnvois"></div>'
-    + '<button class="btn btn-clair large" id="rcAjout" style="margin-top:6px">Envoyer des tirages à d\'autres personnes</button>'
-    + '<p class="note" id="rcNote" style="margin-top:6px">Vos proches reçoivent leurs tirages chez eux. Frais de port : '
-    + GRILLE.envoi + ' € par adresse.</p>'
-    + '<div id="erreurs"></div><div id="rcPaie"></div>'
+  /* L'envoi de tirages a d'autres personnes est retire (18/12/2026,
+     Matt : « ça rajoute trop de complexité »). */
+  h += '<div id="erreurs"></div><div id="rcPaie"></div>'
     + '<button class="btn btn-clair large" style="margin-top:8px" id="retour">Revenir aux photos</button></div>';
   zone.innerHTML = h;
   document.getElementById("barre").hidden = true;
@@ -1558,7 +1698,7 @@ async function envoyer(paiement, bouton){
   let r, j;
   try {
     r = await fetch(API + "?g=" + JETON, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "valider", coeurs: [...coeurs], notes: notesAEnvoyer(), tirages, adresse, paiement,
+      body: JSON.stringify({ action: "valider", coeurs: [...coeurs], notes: notesAEnvoyer(), tirages, adresse, paiement, finition,
         envois: envois.map(e => ({ adresse: e.adresse, tirages: versTirages(e.lignes) })) }) });
     j = await r.json();
   } catch(e){ j = { ok: false, messages: ["Connexion impossible. Réessayez dans un instant."] }; }
@@ -1582,9 +1722,11 @@ function demo(){
         transfert: "#", retouches: "", photos, coeurs: [], selection: null, statut: "envoyee", expiresAt: Date.now() + 80 * 86400000,
         demoT: Object.fromEntries(photos.map((p, i) => [p.id, "/images/galerie-demo/t-" + num(i) + ".jpg"])),
         demoV: Object.fromEntries(photos.map((p, i) => [p.id, "/images/galerie-demo/v-" + num(i) + ".jpg"])) };
+  /* ?demo=1&inclus=1 : une cliente qui a pris deux tirages en reservant. */
+  if(params.get("inclus") === "1") G.tiragesInclus = { "20x30": 2, "40x60": 1 };
   GRILLE = { photo: 15, photoDes10: 10, grosDes: 5, photosMax: 60,
-             tailles: [{ cle: "20x30", nom: "20 × 30 cm", prix: 10 }, { cle: "30x45", nom: "30 × 45 cm", prix: 15 },
-                       { cle: "40x60", nom: "40 × 60 cm", prix: 20 }],
+             tailles: [{ cle: "20x30", nom: "20 × 30 cm", prix: 15 }, { cle: "30x45", nom: "30 × 45 cm", prix: 20 },
+                       { cle: "40x60", nom: "40 × 60 cm", prix: 25 }],
              tiragesMax: 30, envoi: 5, envoiOffertDes: 50 };
   installer();
 }
