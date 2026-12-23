@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Ma galerie | Mybabyshoot</title>
+<meta name="description" content="Retrouvez votre galerie privée Mybabyshoot avec votre code.">
+<link rel="icon" href="/images/marque/icone-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/marque/icone-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/images/marque/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#FAF4EA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Mulish:wght@400..800&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF4EA;--ink:#322619;--ink-soft:#80705C;--line:#E6D8C3;--cta:#5E4430;--gold:#C2A06B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Mulish,system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+.marque{display:block;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:24px 16px 6px}
+main{flex:1;width:100%;max-width:500px;margin:0 auto;padding:22px 16px 40px}
+.carte{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 24px 26px;box-shadow:0 24px 60px -40px rgba(60,40,20,.55)}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-size:31px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h1 i{font-family:Fraunces,serif;font-weight:500}
+.carte > p{margin:0 0 20px;color:var(--ink-soft)}
+label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
+.code{width:100%;height:72px;border:2px solid var(--line);border-radius:18px;background:#FFFCF7;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;letter-spacing:.16em;text-align:center;color:var(--ink);text-transform:uppercase;padding:0 8px}
+.code::placeholder{color:#D9CBB4}
+.code:focus{outline:none;border-color:var(--cta)}
+.code.faux{border-color:#B4413C;animation:non .35s}
+@keyframes non{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+button{width:100%;height:56px;margin-top:14px;border:0;border-radius:99px;background:var(--cta);color:var(--cream);font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#msg{margin:12px 0 0;font-size:14.5px;color:#B4413C;font-weight:700;min-height:0}
+#msg:empty{display:none}
+.aide{margin-top:18px;font-size:14.5px;color:var(--ink-soft)}
+.aide b{color:var(--ink)}
+.aide p{margin:0 0 9px}
+.aide a{color:var(--cta);font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.code.faux{animation:none}}
+</style>
+</head>
+<body>
+<a class="marque" href="/">Mybabyshoot</a>
+<main>
+  <form class="carte" id="form" novalidate>
+    <h1>Ma <i>galerie</i></h1>
+    <p>Entrez votre code : vous retrouvez vos photos et vos cœurs, là où vous en étiez.</p>
+    <label for="code">Votre code à 6 caractères</label>
+    <input class="code" id="code" name="code" placeholder="ABC234" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="msg">
+    <div id="msg" role="alert"></div>
+    <button id="go">Ouvrir ma galerie</button>
+  </form>
+  <div class="aide">
+    <p><b>Où trouver mon code ?</b> Dans le mail reçu avec vos photos, juste sous le bouton de la galerie. Il ressemble à ABC234.</p>
+    <p><b>Vous ne l'avez plus ?</b> Appelez-moi au <a href="tel:+33647765417">06 47 76 54 17</a>, je vous le redonne tout de suite.</p>
+  </div>
+</main>
+<script>
+/* « MA GALERIE » (23/12/2026, Matt) : la cliente tape le code recu par mail et
+   arrive sur sa galerie, comme si elle avait touche le lien. Le code ne sert
+   qu'a ca (ni bon cadeau, ni reservation). C'est le serveur qui le reconnait :
+   rien n'est verifie ici, et rien n'est garde sur l'appareil. */
+const API = "https://matt-crm.netlify.app/.netlify/functions/mbs-galerie-cliente";
+const champ = document.getElementById("code"), msg = document.getElementById("msg"), go = document.getElementById("go");
+const propre = v => v.toUpperCase().replace(/[^A-Z0-9]/g, "");
+/* Six caracteres colles : un espace ou un tiret tape par habitude s'en va
+   tout seul. Un lien de galerie colle ici marche aussi. */
+champ.addEventListener("input", () => {
+  msg.textContent = ""; champ.classList.remove("faux");
+  const lien = /galerie(?:\.html)?\?(?:.*&)?g=([A-Za-z0-9]{16})/.exec(champ.value);
+  if(lien){ location.href = "/galerie.html?g=" + lien[1].toUpperCase(); return; }
+  const c = propre(champ.value).slice(0, 6);
+  if(c !== champ.value){ const k = propre(champ.value.slice(0, champ.selectionStart)).length; champ.value = c; champ.setSelectionRange(k, k); }
+});
+function refus(t){ msg.textContent = t; champ.classList.remove("faux"); void champ.offsetWidth; champ.classList.add("faux"); champ.focus(); }
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = propre(champ.value);
+  if(code.length !== 6){ refus("Le code a 6 caractères, par exemple ABC234."); return; }
+  go.disabled = true; go.textContent = "Un instant…";
+  let r = null, j = {};
+  try { r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "code", code }) }); j = await r.json(); } catch(x){}
+  if(j && j.ok && j.jeton){ location.href = "/galerie.html?g=" + j.jeton; return; }
+  go.disabled = false; go.textContent = "Ouvrir ma galerie";
+  refus(!r ? "Connexion impossible. Vérifiez votre internet, puis réessayez."
+    : j.erreur === "trop" ? j.message
+    : j.erreur === "expiree" ? "Cette galerie n'est plus en ligne : elles le restent six mois. Appelez-moi au 06 47 76 54 17."
+    : j.erreur === "preparation" ? "Votre galerie arrive bientôt, je termine de la préparer."
+    : "Ce code n'est pas reconnu. Vérifiez-le dans votre mail : il n'y a ni la lettre O ni le chiffre 0.");
+});
+if(matchMedia("(pointer:fine)").matches) champ.focus();
+</script>
+</body>
+</html>

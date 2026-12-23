@@ -130,7 +130,8 @@
   }
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=52">
+<link rel="stylesheet" href="css/styles.css?v=54">
+<link rel="stylesheet" href="css/decors.css?v=3">
 <link rel="stylesheet" href="css/noel.css?v=5">
 <script>
 /* Le theme retenu de la derniere visite est applique tout de suite, sinon
@@ -153,18 +154,22 @@ try{
   <a href="#top" class="brand">Mybabyshoot<span class="brand-par">par Matt la Photo</span></a>
   <nav class="nav">
     <a href="#avis">Avis</a>
-    <a href="#galerie">Galerie</a>
+    <a href="#galerie">Photos</a>
     <a href="#tarifs">Tarif et réservation</a>
     <a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a>
     <a href="#tarifs" class="js-gift-nav">Bon cadeau</a>
+    <!-- L'acces des clientes a leur galerie, avec le code recu par mail (23/12/2026).
+         « Galerie » (les photos publiques) s'appelle « Photos » : deux « galerie » se confondraient. -->
+    <a href="/ma-galerie" class="nav-gal"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 15.5l-5-4.5-8 8"/></svg>Ma galerie</a>
     <a href="#" class="btn btn-coral js-reserve">Réserver ma date</a>
   </nav>
+  <a href="/ma-galerie" class="nav-gal nav-gal-tel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 15.5l-5-4.5-8 8"/></svg>Ma galerie</a>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
 <div class="mobile-nav" id="mobileNav">
   <button class="close" id="closeNav" aria-label="Fermer">&times;</button>
-  <a href="#avis">Avis</a><a href="#galerie">Galerie</a><a href="#tarifs">Tarif et réservation</a><a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a><a href="#tarifs" class="js-gift-nav">Bon cadeau</a><a href="#" class="js-reserve">Réserver</a>
+  <a href="#avis">Avis</a><a href="#galerie">Photos</a><a href="#tarifs">Tarif et réservation</a><a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a><a href="#tarifs" class="js-gift-nav">Bon cadeau</a><a href="/ma-galerie">Ma galerie</a><a href="#" class="js-reserve">Réserver</a>
 </div>
 
 <!-- HERO -->
@@ -460,40 +465,19 @@ try{
                trois tailles encadrees au mur, a l'echelle, le papier satine
                ou brillant, et « le cadre n'est pas fourni ». Les boutons
                gardent leurs data-tir-* : app.js les gere comme avant. -->
-          <div class="tir-bloc" id="tirBloc">
-            <!-- Deux murs (18/12/2026, Matt) : les tirages verticaux au-dessus
-                 d'un buffet, et les HORIZONTAUX au-dessus d'un canape, avec
-                 une lampe et une plante. Memes tailles, meme echelle. -->
-            <div class="tir-mur" id="tirMur" data-orient="v">
-              <span class="tir-ech" aria-hidden="true">À l'échelle</span>
-              <div class="tir-cadres tir-v" aria-hidden="true">
-                <div class="tir-c" data-tc="20x30"><div class="tir-pp"><img src="images/galerie-demo/t-05.jpg" alt="" loading="lazy"></div><small>20 × 30</small></div>
-                <div class="tir-c" data-tc="30x45"><div class="tir-pp"><img src="images/galerie-demo/t-08.jpg" alt="" loading="lazy"></div><small>30 × 45</small></div>
-                <div class="tir-c" data-tc="40x60"><div class="tir-pp"><img src="images/galerie-demo/t-09.jpg" alt="" loading="lazy"></div><small>40 × 60</small></div>
-              </div>
-              <div class="tir-buffet tir-v" aria-hidden="true"></div>
-              <div class="tir-cadres tir-h" aria-hidden="true">
-                <div class="tir-c" data-tc="20x30"><div class="tir-pp"><img src="images/galerie-demo/t-06.jpg" alt="" loading="lazy"></div><small>30 × 20</small></div>
-                <div class="tir-c" data-tc="30x45"><div class="tir-pp"><img src="images/galerie-demo/t-12.jpg" alt="" loading="lazy"></div><small>45 × 30</small></div>
-                <div class="tir-c" data-tc="40x60"><div class="tir-pp"><img src="images/galerie-demo/t-11.jpg" alt="" loading="lazy"></div><small>60 × 40</small></div>
-              </div>
-              <div class="tir-salon tir-h" aria-hidden="true">
-                <span class="tir-lampe"><i></i></span>
-                <span class="tir-canape"><i></i></span>
-                <span class="tir-plante"><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-            <div class="tir-orient" role="group" aria-label="Sens des tirages">
-                <button type="button" data-orient="v" class="on" aria-pressed="true"><span class="tir-o-ic v"></span>Verticaux</button>
-                <button type="button" data-orient="h" aria-pressed="false"><span class="tir-o-ic h"></span>Horizontaux</button>
-              </div>
+          <div class="tir-bloc tir-vide" id="tirBloc">
             <div class="tir-tete">
               <b>Vos photos sur papier</b>
-              <span>Imprimez vos plus belles photos, livrées chez vous.</span>
+              <span>Des petits tirages, des moyens, des grands&nbsp;: voici quelques idées pour les accrocher chez vous.</span>
             </div>
+            <!-- Les pieces (23/12/2026, Matt) : les memes que dans la galerie de
+                 la cliente, avec des photos Mybabyshoot. Dessinees par app.js
+                 (bloc « LES TIRAGES AU MUR ») et js/decors.js. -->
+            <div class="tir-piece" id="tirPiece"></div>
+            <div class="tir-part"><b>Combien en voulez-vous ?</b><span>Vous choisirez les photos après la séance, en les touchant dans votre galerie.</span></div>
             <div class="tir-l">
               <span class="tir-ic" style="width:12px;height:18px" aria-hidden="true"></span>
-              <div class="ob"><div class="ot">20 × 30 cm <b class="tir-px">15 €</b></div><div class="os">Une étagère, un bureau</div></div>
+              <div class="ob"><div class="ot">Petit <b class="tir-px">15 €</b></div><div class="os">20 × 30 cm</div></div>
               <div class="stepper" role="group" aria-label="Tirages 20 par 30">
                 <button type="button" data-tir-moins="20x30" aria-label="Retirer">&minus;</button>
                 <span class="val" data-tir-val="20x30">0</span>
@@ -502,7 +486,7 @@ try{
             </div>
             <div class="tir-l">
               <span class="tir-ic" style="width:16px;height:24px" aria-hidden="true"></span>
-              <div class="ob"><div class="ot">30 × 45 cm <b class="tir-px">20 €</b></div><div class="os">Une chambre, un couloir</div></div>
+              <div class="ob"><div class="ot">Moyen <b class="tir-px">20 €</b></div><div class="os">30 × 45 cm</div></div>
               <div class="stepper" role="group" aria-label="Tirages 30 par 45">
                 <button type="button" data-tir-moins="30x45" aria-label="Retirer">&minus;</button>
                 <span class="val" data-tir-val="30x45">0</span>
@@ -511,7 +495,7 @@ try{
             </div>
             <div class="tir-l">
               <span class="tir-ic" style="width:20px;height:30px" aria-hidden="true"></span>
-              <div class="ob"><div class="ot">40 × 60 cm <b class="tir-px">25 €</b></div><div class="os">Au-dessus du canapé</div></div>
+              <div class="ob"><div class="ot">Grand <b class="tir-px">25 €</b></div><div class="os">40 × 60 cm</div></div>
               <div class="stepper" role="group" aria-label="Tirages 40 par 60">
                 <button type="button" data-tir-moins="40x60" aria-label="Retirer">&minus;</button>
                 <span class="val" data-tir-val="40x60">0</span>
@@ -525,8 +509,8 @@ try{
                 <button type="button" role="radio" data-papier="brillant" aria-checked="false"><b>Brillant</b><span>Couleurs éclatantes, plus de reflets</span></button>
               </div>
             </div>
-            <p class="tir-note"><b>Le cadre n'est pas fourni</b> : vous recevez le tirage seul, prêt à encadrer.</p>
-            <div class="tir-apres"><b>Comment ça se passe ?</b> Après la séance, vous recevez votre galerie en ligne. C'est là que vous choisirez les photos à imprimer et que vous indiquerez votre adresse pour recevoir vos tirages. Envoi 5 €, offert à partir de 50 € de tirages.</div>
+            <p class="tir-note"><b>Le cadre n'est pas fourni</b> : vous recevez le tirage seul, prêt à encadrer. Envoi 5 €, offert à partir de 50 € de tirages.</p>
+            <div class="tir-apres"><b>Livrés chez vous</b> Vous indiquerez votre adresse dans votre galerie en ligne, en choisissant vos photos.</div>
           </div>
 
           <!-- Album remis en vente le 16/09/2026, a 150 EUR ; 190 EUR depuis le 18/12/2026 (Matt). -->
@@ -690,7 +674,7 @@ try{
         </a>
       </div>
       <div><h4>Contact</h4><a href="tel:0647765417">06 47 76 54 17</a><a href="https://www.instagram.com/mybabyshoot/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@matt_la_photo" target="_blank" rel="noopener">TikTok</a></div>
-      <div><h4>Le studio</h4><a href="#tarifs">Tarif et réservation</a><a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a><a href="#" class="js-reserve">Réserver</a></div>
+      <div><h4>Le studio</h4><a href="#tarifs">Tarif et réservation</a><a href="/album-coffret.html" class="produit-vitrine">Album et coffret</a><a href="#" class="js-reserve">Réserver</a><a href="/ma-galerie">Ma galerie</a></div>
     </div>
     <div class="fbot"><span>SIRET 807 463 443 &nbsp;·&nbsp; Mybabyshoot</span><span><a href="legal.html">CGV &nbsp;·&nbsp; Mentions légales et confidentialité</a></span></div>
   </div>
@@ -753,6 +737,7 @@ try{
 </div>
 
 <script src="js/bon.js?v=8"></script>
-<script src="js/app.js?v=73"></script>
+<script src="js/decors.js?v=3"></script>
+<script src="js/app.js?v=75"></script>
 </body>
 </html>

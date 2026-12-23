@@ -8,6 +8,8 @@
 <link rel="icon" href="/images/marque/icone-48.png?v=2" sizes="48x48" type="image/png">
 <link rel="icon" href="/images/marque/icone-192.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/images/marque/apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-title" content="Mes photos">
+<meta name="application-name" content="Mes photos">
 <meta property="og:site_name" content="Mybabyshoot">
 <meta property="og:title" content="Votre galerie | Mybabyshoot">
 <meta property="og:image" content="https://www.mybabyshoot.fr/images/marque/partage.jpg?v=2">
@@ -18,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Mulish:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/decors.css?v=3">
 <style>
 /* Les memes couleurs et les memes polices que payer.html et le site. */
 :root{--cream:#FAF4EA;--ink:#322619;--ink-soft:#80705C;--line:#E6D8C3;--cta:#5E4430;--gold:#C2A06B;
@@ -169,7 +172,7 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
   color:var(--cta);display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 2px 8px -2px rgba(0,0,0,.25)}
 .rc-notes{display:grid;gap:6px}
 .rc-note{font-size:14px;line-height:1.45;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rc-note b{margin-right:8px}
+.rc-note{display:flex;align-items:center;gap:12px} .rc-note img{flex:none;width:52px;height:52px;object-fit:cover;border-radius:9px;background:#EFE5D5}
 .tirages{margin-top:12px}
 .tirages .titre{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
 .tl{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
@@ -286,23 +289,9 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .imp-tete b{flex:1;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;letter-spacing:-.01em;line-height:1.2}
 .imp-tete b small{display:block;font-family:Mulish,sans-serif;font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:0}
 .imp-x{width:38px;height:38px;border-radius:50%;border:0;background:#EFE3D0;color:var(--ink);font-size:21px;cursor:pointer;line-height:1}
-/* la mise en scene : un mur, un buffet, la photo encadree a l'echelle */
-.scene{position:relative;height:262px;margin:6px 14px 0;border-radius:18px;overflow:hidden;
-  background:radial-gradient(120% 90% at 30% 20%,#F4ECDF 0%,#E9DCC8 62%,#DCCBB2 100%)}
-.scene::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#B99572,#9C7A58)}
-.buffet{position:absolute;left:50%;bottom:0;width:236px;height:46px;margin-left:-118px;border-radius:4px 4px 0 0;
-  background:linear-gradient(180deg,#8A6A4C,#6E523A);box-shadow:0 -2px 0 #A0805F inset}
-.buffet::before{content:"";position:absolute;left:-6px;right:-6px;top:-7px;height:8px;border-radius:3px;background:#5E4430}
-.vase{position:absolute;bottom:53px;left:50%;margin-left:78px;width:18px;height:34px;border-radius:9px 9px 6px 6px;background:#F3EEE6;
-  box-shadow:inset -4px 0 0 rgba(0,0,0,.06)}
-.vase i{position:absolute;bottom:28px;width:4px;height:42px;background:#7C8B62;border-radius:2px;transform-origin:bottom}
-.vase i:nth-child(1){left:7px;transform:rotate(-14deg)} .vase i:nth-child(2){left:8px;height:50px} .vase i:nth-child(3){left:9px;transform:rotate(16deg)}
-.vase i::after{content:"";position:absolute;top:-6px;left:-4px;width:12px;height:12px;border-radius:50%;background:#9FAE80}
-.cadre{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#2E241B;padding:5px;
-  box-shadow:0 14px 22px -10px rgba(40,26,14,.55),0 2px 4px rgba(40,26,14,.3);transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
-.cadre .pp{width:100%;height:100%;background:#FBF8F2;padding:9%;box-sizing:border-box}
-.cadre img{width:100%;height:100%;object-fit:cover;display:block}
-.echelle{position:absolute;right:12px;top:10px;font-size:11.5px;font-weight:700;color:#7A6650;background:rgba(255,255,255,.7);border-radius:99px;padding:3px 9px}
+.scene{margin:6px 14px 0;border-radius:18px}
+.imp-f .onglets-p{padding:9px 14px 0} .imp-f .onglets-p button{min-height:0;padding:7px 4px 6px;font-size:11.5px;gap:2px;border-radius:12px} .imp-f .onglets-p svg{width:20px;height:20px}
+.imp-info{margin:10px 14px 0;font-size:12.5px;line-height:1.5;color:var(--ink-soft);background:#FFF7E8;border:1px solid #EAD6B0;border-radius:12px;padding:8px 12px}
 /* les tailles */
 .tailles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 14px 4px}
 .taille{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:11px 6px 10px;text-align:center;cursor:pointer;
@@ -337,24 +326,74 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .imp-bas .btn{flex:1;padding:12px 10px;font-size:14.5px}
 .imp-proches{margin:10px 14px 0;font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.5}
 
-/* la carte « Et si vous les imprimiez ? », glissee entre les rangees */
-.pub-imp{display:grid;grid-template-columns:1fr;gap:0;border-radius:20px;overflow:hidden;margin:4px 0;
-  background:linear-gradient(135deg,#3A2C20,#5E4430);color:#fff;box-shadow:0 22px 50px -30px rgba(35,27,25,.8)}
-@media(min-width:760px){.pub-imp{grid-template-columns:1.1fr 1fr}}
-.pub-mur{position:relative;height:180px;background:radial-gradient(110% 100% at 40% 25%,#F3EADB,#E2D2BA);overflow:hidden}
-@media(min-width:760px){.pub-mur{height:auto;min-height:230px}}
-.pub-cad{position:absolute;left:50%;bottom:52px;width:300px;height:90px;transform:translateX(-50%);transform-origin:bottom center}
-@media(min-width:760px){.pub-cad{bottom:64px;transform:translateX(-50%) scale(1.55)}}
-.pub-mur .pc{position:absolute;background:#2E241B;padding:4px;box-shadow:0 12px 18px -10px rgba(40,26,14,.6)}
-.pub-mur .pc div{width:100%;height:100%;background:#FBF8F2;padding:8%;box-sizing:border-box}
-.pub-mur .pc img{width:100%;height:100%;object-fit:cover;display:block}
-.pub-mur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(180deg,#B99572,#9C7A58)}
-.pub-txt{padding:18px 20px 20px}
-.pub-txt .k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E9CF9E}
-.pub-txt h3{font-family:'Bricolage Grotesque',sans-serif;font-size:23px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em}
-.pub-txt p{margin:0 0 6px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
-.pub-txt p b{color:#fff}
-.pub-txt .btn{margin-top:10px;background:linear-gradient(135deg,#D8B97F,#B08A52);color:#2B1F14}
+/* APRES LES RETOUCHES (23/12/2026, Matt) : ses photos retouchees au mur, et
+   de quoi les commander en tirage. */
+.murs{background:linear-gradient(180deg,#FFFBF3,#fff);border:1.5px solid #E3CDA4;border-radius:22px;padding:20px 0 18px;margin:16px 0;overflow:hidden}
+@media(max-width:600px){.murs{margin-left:-16px;margin-right:-16px;border-radius:0;border-left:0;border-right:0}}
+.murs-t{padding:0 20px 14px}
+.murs-t .k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A9834D}
+.murs-t h2{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;line-height:1.15;letter-spacing:-.01em;margin:5px 0 6px}
+.murs-t p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+/* une seule piece a la fois, avec ses onglets (« un seul [cadran], avec des petits onglets ») */
+.murs .onglets-p{margin:0 20px 12px;max-width:690px}
+.murs .piece{margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mur-b{padding:14px 20px 0;display:flex;flex-direction:column;gap:12px}
+.mur-b b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;line-height:1.2}
+.mur-b .q{display:block;font-size:13.5px;color:var(--ink-soft);margin:2px 0 0}
+@media(min-width:760px){.murs .piece{margin:0 20px;border:0;border-radius:18px}.mur-b .compos{grid-template-columns:repeat(14,1fr);gap:8px}.mur-b .compos button{height:52px}.murs .onglets-p button{flex-direction:row;gap:9px;min-height:50px;font-size:14px}}
+/* dans la grille, avant les retouches */
+.grille .murs{margin:8px 0;width:100%;box-sizing:border-box}
+@media(max-width:600px){.grille .murs{margin-left:-16px;margin-right:-16px;width:auto}}
+.murs-n{margin:12px 20px 0;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.murs-n b{color:var(--ink)}
+.murs-c{margin:18px 20px 0;padding:18px 16px;background:#fff;border:1.5px solid #E3CDA4;border-radius:18px;text-align:center}
+.murs-c h3{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;letter-spacing:-.01em;margin:0 0 3px} .murs-c p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-soft)}
+.murs-x{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:14px 0} .murs-x div{flex:0 1 112px;display:flex;flex-direction:column;align-items:center}
+.murs-x b{font-size:14.5px;margin-top:7px} .murs-x span{font-size:12px;color:var(--ink-soft)} .murs-x em{font-style:normal;font-weight:800;font-size:15.5px;color:var(--cta)}
+.murs-c .btn.large{max-width:420px} .murs-m{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)} .murs-m > b{color:var(--ok);font-size:14.5px} .murs-m div{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:10px 0 8px} .murs-c .murs-m p{font-size:12.5px}
+.murs-m button{position:relative;width:60px;height:60px;border:0;padding:0;border-radius:12px;background:#EFE3D0;cursor:pointer} .murs-m img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.murs-m i{position:absolute;right:-5px;top:-5px;min-width:23px;height:23px;border-radius:99px;background:var(--cta);color:#fff;font:800 13px/23px Mulish,sans-serif}
+.ict{display:block;flex:none;border:2px solid #A9834D;border-radius:2px;background:#FFFBF3}
+/* CHOISIR SES TIRAGES : toucher une miniature, puis + ou - */
+.chx-r{margin:4px 16px 0;padding:9px 13px;border-radius:13px;background:#F2F8F4;border:1px solid #CFE6D8;color:var(--ok);font-size:13.5px;line-height:1.45} .chx-r[hidden]{display:none}
+.chx-t{padding:13px 16px 8px;font-size:13px;font-weight:800;color:var(--ink-soft)}
+.chx-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px} @media(min-width:560px){.chx-g{grid-template-columns:repeat(6,1fr)}}
+.imp-tete + .chx-r + .chx-g{padding-top:8px}
+.chx-g button{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#EFE3D0;-webkit-tap-highlight-color:transparent}
+.chx-g img{width:100%;height:100%;object-fit:cover;display:block}
+.chx-g .a{box-shadow:0 0 0 2.5px var(--cta)} .chx-g .ici{box-shadow:0 0 0 3.5px #C9893B}
+.chx-g i{position:absolute;right:5px;top:5px;min-width:25px;height:25px;border-radius:99px;background:var(--cta);color:#fff;font:800 14px/25px Mulish,sans-serif;text-align:center}
+.chx-b{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:5;margin:16px 0 calc(-18px - env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -16px rgba(60,40,20,.45)}
+.chx-v{margin:0;padding:17px 16px;text-align:center;font-weight:800;font-size:15px;color:#A66A1F}
+.chx-p{display:flex;gap:12px;align-items:center;padding:10px 14px 6px} .chx-p > img{flex:none;width:84px;height:112px;object-fit:cover;border-radius:12px}
+.chx-p .l{flex:1;min-width:0} .chx-p .tl{gap:8px;padding:4px 0} .chx-p .ict{display:none} .chx-p .n b{font-size:15px} .chx-p .n small{display:block;font-size:12px;line-height:1.2}
+.chx-p .px{font-weight:800;font-size:14.5px;color:var(--cta);white-space:nowrap} .chx-p .px.ok{color:var(--ok);font-size:12.5px;text-align:right;line-height:1.3} .chx-p .px small{display:block;font-weight:600;font-size:11.5px;color:var(--ink-soft)} .chx-p .pas button{width:36px;height:36px}
+@media(min-width:560px){.chx-p .ict{display:block;transform:scale(.8)} .chx-p .n small{display:inline;margin-left:4px;font-size:13px}}
+.chx-i{margin:0 14px 8px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)} .chx-i button{border:0;background:none;padding:0;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--coeur);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.chx-f{display:flex;align-items:center;gap:12px;padding:10px 16px 12px;border-top:1px solid var(--line)} .chx-f .t{flex:1;min-width:0}
+.chx-f .t b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;line-height:1.15} .chx-f .t span{display:block;font-size:12.5px;line-height:1.3;color:var(--ink-soft)} .chx-f .btn{flex:none;padding:13px 17px}
+.icone .code{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)} .icone .code b{display:inline;font-family:inherit;font-size:inherit;letter-spacing:.06em;color:var(--ink)}
+.carte.cmds p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.carte.cmds .li{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.carte.cmds .li:first-of-type{border-top:0}
+
+/* L'ICONE « MES PHOTOS » (23/12/2026) : retrouver sa galerie sans chercher le mail */
+.icone{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #E3CDA4;border-radius:18px;padding:13px 15px;margin:14px 0;position:relative}
+.icone .ic{flex:none;width:52px;height:52px;border-radius:13px;box-shadow:0 6px 14px -6px rgba(60,40,20,.45);display:block}
+.icone .t{flex:1;min-width:0;padding-right:18px}
+.icone b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;line-height:1.25}
+.icone p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.icone .btn{flex:none;padding:11px 16px;font-size:14.5px}
+.icone .x{position:absolute;right:6px;top:4px;width:30px;height:30px;border:0;background:none;color:var(--ink-soft);font-size:19px;line-height:1;cursor:pointer}
+@media(max-width:560px){.icone{flex-wrap:wrap}.icone .btn{width:100%}}
+.ic-etapes{list-style:none;padding:0;margin:14px 0 4px;counter-reset:ic}
+.feuille .ic-etapes li{counter-increment:ic;display:flex;margin:0;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.feuille .ic-etapes li:first-child{border-top:0}
+.feuille .ic-etapes li::before{content:counter(ic);position:static;transform:none;border:0;flex:none;width:28px;height:28px;border-radius:50%;background:var(--cta);color:var(--cream);font-weight:800;font-size:13.5px;display:grid;place-items:center}
+.ic-etapes svg{width:24px;height:24px;flex:none;margin-left:auto;fill:none;stroke:var(--cta);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic-ou{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ic-ou p{margin:0 0 9px;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.ic-ou .btn{padding:11px 16px;font-size:14.5px;margin:0 6px 6px 0}
 
 /* les tirages dans le recapitulatif, en images */
 .rc-tirs{display:grid;gap:8px}
@@ -386,13 +425,19 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .inclus-t b{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;line-height:1.2}
 .inclus-t b small{display:block;font-family:Mulish,sans-serif;font-size:12.5px;font-weight:700;color:var(--ok)}
 .inclus > p{margin:8px 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.5}
-.slot{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.slot .vg{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#F1E7D7;grid-row:span 2;display:grid;place-items:center;color:var(--ink-soft);font-size:22px;font-weight:800}
-.slot .lb{font-size:14px;font-weight:800}
-.slot .lb small{font-weight:700;color:var(--ok);margin-left:6px}
-.slot select{width:100%;min-width:0;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
-.slot.vide select{border-color:var(--gold);background:#FFFBF3}
-.inclus .papier{padding:10px 0 0}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.slot{width:74px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;color:var(--ink);text-align:center}
+.slot img,.slot .vg{width:74px;height:74px;border-radius:13px;object-fit:cover;display:grid;place-items:center;margin-bottom:5px}
+.slot .vg{border:2px dashed var(--gold);background:#FFFBF3;color:#A9834D;font-size:26px;font-weight:700}
+.slot b{display:block;font-size:13.5px;line-height:1.2} .slot small{font-size:11.5px;color:var(--ink-soft)}
+/* En ajouter : un encadre a part, avec un vrai bouton. */
+.inclus-p{margin-top:12px;padding:14px;border-radius:16px;background:#FBEFD9;border:1.5px solid #E3C48F;display:flex;flex-direction:column;gap:11px}
+.inclus-p .slots{margin:10px 0 8px}.inclus-p .slot,.inclus-p .slot img{width:62px}.inclus-p .slot img{height:62px}.inclus-p .slot b{font-family:inherit;font-size:13px}
+.inclus-p .x > b{font-family:'Bricolage Grotesque',sans-serif;font-size:16.5px;line-height:1.2}
+.inclus-p p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#6B5A45} .inclus-p em{font-style:normal;font-weight:800;color:var(--ink)}
+.btn-or{background:#B98A45;color:#fff} .btn-or:hover{background:#9C7234} .btn-or span{font-size:20px;line-height:0;margin-right:3px;vertical-align:-1px}
+@media(min-width:620px){.inclus-p{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}.inclus-p .btn{flex:none}}
+.inclus .papier{padding:12px 0 0}
 .inclus .sans-cadre{margin:10px 0 0;text-align:left}
 .rc-plus{display:flex;align-items:center;gap:10px;margin-top:10px;background:#FFF7E8;border:1px solid #EAD6B0;border-radius:14px;padding:10px 14px;font-size:13.5px}
 .rc-plus p{margin:0;flex:1;line-height:1.45}
@@ -513,6 +558,7 @@ body.en-choix{padding-top:64px}
 <div class="feuille-voile" id="feuilleVoile" hidden role="dialog" aria-modal="true"><div class="feuille" id="feuille"></div></div>
 <div class="choix-barre" id="choixBarre" hidden><div class="in"><div class="t" id="choixTxt"></div><button class="btn" id="choixFin">Terminé</button></div></div>
 
+<script src="/js/decors.js?v=3"></script>
 <script>
 /* LA GALERIE DE LA CLIENTE.
 
@@ -596,7 +642,7 @@ let produits = { coffret: false, album: false };
 let choix = { coffret: new Set(), album: new Set() };
 let modeChoix = "";
 const prodInclus = () => (G && G.produitsInclus) || {};
-const prodActif = k => !!((enVente() && produits[k]) || prodInclus()[k]);
+const prodActif = k => !apres && !!((enVente() && produits[k]) || prodInclus()[k]);
 const physique = () => totauxTirages().nb > 0 || prodActif("coffret") || prodActif("album");
 const SVG_PHOTO = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
 const SVG_COFFRET = '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></svg>';
@@ -785,8 +831,26 @@ let vueIdx = -1;
 let verrou = false;
 
 /* ---------- les images ---------- */
-const vignette = id => DEMO ? G.demoT[id] : API + "?g=" + JETON + "&t=" + id;
-const apercu   = id => DEMO ? G.demoV[id] : API + "?g=" + JETON + "&v=" + id;
+/* Une photo retouchee se montre retouchee, partout (23/12/2026). n : sa
+   version, pour qu'une photo refaite ne soit pas masquee par le cache. */
+const retouchee = id => ((G && G.retouchees) || {})[id] || null;
+const imageDe = (id, k) => API + "?g=" + JETON + (retouchee(id) ? "&" + k + "r=" + id + "&n=" + retouchee(id).n : "&" + k + "=" + id);
+const vignette = id => DEMO ? G.demoT[id] : imageDe(id, "t");
+const apercu   = id => DEMO ? G.demoV[id] : imageDe(id, "v");
+/* APRES LES RETOUCHES : son choix est envoye (verrou), mais des retouches
+   sont arrivees, et les tirages rouvrent. Une commande a part, qui ne
+   touche pas a sa selection (action « tirages » de mbs-galerie-cliente). */
+let apres = false;
+const achatOuvert = () => !verrou || apres;
+/* Les photos que Matt a retouchees : celles dont il a depose l'apercu, et
+   celles d'un choix dont les retouches sont parties. */
+function retoucheesIds(){
+  const s = G.selection, ids = new Set(Object.keys(G.retouchees || {}));
+  (G.passees || []).forEach(t => { if(t.retouches) (t.coeurs || []).forEach(id => ids.add(id)); });
+  if(s && !s.enAttente && G.retouches) (s.coeurs || []).forEach(id => ids.add(id));
+  return ids;
+}
+const listeRetouchees = () => { const ids = retoucheesIds(); return G.photos.filter(p => ids.has(p.id)); };
 
 /* ---------- les prix, copie exacte de mbs-panier.mjs, pour afficher ---------- */
 function prixPhotos(n){
@@ -797,7 +861,7 @@ function prixPhotos(n){
 /* Ce qui reste compris pour ce choix : tout le total, sauf dans une galerie
    a deux seances ou un premier choix en a deja pris une part. */
 const reste = () => G.quota ? (G.quotaRestant != null ? G.quotaRestant : G.quota) : 0;
-const enPlus = () => G.quota ? Math.max(0, coeurs.size - reste()) : 0;
+const enPlus = () => G.quota && !apres ? Math.max(0, coeurs.size - reste()) : 0;
 const restera = () => Math.max(0, reste() - coeurs.size);
 /* Les seances d'une galerie a deux seances, et celle qui n'est pas encore
    arrivee (en general la naissance). */
@@ -830,9 +894,12 @@ function totauxTirages(){
   });
   /* Pas de port pour les tirages s'ils partent avec le coffret ou l'album
      (envoi offert), ou avec des tirages deja regles. */
-  const envoi = papier > 0 && papier < GRILLE.envoiOffertDes && !nbInclus() && !prodActif("coffret") && !prodActif("album") ? GRILLE.envoi : 0;
+  const envoi = papier > 0 && papier < GRILLE.envoiOffertDes && !(apres ? nbCompris : nbInclus()) && !prodActif("coffret") && !prodActif("album") ? GRILLE.envoi : 0;
   return { t, papier, nb, envoi, compris, payant, nbCompris };
 }
+/* L'envoi est-il deja paye, avec les tirages de la reservation ? Apres les
+   retouches, seulement si un de ceux-la est dans CETTE commande. */
+const portRegle = tt => !!(apres ? tt.nbCompris : nbInclus());
 /* Combien de tirages deja regles d'une taille restent sans photo. */
 const inclusRestant = cle => Math.max(0, (inclusDe()[cle] || 0) - (totauxTirages().t[cle] || 0));
 function panier(){
@@ -899,16 +966,20 @@ function plafondAtteint(cle, ajout){
 /* Son adresse et ses envois restent sur son appareil le temps de payer :
    si elle quitte la page de paiement, elle ne retape rien. Rien de tout
    cela ne part ailleurs qu'au moment de valider. */
-const CLE_BROUILLON = "mbs-galerie-" + JETON;
+const cleBrouillon = () => "mbs-galerie-" + JETON + (apres ? "-tirages" : "");
+/* Combien de commandes de tirages deja passees : un panier garde d'avant
+   une commande payee ne revient pas dans le suivant. */
+const nbCommandes = () => ((G && G.commandes) || []).filter(c => !c.enAttente).length;
 function garderBrouillon(){
   if(ESSAI || !JETON) return;
-  try { localStorage.setItem(CLE_BROUILLON, JSON.stringify({ adresse, envois, tirages, finition, produits, choixCoffret: [...choix.coffret], choixAlbum: [...choix.album] })); } catch(e){}
+  try { localStorage.setItem(cleBrouillon(), JSON.stringify({ cmd: nbCommandes(), adresse, envois, tirages, finition, produits, choixCoffret: [...choix.coffret], choixAlbum: [...choix.album] })); } catch(e){}
 }
 function lireBrouillon(){
   if(ESSAI || !JETON) return;
   try {
-    const b = JSON.parse(localStorage.getItem(CLE_BROUILLON) || "null");
+    const b = JSON.parse(localStorage.getItem(cleBrouillon()) || "null");
     if(!b) return;
+    if(apres && (b.cmd || 0) !== nbCommandes()) b.tirages = null;
     const ids = new Set(G.photos.map(p => p.id)), cles = new Set(GRILLE.tailles.map(t => t.cle));
     adresse = (b.adresse && typeof b.adresse === "object") ? b.adresse : {};
     if(PAPIERS.some(x => x.cle === b.finition)) finition = b.finition;
@@ -936,7 +1007,7 @@ function lireBrouillon(){
     }));
   } catch(e){}
 }
-function oublierBrouillon(){ try { localStorage.removeItem(CLE_BROUILLON); } catch(e){} }
+function oublierBrouillon(){ try { localStorage.removeItem(cleBrouillon()); } catch(e){} }
 
 /* ---------- chargement ---------- */
 function message(titre, texte){
@@ -965,7 +1036,7 @@ async function charger(){
   installer();
   /* Retour de Stripe : le paiement est enregistre par le webhook, qui peut
      arriver quelques secondes apres la cliente. On relit jusqu'a le voir. */
-  if(RETOUR_OK && G.selection && G.selection.enAttente) attendrePaiement();
+  if(RETOUR_OK && enAttenteDePaiement()) attendrePaiement(); else verification = false;
   if(RETOUR_MONTEE) attendreMontee();
 }
 
@@ -973,25 +1044,32 @@ function installer(){
   const s = G.selection;
   deja = new Set((G.passees || []).flatMap(t => t.coeurs || []));
   coeurs = new Set((s ? s.coeurs : G.coeurs).filter(id => !deja.has(id)));
-  tirages = s ? JSON.parse(JSON.stringify(s.tirages || {})) : {};
+  verrou = !!(s && !s.enAttente);
+  apres = verrou && !!G.tiragesApres;
+  /* Apres les retouches, le panier de tirages est neuf (ou celui d'une
+     commande pas encore payee) : ceux de sa selection sont deja commandes. */
+  const attente = (G.commandes || []).find(c => c.enAttente);
+  tirages = JSON.parse(JSON.stringify((apres ? (attente || {}).tirages : s && s.tirages) || {}));
   notes = Object.assign({}, (s ? s.notes : G.notes) || {});
-  if(s && PAPIERS.some(x => x.cle === s.finition)) finition = s.finition;
+  const papierDeja = (apres && attente && attente.finition) || (s && s.finition);
+  if(PAPIERS.some(x => x.cle === papierDeja)) finition = papierDeja;
   /* Le coffret et l'album d'une selection en attente (ou envoyee). */
   const sp = (s && s.produits) || {};
   produits = { coffret: !!(sp.coffret && sp.coffret.achat), album: !!(sp.album && sp.album.achat) };
   choix = { coffret: new Set((sp.coffret && sp.coffret.photos) || []), album: new Set((sp.album && sp.album.photos) || []) };
-  verrou = !!(s && !s.enAttente);
-  if(verrou) oublierBrouillon(); else lireBrouillon();
+  if(!achatOuvert()) oublierBrouillon(); else lireBrouillon();
+  if(apres && listeRetouchees().length && filtre === "tout") filtre = "retouchees";
   dessiner();
 }
 
+const enAttenteDePaiement = () => !!((G.selection && G.selection.enAttente) || (G.commandes || []).some(c => c.enAttente));
 let verification = RETOUR_OK;
 async function attendrePaiement(){
   for(let i = 0; i < 10; i++){
     await new Promise(r => setTimeout(r, 2500));
     try {
       const j = await (await fetch(API + "?g=" + JETON, { cache: "no-store" })).json();
-      if(j.ok && j.galerie.selection && j.galerie.selection.paye){ verification = false; G = j.galerie; installer(); return; }
+      if(j.ok && j.galerie.selection && !j.galerie.selection.enAttente && !(j.galerie.commandes || []).some(c => c.enAttente)){ verification = false; G = j.galerie; installer(); return; }
     } catch(e){}
   }
   /* Toujours rien apres 25 secondes : on n'affiche plus "je verifie" a
@@ -1015,7 +1093,7 @@ function dessiner(){
          : APERCU ? '<div class="demo"><b>Aperçu.</b> Voici ce que verra ' + (G.prenom ? esc(G.prenom) : "la cliente")
            + '. Tu peux tout essayer : les cœurs, les tirages et la commande ne sont pas enregistrés, rien n\'est envoyé ni payé.</div>' : "")
     + couverture()
-    + (G.retouches ? '<p class="sous">Vos photos retouchées sont prêtes.</p>'
+    + (G.retouches ? ''
        : verrou ? '<p class="sous">Votre sélection m\'a bien été envoyée, merci ! Vos photos retouchées vous seront livrées entre 10 et 15 jours, selon la charge de travail : vous les recevrez par mail.'
          + (seanceAVenir() ? ' Les photos de votre séance ' + seanceAVenir() + ' arriveront ensuite ici, au même lien'
            + (G.quota ? ' : vous choisirez alors avec ' + restera() + ' photo' + (restera() > 1 ? "s" : "") + ' retouchée' + (restera() > 1 ? "s" : "") + ' comprise' + (restera() > 1 ? "s" : "") + '.' : '.') : "") + '</p>'
@@ -1034,14 +1112,21 @@ function dessiner(){
       + '<a class="btn btn-plein" href="' + esc(c.lien) + '" target="_blank" rel="noopener">Télécharger mes photos' + esc(de) + ' retouchées</a></div>';
   });
 
-  h += aideHtml();
+  h += iconeHtml(false);
+  /* Ses commandes de tirages, et ses photos retouchees au mur. */
+  h += commandesHtml();
+  if(auxRetouchees()) h += '<div id="mursBloc">' + mursHtml() + '</div>';
 
-  h += '<div class="haut">';
+  /* Son choix est fait et livre : le mode d'emploi des coeurs, la jauge et
+     la formule superieure n'ont plus lieu d'etre. */
+  if(!apres) h += aideHtml();
+
+  h += apres && !liensAttendus().length ? '<div>' : '<div class="haut">';
   /* la formule et la jauge */
   /* Les photos offertes par Matt se voient : "dont 5 offertes". */
   const offertes = G.offertes ? ', dont ' + G.offertes + ' offerte' + (G.offertes > 1 ? "s" : "") : "";
   const avant = (G.passees || []).length;
-  h += '<div class="carte formule"><b>' + (G.duo ? 'Grossesse et naissance' : G.nomFormule ? 'Formule ' + esc(G.nomFormule) : 'Vos photos retouchées') + '</b>'
+  if(!apres) h += '<div class="carte formule"><b>' + (G.duo ? 'Grossesse et naissance' : G.nomFormule ? 'Formule ' + esc(G.nomFormule) : 'Vos photos retouchées') + '</b>'
     + (G.quota
       ? '<p>' + G.quota + ' photos retouchées comprises' + offertes
         + (G.duo ? ', à répartir entre vos deux séances comme vous le souhaitez.' : ', que vous choisissez.')
@@ -1076,7 +1161,7 @@ function dessiner(){
   if(monteeVue) h += '<div class="carte ok-montee"><b>C\'est fait : vous êtes en formule ' + esc(monteeVue) + ' !</b>'
     + '<p style="margin:6px 0 0;color:var(--ink-soft);font-size:14.5px">' + (G.quota ? 'Vous pouvez maintenant choisir ' + G.quota + ' photos à retoucher.' : 'Mettez un cœur sur vos préférées.')
     + (G.transfert ? ' Vos photos brutes se téléchargent avec le bouton ci-dessus.' : '') + '</p></div>';
-  if(nbInclus() && !verrou) h += '<div class="carte inclus" id="inclus">' + inclusHtml() + '</div>';
+  if(nbInclus() && achatOuvert()) h += '<div class="carte inclus" id="inclus">' + inclusHtml() + '</div>';
 
   if(s && s.enAttente && !DEMO){
     h += '<div class="carte" style="border-color:var(--gold)"><b>Votre paiement n\'est pas encore arrivé.</b>'
@@ -1088,7 +1173,7 @@ function dessiner(){
   }
 
   h += '<div class="filtres" id="filtres">' + filtresHtml() + '</div>';
-  h += '<div class="grille" id="grille"></div>';
+  h += '<div class="grille" id="grille"></div>' + iconeHtml(true);
   zone.innerHTML = h;
   brancherFiltres();
   const cv = document.getElementById("couverture");
@@ -1099,6 +1184,8 @@ function dessiner(){
     if(cv && pc) cv.onclick = () => ouvrir(G.photos.indexOf(pc), G.photos);
   }
   brancherInclus();
+  brancherMurs();
+  brancherIcone();
   brancherMontees();
   if(!modeChoix){ choixBarre.hidden = true; document.body.classList.remove("en-choix"); } else majChoixBarre();
   if(DEMO) zone.querySelectorAll(".dl a").forEach(a => a.onclick = (e) => {
@@ -1112,10 +1199,12 @@ function dessiner(){
 /* Les filtres, refaits seuls quand un tirage s'ajoute (« Mes tirages »
    apparait), sans redessiner toute la page. */
 function filtresHtml(){
-  return '<button data-f="tout" class="' + (filtre === "tout" ? "on" : "") + '">Toutes (' + G.photos.length + ')</button>'
+  const toutes = '<button data-f="tout" class="' + (filtre === "tout" ? "on" : "") + '">Toutes (' + G.photos.length + ')</button>';
+  return toutes
     + (deuxSeances() ? seancesEnLigne().map(k => '<button data-f="' + k + '" class="' + (filtre === k ? "on" : "") + '">'
         + (k === "grossesse" ? "Grossesse" : "Naissance") + ' (' + G.photos.filter(p => p.s === k).length + ')</button>').join("") : "")
-    + '<button data-f="coeurs" class="' + (filtre === "coeurs" ? "on" : "") + '">Mes cœurs (<span id="nbC">' + coeurs.size + '</span>)</button>'
+    + (listeRetouchees().length ? '<button data-f="retouchees" class="' + (filtre === "retouchees" ? "on" : "") + '">Retouchées (' + listeRetouchees().length + ')</button>' : "")
+    + (apres ? "" : '<button data-f="coeurs" class="' + (filtre === "coeurs" ? "on" : "") + '">Mes cœurs (<span id="nbC">' + coeurs.size + '</span>)</button>')
     + ["coffret", "album"].filter(k => prodActif(k) && (choix[k].size || filtre === k)).map(k => '<button data-f="' + k + '" class="' + (filtre === k ? "on" : "") + '">'
         + (k === "coffret" ? "Coffret" : "Album") + ' (' + choix[k].size + ')</button>').join("")
     + (Object.keys(tirages).length || filtre === "tirages" ? '<button data-f="tirages" class="' + (filtre === "tirages" ? "on" : "") + '">Mes tirages (' + totauxTirages().nb + ')</button>' : "");
@@ -1129,9 +1218,10 @@ function majFiltres(){
   f.innerHTML = filtresHtml(); brancherFiltres();
 }
 /* ---------- LES TIRAGES DEJA REGLES (18/12/2026, Matt) ----------
-   Une ligne par tirage regle : elle choisit sa photo par son numero. Les
-   tirages sont les memes que ceux du bouton « Imprimer » (objet tirages) :
-   pour chaque taille, les premiers de la commande sont les deja regles. */
+   Une case par tirage regle, avec la miniature de la photo choisie. Elle les
+   choisit en touchant ses photos (ouvrirTirages), jamais par leur nom
+   (23/12/2026). Les tirages sont les memes que ceux du bouton « Imprimer »
+   (objet tirages) : pour chaque taille, les premiers sont les deja regles. */
 function emplacementsInclus(){
   const l = [];
   GRILLE.tailles.forEach(t => {
@@ -1142,35 +1232,33 @@ function emplacementsInclus(){
   });
   return l;
 }
+/* En vouloir plus : bien visible, avec les prix (Matt, 23/12/2026 : « il
+   faudrait peut-être que le bouton soit un peu plus visible »). */
+function tiragesEnPlus(){
+  return GRILLE.tailles.flatMap(t => { const l = []; G.photos.forEach(p => { for(let i = (tirages[p.id] || {})[t.cle] || 0; i > 0; i--) l.push({ cle: t.cle, id: p.id }); }); return l.slice(inclusDe()[t.cle] || 0); });
+}
+function plusHtml(){
+  const l = tiragesEnPlus(), n = l.length;
+  return '<div class="inclus-p"><div class="x"><b>' + (n ? '✓ ' + n + ' tirage' + (n > 1 ? "s" : "") + ' en plus' : 'Envie d\'en imprimer d\'autres ?') + '</b>'
+    + (n ? '<div class="slots">' + l.map(x => '<button type="button" class="slot" data-slot="' + x.id + '" aria-label="Changer ce tirage"><img src="' + esc(vignette(x.id)) + '" alt=""><b>' + motTaille(x.cle) + '</b><small>' + eur(prixDe(x.cle)) + '</small></button>').join("") + '</div>' : "")
+    + '<p>' + GRILLE.tailles.map(x => motTaille(x.cle) + '\u00a0<em>' + eur(x.prix) + '</em>').join(" · ") + '<br>Envoyés avec les autres, sans frais de livraison.</p></div>'
+    + '<button type="button" class="btn btn-or" data-slot=""><span aria-hidden="true">+</span> Ajouter des tirages</button></div>';
+}
 function inclusHtml(){
   const em = emplacementsInclus(), faits = em.filter(x => x.id).length;
-  const nomDe = Object.fromEntries(G.photos.map(x => [x.id, x.nom]));
-  const aimees = G.photos.filter(p => coeurs.has(p.id)), autres = G.photos.filter(p => !coeurs.has(p.id));
-  const options = choisie => '<option value="">Choisir la photo (numéro)…</option>'
-    + (aimees.length ? '<optgroup label="Vos cœurs">' + aimees.map(p => '<option value="' + p.id + '"' + (p.id === choisie ? " selected" : "") + '>' + esc(p.nom) + '</option>').join("") + '</optgroup>' : "")
-    + '<optgroup label="' + (aimees.length ? "Les autres photos" : "Toutes les photos") + '">' + autres.map(p => '<option value="' + p.id + '"' + (p.id === choisie ? " selected" : "") + '>' + esc(p.nom) + '</option>').join("") + '</optgroup>';
   return '<div class="inclus-t"><span class="ic">' + SVG_IMP + '</span><b>Vos tirages déjà réglés<small>✓ Payés à la réservation, envoi compris</small></b></div>'
-    + '<p>Il ne vous reste qu\'à choisir la photo de chacun' + (em.length > 1 ? ' (' + faits + ' sur ' + em.length + ' choisies)' : '')
-    + '. Envie d\'en commander d\'autres ? Touchez « Imprimer » sur une photo.</p>'
-    + em.map((x, i) => '<div class="slot' + (x.id ? "" : " vide") + '">'
-        + (x.id ? '<img class="vg" src="' + esc(vignette(x.id)) + '" alt="">' : '<span class="vg">?</span>')
-        + '<span class="lb">Tirage ' + esc(x.nom) + '<small>déjà réglé</small></span>'
-        + '<select data-slot="' + i + '" aria-label="Photo du tirage ' + esc(x.nom) + '">' + options(x.id) + '</select></div>').join("")
+    + '<p>' + (faits < em.length ? 'Il ne vous reste qu\'à choisir ' + (em.length > 1 ? 'vos photos (' + faits + ' sur ' + em.length + ')' : 'votre photo') + '.' : 'C\'est tout choisi. Vous pouvez encore changer.') + '</p>'
+    + '<div class="slots">' + em.map(x => '<button type="button" class="slot' + (x.id ? "" : " vide") + '" data-slot="' + x.id + '">' + (x.id ? '<img src="' + esc(vignette(x.id)) + '" alt="">' : '<span class="vg">+</span>')
+        + '<b>' + motTaille(x.cle) + '</b><small>' + dimsDe(x.cle).join("\u00a0×\u00a0") + '</small></button>').join("") + '</div>'
+    + '<button class="btn ' + (faits < em.length ? "btn-plein" : "btn-clair") + ' large" data-slot="">' + (faits < em.length ? "Choisir mes photos" : "Changer mes photos") + '</button>'
+    + plusHtml()
     + '<div class="papier"><div class="papier-t">Le papier <small>(pour tous vos tirages)</small></div>' + papiersHtml() + '</div>'
     + '<p class="sans-cadre">' + SANS_CADRE + '</p>';
 }
 function brancherInclus(){
   const box = document.getElementById("inclus"); if(!box) return;
   brancherPapiers(box);
-  box.querySelectorAll("[data-slot]").forEach(sel => sel.onchange = () => {
-    const x = emplacementsInclus()[Number(sel.dataset.slot)]; if(!x) return;
-    /* La photo d'avant laisse sa place a la nouvelle, sans payer. */
-    if(x.id){ const q = tirages[x.id] || {}; q[x.cle] = Math.max(0, (q[x.cle] || 0) - 1); if(!q[x.cle]) delete q[x.cle]; if(!Object.keys(q).length) delete tirages[x.id]; }
-    if(sel.value){ const q = tirages[sel.value] = tirages[sel.value] || {}; q[x.cle] = (q[x.cle] || 0) + 1; }
-    garderBrouillon(); majInclus();
-    if(document.getElementById("grille")){ dessinerGrille(); majFiltres(); }
-    majCompte();
-  });
+  box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => ouvrirTirages(b.dataset.slot));
 }
 function majInclus(){
   const box = document.getElementById("inclus"); if(!box) return;
@@ -1182,6 +1270,7 @@ function allerASeance(cle){
   if(t) t.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function photosVisibles(){
+  if(filtre === "retouchees") return listeRetouchees();
   if(filtre === "coeurs") return G.photos.filter(p => coeurs.has(p.id));
   if(filtre === "tirages") return G.photos.filter(p => tirages[p.id]);
   if(filtre === "coffret" || filtre === "album") return G.photos.filter(p => choix[filtre].has(p.id));
@@ -1195,7 +1284,7 @@ const SVG_COEUR = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 
    galerie (p.r), sinon lu sur la miniature des qu'elle arrive. */
 const ratiosLus = {};
 function ratioDe(p){
-  const r = Number(p.r) || ratiosLus[p.id];
+  const rt = retouchee(p.id), r = (rt && Number(rt.r)) || Number(p.r) || ratiosLus[p.id];
   return r > 0.2 && r < 5 ? Math.round(r * 1000) / 1000 : 1.5;
 }
 function vignetteVue(img){
@@ -1221,7 +1310,6 @@ function aideOuverte(){
 function aideHtml(){
   /* Espaces insecables : jamais un "€" ni un "cm" seul en debut de ligne. */
   const g = GRILLE, euro = n => n + "\u00a0€";
-  const tailles = g.tailles.map(t => t.nom.replace(/ /g, "\u00a0") + " à " + euro(t.prix)).join(", ");
   const fin = G.expiresAt ? new Date(G.expiresAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
   const etapes = [
     ["Regardez vos photos.", "Touchez une photo pour l'agrandir. Sur téléphone, glissez du doigt pour passer à la suivante."],
@@ -1232,7 +1320,7 @@ function aideHtml(){
            : (G.nomFormule ? "Votre formule " + esc(G.nomFormule) + " en comprend" : "Vous en avez") + " <b>" + G.quota + "</b>" + (G.nomFormule ? "" : " comprises") + (G.offertes ? ", dont " + G.offertes + " offertes" : "") + ". ")
          + "Vous pouvez en choisir davantage : " + euro(g.photo) + " la photo, et " + euro(g.photoDes10) + " l'unité à partir de " + g.grosDes + "."]
       : ["Guidez-moi avec vos cœurs ♡", "Votre formule Prestige comprend toutes les plus belles photos de la séance. Mettez un cœur sur vos préférées si vous le souhaitez : elles me guident, sans rien changer au prix."],
-    ["Des tirages, si vous le souhaitez.", "Touchez « Imprimer » sur une photo, puis choisissez la taille : " + tailles + ". "
+    ["Des tirages, si vous le souhaitez.", "Touchez « Choisir mes tirages », puis vos photos une par une, et dites combien vous en voulez dans chaque taille : " + g.tailles.map(t => motTaille(t.cle).toLowerCase() + " (" + t.nom.replace(/ /g, "\u00a0") + ") à " + euro(t.prix)).join(", ") + ". "
       + "Envoi postal " + euro(g.envoi) + ", offert dès " + euro(g.envoiOffertDes) + " de tirages."],
     ["Validez votre sélection.", "Avec le bouton en bas de l'écran. S'il n'y a rien à régler, elle m'est envoyée tout de suite ; sinon, vous réglez en ligne, par carte, ou en 3 fois à partir de 150 €."],
   ];
@@ -1245,7 +1333,7 @@ function aideHtml(){
     + (enVente() ? '<p><b>L\'album et le coffret en bois</b> se commandent plus bas dans la galerie : vous choisissez vous-même leurs photos.</p>'
        : (prodInclus().album || prodInclus().coffret) ? '<p><b>' + (prodInclus().album && prodInclus().coffret ? 'Votre album et votre coffret' : prodInclus().album ? 'Votre album' : 'Votre coffret')
          + '</b> : vous choisissez vous-même leurs photos, plus bas dans la galerie.</p>' : '')
-    + '<p><b>Vos cœurs sont enregistrés au fur et à mesure.</b> Vous pouvez revenir plus tard, depuis votre téléphone ou votre ordinateur. Le filtre « Mes cœurs » les regroupe.</p>'
+    + '<p><b>Vos cœurs sont enregistrés au fur et à mesure.</b> Vous pouvez revenir plus tard, depuis votre téléphone ou votre ordinateur' + (G.code ? ' : sur mybabyshoot.fr, touchez « Ma galerie » et entrez votre code, <b>' + esc(G.code) + '</b>' : '') + '. Le filtre « Mes cœurs » les regroupe.</p>'
     + (liensAttendus().length ? '<p><b>Toutes les photos brutes, en pleine qualité,</b> se téléchargent avec le bouton ' + (G.duo ? '« Télécharger les photos » de chaque séance' : '« Télécharger toutes les photos »') + '. Le lien a une durée limitée : enregistrez-les sans attendre.</p>' : "")
     + '<p><b>Vos photos retouchées</b> sont livrées entre 10 et 15 jours après votre sélection, selon la charge de travail. Vous les recevez par mail, et elles apparaissent aussi en haut de cette galerie.</p>'
     + (fin ? '<p>Votre galerie reste en ligne jusqu\'au ' + fin + '. Une question ? Appelez-moi au 06 47 76 54 17.</p>' : "")
@@ -1333,7 +1421,7 @@ function dessinerGrille(){
   grille.style.gap = ecart + "px";
   /* La carte des tirages se glisse apres les premieres rangees de toutes
      les photos : elle se voit sans cacher le debut de la galerie. */
-  const pub = filtre === "tout" && !verrou && !modeChoix ? pubTirages() : "";
+  const pub = filtre === "tout" && !verrou && !modeChoix && !auxRetouchees() ? '<div id="mursBloc">' + mursHtml() + '</div>' : "";
   /* L'album et le coffret (18/12/2026), un peu plus loin dans la galerie. */
   const prods = filtre === "tout" && !verrou && !modeChoix ? produitsHtml() : "";
   grille.innerHTML = sections.map((sec, k) => (sec.titre ? '<div class="sec-t" id="sec-' + sec.cle + '">' + sec.titre + ' <span>' + sec.photos.length + ' photos</span></div>' : "")
@@ -1348,15 +1436,7 @@ function dessinerGrille(){
   brancherProduits(document.getElementById("prods"));
   grille.querySelectorAll(".coeur").forEach(b => b.onclick = (e) => { e.stopPropagation(); basculer(b.dataset.c); });
   grille.querySelectorAll(".case .imp").forEach(b => b.onclick = (e) => { e.stopPropagation(); ouvrirImpression(b.dataset.imp); });
-  const go = document.getElementById("pubGo");
-  if(go) go.onclick = () => {
-    /* Elle a deja des coeurs : on lui propose d'imprimer la premiere. Sinon
-       on lui montre les boutons « Imprimer » des photos. */
-    const premiere = G.photos.find(p => coeurs.has(p.id));
-    if(premiere){ ouvrirImpression(premiere.id); return; }
-    document.getElementById("grille").scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => document.querySelectorAll(".case .imp").forEach((b, i) => { if(i < 12){ b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); } }), 450);
-  };
+  brancherMurs();
 }
 /* apres : un bloc a glisser apres la 3e rangee (ou la derniere, s'il y en
    a moins). */
@@ -1403,11 +1483,12 @@ function caseHtml(p, largeur){
       + '<span class="num">' + esc(p.nom) + '</span>'
       /* Le bouton « Imprimer » de chaque photo ; une fois la selection
          envoyee, il ne reste que le nombre de tirages commandes. */
-      + (verrou ? (nbT ? '<span class="tir">' + nbT + ' tirage' + (nbT > 1 ? "s" : "") + '</span>' : "")
+      + (!achatOuvert() ? (nbT ? '<span class="tir">' + nbT + ' tirage' + (nbT > 1 ? "s" : "") + '</span>' : "")
         : '<button class="imp' + (nbT ? " on" : "") + (largeur < 180 ? " court" : "") + '" data-imp="' + p.id + '" aria-label="Imprimer cette photo">' + SVG_IMP
           + (nbT ? '<b>' + nbT + '</b><span class="l"> tirage' + (nbT > 1 ? "s" : "") + '</span>' : '<span class="l">Imprimer</span>') + '</button>')
       + (coeurs.has(p.id) && (notes[p.id] || "").trim() ? '<span class="nt" title="Demande de retouche" aria-label="Demande de retouche">✎</span>' : "")
-      + (deja.has(p.id) ? '<span class="deja">✓ Choisie</span>'
+      + (apres ? (retoucheesIds().has(p.id) ? '<span class="deja">✓ Retouchée</span>' : "")
+        : deja.has(p.id) ? '<span class="deja">' + (retouchee(p.id) ? "✓ Retouchée" : "✓ Choisie") + '</span>'
         : '<button class="coeur' + (coeurs.has(p.id) ? " on" : "") + '" data-c="' + p.id + '"'
           + (verrou ? " disabled" : "") + ' aria-label="' + (coeurs.has(p.id) ? "Retirer le cœur" : "Mettre un cœur") + '">' + SVG_COEUR + '</button>')
       + '</div>';
@@ -1453,6 +1534,7 @@ function basculer(id){
   /* Le coeur de la case, sans tout redessiner : la page ne saute pas. */
   document.querySelectorAll('.coeur[data-c="' + id + '"]').forEach(b => b.classList.toggle("on", coeurs.has(id)));
   if(filtre === "coeurs") dessinerGrille();
+  if(!auxRetouchees()) majMurs();
   majCompte();
   if(vueIdx >= 0) dessinerBasVue();
   /* Garde cote serveur, sans envoyer un message a chaque coeur. */
@@ -1491,7 +1573,7 @@ addEventListener("pagehide", () => {
 
 function majCompte(){
   /* La case des tirages deja regles suit la commande (bouton Imprimer). */
-  if(!document.querySelector("#inclus select:focus")) majInclus();
+  majInclus();
   const n = coeurs.size, nbC = document.getElementById("nbC");
   if(nbC) nbC.textContent = n;
   const compte = document.getElementById("compte");
@@ -1510,6 +1592,14 @@ function majCompte(){
   }
   const barre = document.getElementById("barre"), txt = document.getElementById("barreTxt"), go = document.getElementById("barreGo");
   barre.hidden = false;
+  if(apres){
+    const nbA = totauxTirages().nb;
+    txt.innerHTML = nbA ? "<b>" + nbA + " tirage" + (nbA > 1 ? "s" : "") + "</b><span>" + (p.total ? eur(p.total) + (totauxTirages().envoi ? ", envoi compris" : ", livraison offerte") : "Déjà réglé" + (nbA > 1 ? "s" : "")) + "</span>"
+                        : "<b>Envie de les voir au mur ?</b><span>Vos photos retouchées, en tirage, livrées chez vous.</span>";
+    go.hidden = false;
+    go.textContent = nbA ? "Commander" : "Voir";
+    return;
+  }
   if(verrou){
     txt.innerHTML = "<b>Sélection envoyée</b><span>" + n + " photo" + (n > 1 ? "s" : "") + " choisie" + (n > 1 ? "s" : "")
       + ". Pour la modifier, appelez-moi au 06 47 76 54 17.</span>";
@@ -1570,10 +1660,12 @@ function dessinerBasVue(){
   const p = vueListe[vueIdx]; if(!p) return;
   const on = coeurs.has(p.id);
   const q = tirages[p.id] || {};
-  let h = '<button class="btn btn-clair v-coeur' + (on ? " on" : "") + '" id="vCoeur"' + (verrou || deja.has(p.id) ? " disabled" : "") + '>'
+  const rt = retoucheesIds().has(p.id);
+  let h = apres ? (rt ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée</b></div>' : "")
+    : '<button class="btn btn-clair v-coeur' + (on ? " on" : "") + '" id="vCoeur"' + (verrou || deja.has(p.id) ? " disabled" : "") + '>'
     + (deja.has(p.id) ? "✓ Déjà choisie pour être retouchée" : on ? "♥ Choisie pour être retouchée" : "♡ Choisir pour être retouchée") + '</button>';
   /* La demande de retouche (29/10/2026) : un mot sur une photo choisie. */
-  if(on && !deja.has(p.id)){
+  if(on && !deja.has(p.id) && !apres){
     const t = notes[p.id] || "";
     h += verrou
       ? (t.trim() ? '<div class="v-note"><div class="titre">Votre demande de retouche</div><p>' + esc(t) + '</p></div>' : "")
@@ -1583,7 +1675,7 @@ function dessinerBasVue(){
   /* Les tirages (13/12/2026) : un grand bouton, et la fenetre qui montre la
      photo encadree au mur. Ce qui est deja commande se lit dessous. */
   const resume = resumeTirages(p.id);
-  if(verrou){
+  if(!achatOuvert()){
     if(resume) h += '<div class="v-imp-deja">Vos tirages de cette photo : <b>' + esc(resume) + '</b></div>';
   } else {
     h += '<button class="btn v-imp" id="vImp">' + SVG_IMP + (resume ? 'Imprimer encore cette photo' : 'Je veux imprimer cette photo') + '</button>';
@@ -1595,7 +1687,8 @@ function dessinerBasVue(){
     + (choix[k].has(p.id) ? "✓ Dans " + (k === "coffret" ? "le coffret" : "l'album") : "+ " + (k === "coffret" ? "Au coffret" : "À l'album")) + '</button>').join("") + '</div>';
   document.getElementById("vBas").innerHTML = h;
   document.querySelectorAll("#vBas [data-vprod]").forEach(b => b.onclick = () => basculerChoix(b.dataset.vprod, p.id));
-  document.getElementById("vCoeur").onclick = () => basculer(p.id);
+  const vCoeur = document.getElementById("vCoeur");
+  if(vCoeur) vCoeur.onclick = () => basculer(p.id);
   const vNote = document.getElementById("vNote");
   if(vNote) vNote.oninput = () => noter(p.id, vNote.value);
   const vImp = document.getElementById("vImp"), vImpMod = document.getElementById("vImpMod");
@@ -1608,7 +1701,7 @@ function resumeTirages(id){
   return GRILLE.tailles.filter(t => q[t.cle]).map(t => q[t.cle] + " × " + t.nom).join(", ");
 }
 function changerTirage(id, cle, d){
-  if(verrou) return;
+  if(!achatOuvert()) return;
   /* Le serveur refuse plus de tiragesMax tirages d'une meme taille, toutes
      photos confondues : on previent ici, avant le recapitulatif. */
   if(d > 0 && plafondAtteint(cle, 1)) return;
@@ -1616,7 +1709,8 @@ function changerTirage(id, cle, d){
   q[cle] = Math.max(0, Math.min((q[cle] || 0) + d, GRILLE.tiragesMax));
   if(!q[cle]) delete q[cle];
   if(!Object.keys(q).length) delete tirages[id];
-  dessinerBasVue(); majCompte(); garderBrouillon();
+  if(vueIdx >= 0) dessinerBasVue();
+  majCompte(); majMurs(); garderBrouillon();
 }
 
 /* ---------- « IMPRIMER CETTE PHOTO » (13/12/2026, Matt) ----------
@@ -1630,7 +1724,7 @@ const SVG_IMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v
    une taille nouvelle s'affiche simplement sans idee). */
 const USAGES = { "20x30": "Une étagère, un bureau", "30x45": "Une chambre, un couloir", "40x60": "Au-dessus du canapé" };
 const impVoile = document.getElementById("impVoile"), impF = document.getElementById("impF");
-let impId = "", impCle = "", impQte = 1;
+let impId = "", impCle = "", impQte = 1, impDecor = "salon";
 /* Les dimensions d'une taille, en cm, d'apres sa cle (« 20x30 »). */
 function dimsDe(cle){
   const m = /^(\d+)x(\d+)$/.exec(cle || "");
@@ -1638,17 +1732,192 @@ function dimsDe(cle){
 }
 const prixDe = cle => (GRILLE.tailles.find(t => t.cle === cle) || {}).prix || 0;
 
+/* ---------- SES PHOTOS AU MUR (23/12/2026, Matt) ----------
+   Ses photos aux tailles vendues, dans une piece a la fois : des onglets
+   (salon, chambre de bebe avec son lit, chambre des parents), et des exemples
+   de disposition, toujours symetriques, de une a cinq photos.
+   Les trois pieces cote a cote, c'etait trop (« ca peut induire un peu en
+   erreur, c'est beaucoup trop »). Les pieces, l'echelle et la perspective
+   sont dans js/decors.js (partage avec la page de vente).
+   - Des la PREMIERE galerie : glissees dans la grille, avec ses photos
+     d'avant retouche, ses coeurs d'abord.
+   - Une fois les RETOUCHES livrees : tout en haut, avec ses photos
+     retouchees. */
+const MURS = ["salon", "bebe", "parents"];
+let mursCompo = { salon: "moyens", bebe: "trio", parents: "duo" }, mursPiece = "";
+/* La piece qui lui parle : la chambre des parents pour une grossesse, celle
+   du bebe pour une naissance. */
+const pieceDeDepart = () => { const s = G.duo ? (seancesEnLigne().length === 1 ? seancesEnLigne()[0] : "") : G.seance; return s === "grossesse" ? "parents" : s === "naissance" ? "bebe" : "salon"; };
+const auxRetouchees = () => retoucheesIds().size > 0;
+/* Les photos qui passent au mur, les meilleures d'abord. Avec deux seances :
+   d'abord la naissance dans la chambre de bebe, d'abord la grossesse chez
+   les parents, et les deux melangees. */
+function poolMurs(d){
+  let l;
+  if(auxRetouchees()){
+    const toutes = listeRetouchees(), avec = toutes.filter(p => retouchee(p.id));
+    l = avec.length >= 3 ? [...avec, ...toutes.filter(p => !avec.includes(p))] : toutes;
+  } else {
+    /* Ses coeurs ; puis la photo de bienvenue, et quelques-unes prises un
+       peu partout dans la seance, pour ne pas montrer cinq fois la meme. */
+    const aimees = G.photos.filter(p => coeurs.has(p.id)), pas = Math.max(1, Math.floor(G.photos.length / 11)), cv = photoDeCouverture();
+    const semis = [...(cv ? [cv] : []), ...G.photos.filter((p, i) => i % pas === Math.floor(pas / 2))];
+    l = aimees.length >= 6 ? aimees : [...new Set([...aimees, ...semis])];
+  }
+  const s = G.duo && { bebe: "naissance", parents: "grossesse" }[d];
+  if(s) l = [...l.filter(p => p.s === s), ...l.filter(p => p.s !== s)];
+  /* Les deux seances sont la : grossesse et naissance alternent sur le mur
+     (Matt, 23/12/2026), js/decors.js s'en charge. */
+  return l.map(p => ({ id: p.id, r: ratioDe(p), src: vignette(p.id), s: deuxSeances() ? p.s : "" }));
+}
+/* Ce que montre chaque piece, sans repeter une photo d'une piece a l'autre. */
+function mursMontres(){
+  const vus = new Set(), r = {}, pools = {};
+  MURS.forEach(d => {
+    const pool = pools[d] = poolMurs(d), ok = Decors.possibles(d, pool); if(!ok.length) return;
+    const c = ok.includes(mursCompo[d]) ? mursCompo[d] : ok[0];
+    const m = Decors.composer(d, c, pool, { evite: vus }) || Decors.composer(d, c, pool);
+    if(!m || !m.photos.every(p => GRILLE.tailles.some(t => t.cle === p.cle))) return;
+    m.photos.forEach(p => vus.add(p.id)); r[d] = m;
+  });
+  return { r, pools };
+}
+function mursHtml(){
+  if(!achatOuvert() || !GRILLE || !GRILLE.tailles || !GRILLE.tailles.length || !window.Decors) return "";
+  /* Elle a pris des tirages en reservant : sa premiere galerie les lui fait
+     deja choisir, avec un bouton pour en ajouter (inclusHtml). Lui reproposer
+     d'imprimer plus bas, « c'est trop » (Matt, 23/12/2026). */
+  if(nbInclus() && !auxRetouchees()) return "";
+  const { r, pools } = mursMontres(), l = MURS.filter(d => r[d]); if(!l.length) return "";
+  const d = [mursPiece, pieceDeDepart(), ...l].find(x => r[x]), m = r[d];
+  const rt = auxRetouchees(), sansApercu = rt && !DEMO && m.photos.some(p => !retouchee(p.id)), nb = totauxTirages().nb;
+  return '<section class="murs" id="murs"><div class="murs-t"><span class="k">Tirages photo</span><h2>' + (rt ? "Vos photos retouchées, chez vous" : "Et si vous les imprimiez ?") + '</h2>'
+    + '<p>Quelques idées pour les accrocher, avec ' + (!rt && coeurs.size ? "vos coups de cœur" : "vos photos") + ', à la bonne échelle.</p></div>'
+    + (l.length > 1 ? Decors.onglets(d, l) : "")
+    + '<div class="mur" data-mur="' + d + '">' + Decors.html(m, "grand")
+    + '<div class="mur-b"><div><b>' + esc(Decors.titre(m)) + '</b><span class="q">Exemple avec ' + Decors.detail(m) + '</span></div>' + Decors.boutons(d, pools[d], m.c) + '</div></div>'
+    + '<div class="murs-c"><h3>À vous de choisir</h3><p>Touchez vos photos une par une, et dites combien de tirages vous voulez.</p>'
+    + '<div class="murs-x">' + GRILLE.tailles.map(t => '<div>' + icTaille(t.cle) + '<b>' + motTaille(t.cle) + '</b><span>' + esc(t.nom.replace(/ /g, "\u00a0")) + '</span><em>' + eur(t.prix) + '</em></div>').join("") + '</div>'
+    + '<button class="btn btn-plein large" data-choisir-tirages>' + (nb ? "Choisir d'autres tirages" : "Choisir mes tirages") + '</button>'
+    /* Ce qu'elle a deja choisi, en miniatures : un toucher pour changer. */
+    + (nb ? '<div class="murs-m"><b>✓ ' + (nb > 1 ? "Vos " + nb + " tirages" : "Votre tirage") + '</b><div>' + G.photos.filter(p => nbDe(p.id)).map(p => '<button type="button" data-tirage-de="' + p.id + '" aria-label="Changer les tirages de cette photo"><img src="' + esc(vignette(p.id)) + '" alt=""><i>' + nbDe(p.id) + '</i></button>').join("") + '</div>'
+        + '<p>' + (apres ? "" : "Vous les réglerez à la fin, avec votre sélection. ") + 'Touchez une miniature pour changer.</p></div>' : "") + '</div>'
+    + '<p class="murs-n"><b>Le cadre n\'est pas fourni</b> : vous recevez les tirages seuls, sur papier satiné ou brillant, prêts à encadrer. '
+    + 'Livraison ' + eur(GRILLE.envoi) + ', offerte dès ' + eur(GRILLE.envoiOffertDes) + ' de tirages.'
+    + (!rt ? ' Ces aperçus montrent vos photos <b>avant retouche</b> : celles que vous choisissez avec un cœur seront imprimées retouchées.'
+       : sansApercu ? ' L\'aperçu montre la photo avant retouche : votre tirage, lui, est fait avec la photo retouchée.' : "")
+    + '</p></section>';
+}
+function majMurs(){
+  const b = document.getElementById("mursBloc"); if(!b) return;
+  b.innerHTML = mursHtml(); brancherMurs();
+}
+function brancherMurs(){
+  const b = document.getElementById("mursBloc"); if(!b) return;
+  b.querySelectorAll("[data-piece]").forEach(x => x.onclick = () => { mursPiece = x.dataset.piece; Decors.precharger(); majMurs(); });
+  b.querySelectorAll("[data-compo]").forEach(x => x.onclick = () => { mursCompo[x.dataset.pieceCompo] = x.dataset.compo; majMurs(); });
+  b.querySelectorAll("[data-choisir-tirages]").forEach(x => x.onclick = () => ouvrirTirages(""));
+  b.querySelectorAll("[data-tirage-de]").forEach(x => x.onclick = () => ouvrirTirages(x.dataset.tirageDe));
+}
+
+/* ---------- CHOISIR SES TIRAGES (23/12/2026, Matt) ----------
+   « On va simplement montrer des exemples de disposition [...]. Après, eux,
+   ils pourront sélectionner ce qu'ils veulent comme quantité. Il ne faut pas
+   qu'ils choisissent avec le nom de la photo, il faut vraiment qu'ils
+   cliquent sur la photo. » Une seule fenetre, deux gestes : toucher une
+   miniature, puis + ou - en face de Petit, Moyen ou Grand. */
+const MOTS_TAILLE = { "20x30": "Petit", "30x45": "Moyen", "40x60": "Grand" };
+const motTaille = cle => MOTS_TAILLE[cle] || "Tirage";
+const icTaille = cle => { const [a, b] = dimsDe(cle); return '<i class="ict" style="width:' + Math.round(a * .5) + 'px;height:' + Math.round(b * .5) + 'px"></i>'; };
+const nbDe = id => Object.values(tirages[id] || {}).reduce((s, n) => s + n, 0);
+let chxId = "";
+function ouvrirTirages(id){
+  if(!achatOuvert()) return;
+  chxId = id && G.photos.some(p => p.id === id) ? id : "";
+  fermerBulle();
+  const aimees = apres || auxRetouchees() ? listeRetouchees() : G.photos.filter(p => coeurs.has(p.id)), autres = G.photos.filter(p => !aimees.includes(p));
+  const grille = l => '<div class="chx-g">' + l.map(p => '<button type="button" data-p="' + p.id + '" aria-label="Photo ' + (G.photos.indexOf(p) + 1) + '"><img src="' + esc(vignette(p.id)) + '" alt="" loading="lazy" decoding="async"></button>').join("") + '</div>';
+  impF.innerHTML = '<div class="imp-tete"><b>Choisir mes tirages<small>Touchez une photo, puis choisissez combien.</small></b><button class="imp-x" id="impX" aria-label="Fermer">×</button></div>'
+    + '<p class="chx-r" id="chxR" hidden></p>'
+    + (aimees.length ? '<div class="chx-t">' + (apres || auxRetouchees() ? "Vos photos retouchées" : "Vos coups de cœur") + '</div>' + grille(aimees) : "")
+    + (autres.length ? (aimees.length ? '<div class="chx-t">Vos autres photos</div>' : "") + grille(autres) : "")
+    + '<div class="chx-b"><div id="chxP"></div><div class="chx-f"><div class="t"><b id="chxN"></b><span id="chxE"></span></div><button class="btn btn-plein" id="chxGo"></button></div></div>';
+  document.getElementById("impX").onclick = fermerImpression;
+  /* Premiere galerie : « Terminé » la ramene a ses photos, tout se regle a la
+     fin. Apres les retouches, il ne reste que les tirages : on commande. */
+  document.getElementById("chxGo").onclick = () => { if(!apres || !totauxTirages().nb || document.getElementById("recap")){ fermerImpression(); return; } impVoile.hidden = true; document.body.style.overflow = ""; recap(); };
+  impF.querySelectorAll(".chx-g [data-p]").forEach(b => b.onclick = () => { chxId = b.dataset.p; majTirages();
+    /* la photo touchee reste visible au-dessus du panneau */
+    const bas = impF.querySelector(".chx-b").getBoundingClientRect().top, r = b.getBoundingClientRect(); if(r.bottom > bas - 8) impF.scrollBy({ top: r.bottom - bas + 14, behavior: "smooth" }); });
+  majTirages();
+  impVoile.setAttribute("aria-label", "Choisir mes tirages"); impVoile.hidden = false; impF.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+function majTirages(){
+  const $ = x => document.getElementById(x), tt = totauxTirages();
+  impF.querySelectorAll(".chx-g [data-p]").forEach(b => { const n = nbDe(b.dataset.p); b.classList.toggle("ici", b.dataset.p === chxId); b.classList.toggle("a", n > 0); b.setAttribute("aria-pressed", b.dataset.p === chxId);
+    let i = b.querySelector("i"); if(!n){ if(i) i.remove(); } else { if(!i){ i = document.createElement("i"); b.appendChild(i); } i.textContent = n; } });
+  /* Ceux qu'elle a deja regles a la reservation, et qui attendent une photo. */
+  const du = GRILLE.tailles.map(t => [t.cle, inclusRestant(t.cle)]).filter(x => x[1] > 0);
+  $("chxR").hidden = !du.length;
+  $("chxR").innerHTML = du.length ? '<b>Déjà réglé, à choisir :</b> ' + du.map(([c, n]) => n + " " + motTaille(c).toLowerCase() + (n > 1 ? "s" : "") + " (" + dimsDe(c).join("\u00a0×\u00a0") + ")").join(", ") + '.' : "";
+  if(!chxId) $("chxP").innerHTML = '<p class="chx-v">Touchez une photo ci-dessus pour commencer.</p>';
+  else {
+    const q = tirages[chxId] || {};
+    $("chxP").innerHTML = '<div class="chx-p"><img src="' + esc(vignette(chxId)) + '" alt="La photo choisie"><div class="l">' + GRILLE.tailles.map(t => '<div class="tl">' + icTaille(t.cle) + '<div class="n"><b>' + motTaille(t.cle) + '</b> <small>' + dimsDe(t.cle).join("\u00a0×\u00a0") + '\u00a0cm</small></div>'
+        + prixLigne(t, q[t.cle]) + '</span>'
+        + '<div class="pas"><button type="button" data-cm="' + t.cle + '" aria-label="Un de moins"' + (q[t.cle] ? "" : " disabled") + '>−</button><span class="q">' + (q[t.cle] || 0) + '</span><button type="button" data-cp="' + t.cle + '" aria-label="Un de plus">+</button></div></div>').join("") + '</div></div>' + noteChoix();
+    const mettre = (c, d) => { changerTirage(chxId, c, d); majTirages(); };
+    $("chxP").querySelectorAll("[data-cp]").forEach(b => b.onclick = () => mettre(b.dataset.cp, 1));
+    $("chxP").querySelectorAll("[data-cm]").forEach(b => b.onclick = () => mettre(b.dataset.cm, -1));
+    const c = $("chxC"); if(c) c.onclick = () => { basculer(chxId); fermerBulle(); majTirages(); };
+  }
+  $("chxN").textContent = tt.nb ? tt.nb + " tirage" + (tt.nb > 1 ? "s" : "") + " · " + (tt.papier ? eur(tt.papier) : "déjà réglé" + (tt.nb > 1 ? "s" : "")) : "Aucun tirage";
+  const manque = GRILLE.envoiOffertDes - tt.papier;
+  $("chxE").textContent = !tt.nb ? "Rien n'est payé avant la fin" : portRegle(tt) || manque <= 0 ? "Livraison offerte" : "Encore " + eur(manque) + " pour la livraison offerte";
+  $("chxGo").textContent = !tt.nb ? "Fermer" : apres ? "Commander" : "Terminé";
+}
+/* Le prix en face d'une taille : « déjà réglé » tant que ses tirages de la
+   reservation suffisent, puis le prix de celui d'apres. */
+function prixLigne(t, n){
+  if(inclusRestant(t.cle)) return '<span class="px ok">déjà réglé';
+  const regle = n && (totauxTirages().t[t.cle] || 0) <= (inclusDe()[t.cle] || 0);
+  return regle ? '<span class="px ok">déjà réglé' + (n > 1 ? "s" : "") + '<small>en plus : ' + eur(t.prix) + '</small>' : '<span class="px">' + eur(t.prix);
+}
+/* Comment la photo sera imprimee, quand ce n'est pas evident. */
+function noteChoix(){
+  if(apres) return DEMO || retoucheesIds().has(chxId) ? "" : '<p class="chx-i">Cette photo n\'a pas été retouchée : elle sera imprimée telle quelle.</p>';
+  if(!G.quota || !nbDe(chxId) || coeurs.has(chxId) || deja.has(chxId)) return "";
+  const sup = prixPhotos(Math.max(0, coeurs.size + 1 - reste())) - prixPhotos(Math.max(0, coeurs.size - reste()));
+  return '<p class="chx-i">Sans cœur, elle sera imprimée sans retouche. <button type="button" id="chxC">♡ La faire retoucher' + (sup ? " (+ " + eur(sup) + ")" : "") + '</button></p>';
+}
+
+/* Ses commandes de tirages, une fois les retouches livrees. */
+function commandesHtml(){
+  const c = G.commandes || []; if(!c.length) return "";
+  const passees = c.filter(x => !x.enAttente), attente = c.some(x => x.enAttente);
+  const detail = x => { const t = {}; Object.values(x.tirages || {}).forEach(q => Object.entries(q).forEach(([k, n]) => { t[k] = (t[k] || 0) + n; }));
+    return GRILLE.tailles.filter(y => t[y.cle]).map(y => t[y.cle] + " tirage" + (t[y.cle] > 1 ? "s" : "") + " " + y.nom).join(", "); };
+  return (attente ? '<div class="carte" style="border-color:var(--gold)"><b>Votre commande de tirages n\'est pas encore réglée.</b><p style="margin:6px 0 0;color:var(--ink-soft);font-size:14.5px">'
+      + (verification ? "Un instant, je vérifie…" : RETOUR_OK ? "Le paiement peut mettre une minute à arriver. Rechargez la page dans un instant. Si votre carte a bien été débitée, tout est en ordre."
+        : "Elle vous attend dans votre panier : il ne reste qu'à la régler, avec le bouton en bas de page.") + '</p></div>' : "")
+    + (passees.length ? '<div class="carte cmds"><b>' + (RETOUR_OK && !attente ? "Merci ! Votre commande de tirages est bien enregistrée." : passees.length > 1 ? "Vos commandes de tirages" : "Votre commande de tirages") + '</b>'
+      + passees.map(x => '<p class="li">Le ' + new Date(x.at).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + ' : ' + esc(detail(x)) + (x.montant ? ', ' + eur(x.montant) + ' réglés' : '') + '.</p>').join("")
+      + '<p>Je les prépare et je vous les envoie par la poste.</p></div>' : "");
+}
+
 function ouvrirImpression(id){
-  if(verrou) return;
+  if(!achatOuvert()) return;
   const p = G.photos.find(x => x.id === id); if(!p) return;
   impId = id; impQte = 1;
   /* La taille deja commandee pour cette photo, sinon celle du milieu. */
   const q = tirages[id] || {};
   const deja = GRILLE.tailles.find(t => q[t.cle]);
   impCle = (deja || GRILLE.tailles[Math.min(1, GRILLE.tailles.length - 1)] || {}).cle || "";
+  impDecor = mursPiece || pieceDeDepart();
   fermerBulle();
   dessinerImpression();
-  impVoile.hidden = false;
+  impVoile.setAttribute("aria-label", "Imprimer cette photo"); impVoile.hidden = false;
   document.body.style.overflow = "hidden";
 }
 function fermerImpression(){
@@ -1657,6 +1926,7 @@ function fermerImpression(){
   else {
     document.body.style.overflow = "";
     if(document.getElementById("grille")) { dessinerGrille(); majFiltres(); }
+    else if(document.getElementById("recap")) { recap(true); return; }
   }
   majCompte();
 }
@@ -1670,11 +1940,11 @@ function dessinerImpression(){
   const p = G.photos.find(x => x.id === impId); if(!p) return;
   const nbPhoto = Object.values(tirages[impId] || {}).reduce((s, n) => s + n, 0);
   const portrait = ratioDe(p) < 1;
-  let h = '<div class="imp-tete"><b>Imprimer cette photo<small>' + esc(p.nom) + '</small></b>'
+  let h = '<div class="imp-tete"><b>Imprimer cette photo</b>'
     + '<button class="imp-x" id="impX" aria-label="Fermer">×</button></div>'
-    + '<div class="scene" aria-hidden="true"><span class="echelle">À l\'échelle</span>'
-    + '<div class="cadre" id="impCadre"><div class="pp"><img src="' + esc(apercu(p.id)) + '" alt=""></div></div>'
-    + '<div class="vase"><i></i><i></i><i></i></div><div class="buffet"></div></div>'
+    + '<div class="piece scene" id="impPiece" aria-hidden="true"><div class="monde"><img class="fond" id="impFondP" alt="">' + Decors.cadre(impDecor, Decors.poserUne(impDecor, impCle, ratioDe(p)), apercu(p.id), "", ' id="impCadre"') + '</div></div>'
+    + Decors.onglets(impDecor)
+    + noteRetouche(p.id)
     + '<p class="sans-cadre">' + SANS_CADRE + '</p>'
     + '<div class="tailles" role="radiogroup" aria-label="Taille du tirage">'
     + GRILLE.tailles.map(t => {
@@ -1684,7 +1954,7 @@ function dessinerImpression(){
         return '<button class="taille" role="radio" data-t="' + t.cle + '">'
           + (n ? '<span class="dj">× ' + n + '</span>' : "")
           + '<span class="ic" style="width:' + w + 'px;height:' + hh + 'px"></span>'
-          + '<b>' + esc(t.nom.replace(/\s*cm$/, "")) + ' <small>cm</small></b>'
+          + '<b>' + motTaille(t.cle) + '</b><small class="us">' + esc(t.nom) + '</small>'
           + '<span class="px">' + t.prix + ' €</span>'
           + (USAGES[t.cle] ? '<span class="us">' + USAGES[t.cle] + '</span>' : "") + '</button>';
       }).join("")
@@ -1696,7 +1966,7 @@ function dessinerImpression(){
     + '<div class="imp-ok" id="impOk" hidden></div>'
     + '<div id="impPanier"></div>'
     + '<div class="livr" id="impLivr"></div>'
-    + (G.quota && !coeurs.has(p.id) && !deja.has(p.id)
+    + (G.quota && !apres && !coeurs.has(p.id) && !deja.has(p.id)
         ? '<div class="imp-conseil" id="impConseil"><p><b>Mon conseil :</b> choisissez-la aussi pour la retouche, elle rendra encore mieux sur papier.</p>'
           + '<button class="btn btn-clair" id="impCoeur">♡ La choisir</button></div>' : "")
     + '<div class="imp-bas"><button class="btn btn-clair" id="impFin">Continuer à regarder</button>'
@@ -1708,6 +1978,9 @@ function dessinerImpression(){
   document.getElementById("impX").onclick = fermerImpression;
   document.getElementById("impFin").onclick = fermerImpression;
   document.getElementById("impCommande").onclick = () => { impVoile.hidden = true; if(vueIdx >= 0) fermer(); document.body.style.overflow = ""; recap(); };
+  impF.querySelectorAll("[data-piece]").forEach(b => b.onclick = () => {
+    impDecor = b.dataset.piece; Decors.precharger(); cadre.style.transition = "none"; majImpression(); void cadre.offsetWidth; cadre.style.transition = "";
+  });
   impF.querySelectorAll(".taille").forEach(b => b.onclick = () => { impCle = b.dataset.t; impQte = 1; majImpression(); });
   document.getElementById("impMoins").onclick = () => { impQte = Math.max(1, impQte - 1); majImpression(); };
   document.getElementById("impPlus").onclick = () => { impQte = Math.min(GRILLE.tiragesMax, impQte + 1); majImpression(); };
@@ -1717,16 +1990,25 @@ function dessinerImpression(){
   if(ic) ic.onclick = () => { basculer(impId); const c = document.getElementById("impConseil");
     if(c) c.innerHTML = '<p><b>♥ Choisie pour la retouche.</b></p>'; };
 }
+/* Apres les retouches : dire d'ou viendra le tirage, quand l'image ne le
+   montre pas d'elle-meme. */
+function noteRetouche(id){
+  if(!apres || DEMO) return "";
+  if(retouchee(id)) return "";
+  return '<p class="imp-info">' + (retoucheesIds().has(id) ? 'L\'aperçu montre la photo avant retouche : votre tirage est fait avec la photo <b>retouchée</b>.'
+    : 'Cette photo n\'a pas été retouchée : elle sera imprimée telle que vous la voyez.') + '</p>';
+}
 /* Ce qui bouge sans refaire la fenetre : le cadre au mur, la taille
    choisie, le bouton, ce qui est deja commande, la livraison. */
 function majImpression(){
   const p = G.photos.find(x => x.id === impId); if(!p) return;
-  const portrait = ratioDe(p) < 1, [a, b] = dimsDe(impCle);
-  /* 2,2 pixels par centimetre : un 40 x 60 tient au-dessus du buffet. */
-  const S = 2.2, bord = 10;
-  const cadre = document.getElementById("impCadre");
-  cadre.style.width = Math.round((portrait ? a : b) * S + bord) + "px";
-  cadre.style.height = Math.round((portrait ? b : a) * S + bord) + "px";
+  /* La photo au mur, a sa vraie taille dans la piece choisie, bien centree
+     au-dessus du meuble (js/decors.js). */
+  const fond = document.getElementById("impFondP"), src = Decors.fond(impDecor);
+  Decors.habiller(document.getElementById("impCadre"), impDecor, Decors.poserUne(impDecor, impCle, ratioDe(p)));
+  document.getElementById("impPiece").style.cssText = Decors.cadrage(impDecor, "pres");
+  if(fond.getAttribute("src") !== src) fond.src = src;
+  impF.querySelectorAll("[data-piece]").forEach(x => { const on = x.dataset.piece === impDecor; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
   impF.querySelectorAll(".taille").forEach(x => { const on = x.dataset.t === impCle; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
   document.getElementById("impQ").textContent = impQte;
   document.getElementById("impMoins").disabled = impQte <= 1;
@@ -1756,21 +2038,24 @@ function majImpression(){
     if(n && !dj){ dj = document.createElement("span"); dj.className = "dj"; x.prepend(dj); }
     if(dj){ if(n) dj.textContent = "× " + n; else dj.remove(); }
   });
-  /* La livraison : ce qu'il manque pour qu'elle soit offerte. */
+  majLivraison();
+  document.getElementById("impCommande").hidden = !totauxTirages().nb;
+}
+/* La livraison : ce qu'il manque pour qu'elle soit offerte. */
+function majLivraison(){
   const tt = totauxTirages(), seuil = GRILLE.envoiOffertDes, manque = Math.max(0, seuil - tt.papier);
   const livr = document.getElementById("impLivr");
-  livr.className = "livr" + ((tt.nb && !manque) || nbInclus() ? " offert" : "");
-  livr.innerHTML = nbInclus()
+  livr.className = "livr" + ((tt.nb && !manque) || portRegle(tt) ? " offert" : "");
+  livr.innerHTML = portRegle(tt)
     ? '✓ <b>Livraison déjà réglée</b> avec vos tirages de la réservation.'
     : !tt.nb
     ? 'Livraison chez vous : ' + GRILLE.envoi + ' €, <b>offerte dès ' + seuil + ' € de tirages</b>.'
     : manque
       ? 'Plus que <b>' + eur(manque) + '</b> de tirages et la livraison chez vous est offerte.<div class="jg"><i style="width:' + Math.round(tt.papier / seuil * 100) + '%"></i></div>'
       : '✓ <b>Livraison offerte chez vous</b> : vos tirages dépassent ' + seuil + ' €.<div class="jg"><i style="width:100%"></i></div>';
-  document.getElementById("impCommande").hidden = !tt.nb;
 }
 function ajouterTirage(){
-  if(verrou || !impCle) return;
+  if(!achatOuvert() || !impCle) return;
   if(plafondAtteint(impCle, impQte)) return;
   const q = tirages[impId] = tirages[impId] || {};
   q[impCle] = (q[impCle] || 0) + impQte;
@@ -1779,48 +2064,109 @@ function ajouterTirage(){
   ok.innerHTML = '✓ ' + (impQte > 1 ? impQte + " tirages" : "1 tirage") + ' ' + esc(t ? t.nom : "") + ' ajouté' + (impQte > 1 ? "s" : "") + ' à votre commande';
   ok.hidden = false; ok.style.animation = "none"; void ok.offsetWidth; ok.style.animation = "";
   impQte = 1;
-  majImpression(); majCompte(); garderBrouillon();
+  majImpression(); majCompte(); majMurs(); garderBrouillon();
   if(vueIdx >= 0) dessinerBasVue();
 }
 
-/* La carte « Et si vous les imprimiez ? », dans la galerie : trois de ses
-   photos encadrees au mur (ses coeurs d'abord), et les prix du serveur. */
-function pubTirages(){
-  if(!GRILLE || !GRILLE.tailles || !GRILLE.tailles.length || G.photos.length < 3) return "";
-  const aimees = G.photos.filter(p => coeurs.has(p.id));
-  const pool = [...aimees, ...G.photos.filter(p => !coeurs.has(p.id))];
-  const centre = pool.find(p => ratioDe(p) > 1.2) || pool[0];
-  const cotes = pool.filter(p => p !== centre && ratioDe(p) < 1).slice(0, 2);
-  while(cotes.length < 2){ const x = pool.find(p => p !== centre && !cotes.includes(p)); if(!x) break; cotes.push(x); }
-  const cadre = (p, style) => '<div class="pc" style="' + style + '"><div><img src="' + esc(vignette(p.id)) + '" alt="" loading="lazy"></div></div>';
-  const prixMin = Math.min(...GRILLE.tailles.map(t => t.prix));
-  const noms = GRILLE.tailles.map(t => t.nom);
-  return '<div class="pub-imp">'
-    + '<div class="pub-mur" aria-hidden="true"><div class="pub-cad">'
-    + (cotes[0] ? cadre(cotes[0], "width:58px;height:80px;left:22px;bottom:0") : "")
-    + cadre(centre, "width:104px;height:74px;left:98px;bottom:8px")
-    + (cotes[1] ? cadre(cotes[1], "width:58px;height:80px;left:220px;bottom:0") : "")
-    + '</div></div>'
-    + '<div class="pub-txt"><span class="k">Tirages photo</span><h3>Et si vous les imprimiez ?</h3>'
-    + '<p>Vos plus belles photos sur papier, livrées chez vous. Du ' + esc(noms[0].replace(/\s*cm$/, "")) + ' au ' + esc(noms[noms.length - 1])
-    + ', <b>à partir de ' + prixMin + ' €</b>.</p>'
-    + '<p>Papier satiné ou brillant, au même prix. Tirage seul, le cadre n\'est pas fourni.</p>'
-    + '<p>Livraison offerte dès ' + GRILLE.envoiOffertDes +' € de tirages. Un cadeau tout trouvé pour les grands-parents.</p>'
-    + '<button class="btn" id="pubGo">' + SVG_IMP.replace('<svg', '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2"') + 'Choisir une photo à imprimer</button></div>'
-    + '</div>';
+/* ---------- L'ICONE « MES PHOTOS » (23/12/2026, Matt) ----------
+   Ses clientes choisissent en plusieurs fois et ne retrouvent plus le mail.
+   Un bouton pose une icone sur leur telephone ou leur ordinateur, qui ouvre
+   LEUR galerie (la fiche de l'icone vient de netlify/functions/mes-photos).
+   - Android, Chrome et Edge : le navigateur la pose lui-meme, en un geste.
+   - iPhone : Apple ne laisse aucun site le faire. On montre les 3 gestes.
+   - Partout : elle peut aussi s'envoyer le lien (WhatsApp, SMS, mail).
+   Les coeurs sont gardes par le serveur : l'icone retrouve le choix en
+   cours, sur n'importe quel appareil. */
+const CLE_ICONE = "mbs-galerie-icone-" + JETON;
+const UA = navigator.userAgent || "";
+const IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const ANDROID = /Android/.test(UA), TELEPHONE = IOS || ANDROID;
+/* Ouverte dans une autre appli (Gmail, Instagram, Facebook) : elle ne sait
+   pas poser d'icone, il faut passer par le vrai navigateur. */
+const DANS_APPLI = /FBAN|FBAV|Instagram|GSA\/|; wv\)|Line\/|Snapchat/.test(UA);
+const DEPUIS_ICONE = params.get("icone") === "1" || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let poserIcone = null;     // la proposition du navigateur, quand il sait faire
+const iconeEtat = v => { try { if(v === undefined) return localStorage.getItem(CLE_ICONE) || ""; localStorage.setItem(CLE_ICONE, v); } catch(e){} return ""; };
+if(!ESSAI && JETON.length === 16){
+  const l = document.createElement("link"); l.rel = "manifest"; l.href = "/mes-photos.webmanifest?g=" + JETON + (IOS ? "&ios=1" : ""); document.head.appendChild(l);
+  if(DEPUIS_ICONE) iconeEtat("posee");
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); poserIcone = e; if(iconeEtat() === "posee" && !DEPUIS_ICONE) iconeEtat(""); });
+addEventListener("appinstalled", () => { poserIcone = null; iconeEtat("posee"); feuilleVoile.hidden = true; iconeMerci(); });
+/* Son code « Ma galerie » (23/12/2026), le meme que dans son mail. */
+const codeHtml = () => G.code ? '<span class="code">Ou sur mybabyshoot.fr, bouton «&nbsp;Ma galerie&nbsp;», avec votre code : <b>' + esc(G.code) + '</b></span>' : "";
+/* bas : le rappel, apres les photos. Le premier se ferme, le second reste. */
+function iconeHtml(bas){
+  if(DEPUIS_ICONE || (!bas && iconeEtat()) || (bas && iconeEtat() === "posee")) return "";
+  const choisit = achatOuvert() && !apres;
+  return '<div class="icone" data-icone="' + (bas ? "bas" : "haut") + '"><img class="ic" src="/images/marque/apple-touch-icon.png?v=2" alt="">'
+    + '<div class="t"><b>' + (bas ? "Vous finirez plus tard ?" : "Gardez votre galerie sous la main") + '</b><p>'
+    + (choisit ? "Vos cœurs sont enregistrés. " : "") + "L'icône «&nbsp;Mes photos&nbsp;» rouvre votre galerie d'un geste, sans rechercher le mail.</p>" + codeHtml() + "</div>"
+    + '<button class="btn btn-plein" data-icone-go>Mettre l\'icône sur mon ' + (TELEPHONE ? "téléphone" : "ordinateur") + '</button>'
+    + (bas ? "" : '<button class="x" data-icone-non aria-label="Ne plus proposer">×</button>') + '</div>';
+}
+function brancherIcone(){
+  document.querySelectorAll("[data-icone-go]").forEach(b => b.onclick = ajouterIcone);
+  document.querySelectorAll("[data-icone-non]").forEach(b => b.onclick = () => { iconeEtat("non"); b.closest(".icone").remove(); });
+}
+function iconeMerci(){
+  document.querySelectorAll(".icone").forEach(x => { x.innerHTML = '<img class="ic" src="/images/marque/apple-touch-icon.png?v=2" alt=""><div class="t"><b>✓ C\'est fait</b><p>L\'icône « Mes photos » est sur votre '
+    + (TELEPHONE ? "téléphone" : "ordinateur") + '. Gardez-la au moins jusqu\'à la livraison de vos photos retouchées ; ensuite, vous pourrez la supprimer comme n\'importe quelle icône.</p></div>'; });
+}
+async function ajouterIcone(){
+  if(ESSAI && !poserIcone){ ouvrirAideIcone(); return; }
+  if(poserIcone){
+    const e = poserIcone; poserIcone = null;
+    try { e.prompt(); const c = await e.userChoice; if(c && c.outcome === "accepted"){ iconeEtat("posee"); iconeMerci(); } } catch(x){ ouvrirAideIcone(); }
+    return;
+  }
+  ouvrirAideIcone();
+}
+/* Les gestes a faire, selon l'appareil. */
+function gestesIcone(){
+  const part = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 11H5v10h14V11h-2"/></svg>';
+  const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  const points = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>';
+  if(IOS) return [...(DANS_APPLI ? ["Ouvrez d'abord cette page dans <b>Safari</b> (bouton en bas ou en haut de l'écran)."] : []),
+    "<span>Touchez le bouton <b>Partager</b>, en bas de l'écran (ou en haut, sur iPad).</span>" + part,
+    "<span>Faites défiler, puis touchez <b>Sur l'écran d'accueil</b>.</span>" + plus, "<span>Touchez <b>Ajouter</b>, en haut à droite. C'est tout !</span>"];
+  if(/SamsungBrowser/.test(UA)) return ["<span>Touchez le menu <b>☰</b>, en bas à droite.</span>", "<span>Touchez <b>Ajouter la page à</b>, puis <b>Écran d'accueil</b>.</span>" + plus, "<span>Touchez <b>Ajouter</b>. C'est tout !</span>"];
+  if(ANDROID) return ["<span>Touchez les <b>trois points</b>, en haut à droite.</span>" + points,
+    "<span>Si vous voyez <b>Ouvrir dans Chrome</b>, touchez-le, puis rouvrez les trois points.</span>", "<span>Touchez <b>Ajouter à l'écran d'accueil</b>, puis <b>Ajouter</b>.</span>" + plus];
+  if(/Firefox/.test(UA)) return ["<span>Appuyez sur <b>Ctrl</b> et <b>D</b> en même temps : votre galerie est dans vos favoris.</span>", "<span>Pour une icône sur le bureau, ouvrez plutôt votre galerie avec <b>Chrome</b> ou <b>Edge</b>.</span>"];
+  if(/Macintosh/.test(UA) && !/Chrome/.test(UA)) return ["<span>Dans le menu <b>Fichier</b>, en haut de l'écran.</span>", "<span>Choisissez <b>Ajouter au Dock</b>, puis <b>Ajouter</b>.</span>" + plus];
+  return ["<span>Ouvrez le <b>menu</b> du navigateur, les trois points en haut à droite.</span>" + points, "<span>Choisissez <b>Installer « Mes photos »</b> (dans « Caster, enregistrer et partager » ou « Applications »).</span>" + plus,
+    "<span>L'icône se pose sur votre bureau. C'est tout !</span>"];
+}
+function ouvrirAideIcone(){
+  const lien = DEMO ? location.href : location.origin + "/galerie.html?g=" + JETON;
+  feuille.innerHTML = '<button class="feuille-x" id="feuilleX" aria-label="Fermer">×</button><h2>L\'icône « Mes photos »</h2>'
+    + '<p class="note" style="margin:0">' + (IOS ? "Sur iPhone, c'est vous qui la posez, en trois gestes :" : "Quelques gestes, une seule fois :") + '</p>'
+    + '<ol class="ic-etapes">' + gestesIcone().map(x => '<li>' + x + '</li>').join("") + '</ol>'
+    + '<div class="ic-ou"><p><b>Ou envoyez-vous le lien</b>, par WhatsApp, SMS ou mail : vous le retrouverez quand vous voudrez.</p>'
+    + (navigator.share ? '<button class="btn btn-plein" id="icPartager">M\'envoyer le lien</button>' : "") + '<button class="btn btn-clair" id="icCopier">Copier le lien</button></div>';
+  feuilleVoile.hidden = false;
+  document.getElementById("feuilleX").onclick = () => { feuilleVoile.hidden = true; };
+  const pa = document.getElementById("icPartager"), co = document.getElementById("icCopier");
+  if(pa) pa.onclick = () => navigator.share({ title: "Mes photos Mybabyshoot", url: lien }).catch(() => {});
+  co.onclick = async () => { try { await navigator.clipboard.writeText(lien); co.textContent = "✓ Lien copié"; } catch(e){ prompt("Votre lien :", lien); } };
 }
 
 /* ---------- valider ---------- */
-document.getElementById("barreGo").onclick = recap;
+document.getElementById("barreGo").onclick = () => {
+  if(apres && !totauxTirages().nb){ const m = document.getElementById("murs"); if(m) m.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  recap();
+};
 
 /* garder : redessiner le recapitulatif apres un changement de tirage, sans
    reposer la question ni remonter en haut de la page. */
 function recap(garder){
-  if(verrou) return;
+  if(!achatOuvert()) return;
+  if(apres && !totauxTirages().nb){ dessiner(); return; }
   fermerBulle();
   const p = panier();
   const libres = G.quota ? reste() - coeurs.size : 0;
-  if(!garder){
+  if(!garder && !apres){
   if(G.quota && !coeurs.size && !p.papier && !envois.length){ alert("Mettez un cœur sur les photos que vous voulez voir retouchées."); return; }
   /* Galerie a deux seances dont la naissance n'est pas encore la : ce qui
      n'est pas pris maintenant lui reste pour plus tard, rien a confirmer. */
@@ -1848,7 +2194,9 @@ function recap(garder){
   const y = window.scrollY;
 
   const n = coeurs.size, inclus = Math.min(n, reste());
-  let h = '<div class="carte recap" id="recap"><h1 style="font-size:24px">Votre sélection</h1>'
+  let h = apres ? '<div class="carte recap" id="recap"><h1 style="font-size:24px">Vos tirages</h1>'
+      + '<p class="sous" style="margin-bottom:12px">' + (Object.keys(tirages).every(id => retoucheesIds().has(id)) ? 'Imprimés à partir de vos photos retouchées' : 'Imprimés sur papier photo') + ', et livrés chez vous.</p><div id="rcLignes"></div>'
+    : '<div class="carte recap" id="recap"><h1 style="font-size:24px">Votre sélection</h1>'
     + '<p class="sous" style="margin-bottom:12px">' + (G.quota
       ? n + ' photo' + (n > 1 ? "s" : "") + ' à retoucher, dont ' + inclus + ' comprise' + (inclus > 1 ? "s" : "") + (G.nomFormule ? ' dans votre formule.' : '.')
         + (seanceAVenir() ? ' Il vous en restera ' + restera() + ' pour votre séance ' + seanceAVenir() + '.' : '')
@@ -1856,28 +2204,26 @@ function recap(garder){
            : "Pas de coup de cœur : je choisis moi-même les plus belles photos de la séance.")) + '</p>'
     + '<div id="rcLignes"></div>';
   /* Ses demandes de retouche, pour qu'elle les relise avant d'envoyer. */
-  const avecNote = [...coeurs].filter(id => (notes[id] || "").trim());
+  const avecNote = apres ? [] : [...coeurs].filter(id => (notes[id] || "").trim());
   if(avecNote.length){
-    const nomDe = Object.fromEntries(G.photos.map(x => [x.id, x.nom]));
     h += '<div class="titre-sec">Vos demandes de retouche</div><div class="rc-notes">'
-      + avecNote.map(id => '<div class="rc-note"><b>' + esc(nomDe[id] || id) + '</b>' + esc(notes[id].trim()) + '</div>').join("") + '</div>';
+      + avecNote.map(id => '<div class="rc-note"><img src="' + esc(vignette(id)) + '" alt=""><span>' + esc(notes[id].trim()) + '</span></div>').join("") + '</div>';
   }
   /* Ses tirages en images (13/12/2026), modifiables ici ; et un mot pour
      la livraison offerte, ou pour lui donner l'idee d'en commander. */
   if(p.papier){
     const tt = totauxTirages(), manque = Math.max(0, GRILLE.envoiOffertDes - tt.papier);
-    const nomDe = Object.fromEntries(G.photos.map(x => [x.id, x.nom]));
     h += '<div class="titre-sec">Vos tirages</div><div class="rc-tirs">'
       + Object.entries(tirages).flatMap(([id, q]) => GRILLE.tailles.filter(t => q[t.cle]).map(t =>
           '<div class="rc-tir"><img src="' + esc(vignette(id)) + '" alt="">'
-          + '<span class="nm">' + esc(nomDe[id] || id) + '</span>'
+          + '<span class="nm">' + motTaille(t.cle) + ' tirage</span>'
           + '<span class="dt">' + esc(t.nom) + (inclusDe()[t.cle] ? '' : ' · ' + t.prix + '\u00a0€ le tirage') + '</span>'
           + '<div class="pas"><button data-rtm="' + id + '|' + t.cle + '" aria-label="Un de moins">−</button><span class="q">' + q[t.cle] + '</span>'
           + '<button data-rtp="' + id + '|' + t.cle + '" aria-label="Un de plus">+</button></div></div>')).join("")
       + '</div>'
       + '<div class="rc-papier"><div class="papier-t">Le papier <small>(au même prix, pour tous vos tirages)</small></div>' + papiersHtml() + '</div>'
       + '<p class="sans-cadre" style="margin:10px 0 0;text-align:left">' + SANS_CADRE + '</p>'
-      + (manque && !nbInclus() ? '<div class="rc-plus"><p>Plus que <b>' + eur(manque) + '</b> de tirages et la livraison vous est offerte.</p>'
+      + (manque && !portRegle(tt) ? '<div class="rc-plus"><p>Plus que <b>' + eur(manque) + '</b> de tirages et la livraison vous est offerte.</p>'
           + '<button class="btn btn-clair" id="rcEncore">Ajouter des tirages</button></div>' : "");
   } else {
     const prixMin = Math.min(...GRILLE.tailles.map(t => t.prix));
@@ -1921,8 +2267,8 @@ function majRecap(){
   document.getElementById("rcPaie").innerHTML = p.total > 0
     ? '<div class="choixpaie"><button class="btn btn-plein large" data-paie="carte">Payer ' + eur(p.total) + ' par carte</button>'
       + (p.total >= 150 ? '<button class="btn btn-clair large" data-paie="3x">Payer en 3 fois sans frais avec Klarna</button>' : "")
-      + '</div><p class="note">Paiement sécurisé. Je reçois votre sélection dès que le paiement est confirmé.</p>'
-    : '<div class="choixpaie"><button class="btn btn-plein large" data-paie="">Envoyer ma sélection</button></div>';
+      + '</div><p class="note">Paiement sécurisé. Je reçois votre ' + (apres ? 'commande' : 'sélection') + ' dès que le paiement est confirmé.</p>'
+    : '<div class="choixpaie"><button class="btn btn-plein large" data-paie="">' + (apres ? 'Envoyer ma commande' : 'Envoyer ma sélection') + '</button></div>';
   const aj = document.getElementById("rcAjout");
   if(aj){
     aj.hidden = envois.length >= ENVOIS_MAX;
@@ -2004,8 +2350,7 @@ function brancherRecap(carte){
       recap(true); return;
     }
     if(d.rcChoisir){ lireAdresse(); garderBrouillon(); entrerChoix(d.rcChoisir); return; }
-    if(b.id === "rcEncore"){ lireAdresse(); garderBrouillon(); dessiner();
-      const gr = document.getElementById("grille"); if(gr) gr.scrollIntoView({ block: "start" }); return; }
+    if(b.id === "rcEncore"){ lireAdresse(); garderBrouillon(); ouvrirTirages(""); return; }
     if(d.plus || d.moins){
       const x = ligneDe(d.plus || d.moins); if(!x) return;
       if(d.plus && plafondAtteint(x.l.cle, 1)) return;
@@ -2069,13 +2414,14 @@ async function envoyer(paiement, bouton){
   let r, j;
   try {
     r = await fetch(API + "?g=" + JETON, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "valider", coeurs: [...coeurs], notes: notesAEnvoyer(), tirages, adresse, paiement, finition,
+      body: JSON.stringify(apres ? { action: "tirages", tirages, adresse, paiement, finition } : { action: "valider", coeurs: [...coeurs], notes: notesAEnvoyer(), tirages, adresse, paiement, finition,
         produits: { coffret: enVente() && !!produits.coffret, album: enVente() && !!produits.album }, photosCoffret: [...choix.coffret], photosAlbum: [...choix.album],
         envois: envois.map(e => ({ adresse: e.adresse, tirages: versTirages(e.lignes) })) }) });
     j = await r.json();
   } catch(e){ j = { ok: false, messages: ["Connexion impossible. Réessayez dans un instant."] }; }
   if(j && j.ok && j.url){ location.href = j.url; return; }
   if(j && j.ok && j.valide){ G = j.galerie; installer(); window.scrollTo(0, 0); return; }
+  if(j && j.erreur === "ferme"){ location.reload(); return; }
   tous.forEach(b => b.disabled = false); bouton.textContent = texte;
   if(j && j.erreur === "validee"){ erreurs(["Votre sélection a déjà été envoyée. Pour la modifier, appelez-moi au 06 47 76 54 17."]); return; }
   erreurs((j && j.messages) || [j && j.message || "Une erreur est survenue. Réessayez, ou appelez-moi au 06 47 76 54 17."]);
@@ -2104,6 +2450,12 @@ function demo(){
   /* ?demo=1&coffret=1 : le coffret deja regle a la reservation ; &album=1 : l'album. */
   if(params.get("coffret") === "1" || params.get("album") === "1")
     G.produitsInclus = { coffret: params.get("coffret") === "1", album: params.get("album") === "1" };
+  /* ?demo=1&retouches=1 : son choix est fait, ses retouches sont pretes. */
+  if(params.get("retouches") === "1"){
+    const choisies = ["p002", "p005", "p007", "p008", "p009", "p004", "p013", "p011", "p014", "p001"];
+    Object.assign(G, { retouches: "#", statut: "retouchee", montees: [], tiragesApres: true, commandes: [], retouchees: Object.fromEntries(choisies.map(id => [id, { r: 0, n: 0 }])),
+      selection: { coeurs: choisies, tirages: {}, notes: {}, at: Date.now() - 12 * 86400000, enAttente: false, paye: false } });
+  }
   GRILLE = { photo: 15, photoDes10: 10, grosDes: 5, photosMax: 60,
              tailles: [{ cle: "20x30", nom: "20 × 30 cm", prix: 15 }, { cle: "30x45", nom: "30 × 45 cm", prix: 20 },
                        { cle: "40x60", nom: "40 × 60 cm", prix: 25 }],

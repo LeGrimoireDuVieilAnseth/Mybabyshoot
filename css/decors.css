@@ -1,0 +1,47 @@
+/* LES PIECES (23/12/2026, Matt) : ses photos au mur, a l'echelle, dans trois
+   pieces (les images de Matt, images/decors), une seule a la fois, avec des
+   onglets. Partage par la galerie de la cliente (galerie.html) et la page de
+   vente (index.html). Tout le placement, perspective comprise, est calcule
+   par js/decors.js : .monde est l'image entiere, .piece la fenetre qui en
+   montre une partie. */
+.piece{position:relative;overflow:hidden;background:#D9C9B2;aspect-ratio:1/var(--k)}
+.piece .monde{position:absolute;width:var(--w);left:var(--x);top:var(--y);aspect-ratio:3/2;container-type:inline-size}
+@media(min-width:760px){.piece{aspect-ratio:1/var(--kg)}.piece .monde{width:var(--wg);left:var(--xg);top:var(--yg)}}
+.piece .fond{position:absolute;inset:0;width:100%;height:100%;display:block}
+.piece .tab{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
+.piece .tab > *{position:absolute}
+/* l'ombre, sur le mur, du cote oppose a la fenetre. Le fond sombre se devine
+   sous le cadre, vu d'en bas ; pas de vrai dessous en 3D : Chrome y coupait
+   les photos d'une ligne en pointille. */
+.piece .omb{inset:0;background:#4A3A2B;box-shadow:calc(var(--o)*var(--cm)*.7) calc(var(--cm)*.9) calc(var(--cm)*1.4) rgba(48,30,16,.42),calc(var(--o)*var(--cm)*2.6) calc(var(--cm)*3.6) calc(var(--cm)*6.5) calc(var(--cm)*-1) rgba(48,30,16,.42)}
+.piece .face{inset:0;transform:translateZ(var(--e))}
+.piece .cote{top:0;height:100%;width:var(--e);transform-origin:0 0;transform:rotateY(-90deg)}
+.piece .chene .face{background:linear-gradient(135deg,#CFA878,#AF8557 55%,#C09767)} .piece .chene .cote{background:#83603C}
+.piece .blanc .face{background:linear-gradient(135deg,#FCFAF5,#E9E4D9 60%,#F5F1E8)} .piece .blanc .cote{background:#BDB5A4}
+.piece .noir .face{background:linear-gradient(135deg,#3A322C,#221C18 60%,#332B25)} .piece .noir .cote{background:#15110E}
+.piece .ph{position:absolute;overflow:hidden;background:#EFE5D5}
+.piece .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.piece .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 calc(var(--cm)*.8) calc(var(--cm)*1) calc(var(--cm)*-.5) rgba(30,18,8,.5),inset calc(var(--cm)*.4) 0 calc(var(--cm)*.8) calc(var(--cm)*-.4) rgba(30,18,8,.28)}
+.piece .lum{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.46;background-repeat:no-repeat;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.piece .tab{transition:none}}
+/* les onglets : une piece a la fois */
+.onglets-p{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.onglets-p button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:8px 4px;border:1.5px solid #E6D8C3;background:#fff;border-radius:14px;cursor:pointer;color:#80705C;font:700 12.5px/1.2 Mulish,sans-serif;text-align:center}
+.onglets-p svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.onglets-p button.on{background:var(--cta,#5E4430);border-color:var(--cta,#5E4430);color:#fff}
+/* les dispositions : quatorze petits dessins, tires de js/decors.js */
+.compos{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.idees{display:none}
+@media(max-width:759px){
+  .idees{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border:1.5px solid #E6D8C3;border-radius:999px;background:#fff;color:var(--cta,#5E4430);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+  .idees::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .compos-b.ouvert .idees::after{transform:translateY(2px) rotate(225deg)}
+  .compos-b.ouvert .compos{margin-top:10px}
+  .compos-b:not(.ouvert) .compos{display:none}
+}
+.compos button{height:44px;padding:0 5px;border:1.5px solid #E6D8C3;background:#fff;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#A8957C;min-width:0}
+.compos button.on{border-color:var(--cta,#5E4430);color:var(--cta,#5E4430);background:#FFFCF7;box-shadow:0 0 0 1px var(--cta,#5E4430) inset}
+.compos svg{display:block;fill:currentColor;height:auto;max-height:34px}
+/* « Petit », « Moyen », « Grand », sur le bord bas de chaque cadre */
+.piece .mot{left:50%;bottom:0;transform:translateZ(calc(var(--e)*2)) translate(-50%,50%);background:#fff;color:#5E4430;border-radius:99px;padding:2px 8px;font:800 11px/1.35 Mulish,sans-serif;white-space:nowrap;box-shadow:0 1px 5px rgba(48,30,16,.3)}
+@media(max-width:759px){.piece .mot{font-size:9px;line-height:1.25;padding:1px 5px}}

@@ -14,9 +14,9 @@ const PRIX = { photoSupp:15, album:190, seuilAcompte:590, acompteBas:90, acompte
    le total et refuse la reservation si les deux grilles divergent. */
 /* Prix du 18/12/2026 (Matt) : 15, 20 et 25 euros. */
 const TIRAGES = [
-  { cle:'20x30', nom:'20 × 30 cm', prix:15 },
-  { cle:'30x45', nom:'30 × 45 cm', prix:20 },
-  { cle:'40x60', nom:'40 × 60 cm', prix:25 }
+  { cle:'20x30', nom:'20 × 30 cm', mot:'petit', prix:15 },
+  { cle:'30x45', nom:'30 × 45 cm', mot:'moyen', prix:20 },
+  { cle:'40x60', nom:'40 × 60 cm', mot:'grand', prix:25 }
 ];
 const TIRAGE_ENVOI = 5, TIRAGE_ENVOI_OFFERT = 50, TIRAGE_MAX = 30;
 
@@ -28,7 +28,10 @@ function tiragesDetail(){
     const n=Math.max(0,Math.min(state.tirages[t.cle]||0,TIRAGE_MAX));
     if(!n) return;
     const p=n*t.prix; papier+=p; nb+=n;
-    lignes.push({n:n+' tirage'+(n>1?'s':'')+' '+t.nom, s:t.prix+' € le tirage, papier '+(state.finition==='brillant'?'brillant':'satiné'), p:p});
+    /* « 3 tirages moyens (30 × 45 cm) », « 1 grand tirage » : les memes mots
+       que dans le choix des tailles. */
+    const s=n>1?'s':'', nom=t.mot==='moyen'?'tirage'+s+' moyen'+s:t.mot+s+' tirage'+s;
+    lignes.push({n:n+' '+nom+' ('+t.nom+')', s:t.prix+' € le tirage, papier '+(state.finition==='brillant'?'brillant':'satiné'), p:p});
   });
   const envoi=(nb>0 && papier<TIRAGE_ENVOI_OFFERT)?TIRAGE_ENVOI:0;
   if(envoi) lignes.push({n:'Envoi postal', s:'offert à partir de '+TIRAGE_ENVOI_OFFERT+' € de tirages', p:envoi});
@@ -857,15 +860,8 @@ function render(){
   }
   document.getElementById('photoVal').textContent=state.photos;
   document.querySelectorAll('[data-tir-val]').forEach(el=>{el.textContent=state.tirages[el.dataset.tirVal]||0;});
-  /* Le mur des tirages : les tailles commandees s'allument, avec leur
-     nombre ; le papier choisi est coche. */
-  document.querySelectorAll('[data-tc]').forEach(el=>{
-    const n=state.tirages[el.dataset.tc]||0;
-    el.classList.toggle('on',n>0);
-    let b=el.querySelector('.nb');
-    if(n&&!b){b=document.createElement('span');b.className='nb';el.appendChild(b);}
-    if(b){ if(n) b.textContent='× '+n; else b.remove(); }
-  });
+  /* Les lignes des tailles commandees s'allument ; le papier choisi est coche. */
+  const tirB=document.getElementById('tirBloc'); if(tirB) tirB.classList.toggle('tir-vide',!Object.values(state.tirages).some(n=>n>0));
   document.querySelectorAll('[data-tir-val]').forEach(el=>{const l=el.closest('.tir-l'); if(l) l.classList.toggle('on',(state.tirages[el.dataset.tirVal]||0)>0);});
   document.querySelectorAll('[data-papier]').forEach(b=>{const on=b.dataset.papier===state.finition; b.classList.toggle('on',on); b.setAttribute('aria-checked',on);});
   const L=[];
@@ -1040,13 +1036,40 @@ document.addEventListener('click',e=>{
   state.tirages[cle]=Math.max(0,Math.min(n+(plus?1:-1),TIRAGE_MAX));
   render();
 });
-/* Le mur des tirages : verticaux (buffet) ou horizontaux (petit salon). */
+/* ---------- LES TIRAGES AU MUR (23/12/2026, Matt) ----------
+   Les memes pieces que dans la galerie de la cliente (js/decors.js), avec
+   des photos Mybabyshoot : grossesse, naissance et famille melangees. Elle
+   change de piece et de disposition, pour voir. Les photos sont des copies legeres de
+   celles deja publiees sur le site (images/decors/photos). */
+/* g : grossesse, n : naissance. Dans chaque exemple les deux alternent (Matt,
+   23/12/2026 : « il faut essayer de bien mixer ») : js/decors.js s'en charge,
+   ici on met seulement les preferees d'abord, piece par piece. */
+const TIR_PH=(l=>Object.fromEntries(l.map(([n,r,s])=>[n,{id:n,r,s:s==='g'?'grossesse':'naissance',src:'images/decors/photos/'+n+'.jpg'}])))([
+  ['drape',1.5,'g'],['famille-bebe',1.5,'n'],['parents-bebe',1.5,'n'],['panier-blanc',1.5,'n'],['petit-chef',1.5,'n'],
+  ['petits-pieds',.667,'n'],['nid-feuillage',.667,'n'],['nuage',.667,'n'],['champignon',.667,'n'],['ventre',.667,'g'],['couple-nb',.667,'g'],['papa',.667,'n'],
+  ['couple',.667,'g'],['silhouettes',.667,'g'],['famille-ombres',.667,'g'],['arceau',.667,'n']]);
+const TIR_POOL={
+  salon:['couple','famille-bebe','nuage','papa','ventre','couple-nb','petits-pieds','nid-feuillage','drape','parents-bebe','silhouettes'],
+  bebe:['nid-feuillage','silhouettes','nuage','panier-blanc','ventre','petits-pieds','famille-ombres','drape','famille-bebe','arceau','champignon'],
+  parents:['couple-nb','drape','papa','petits-pieds','ventre','silhouettes','parents-bebe','famille-bebe','nuage','couple','nid-feuillage'],
+};
+/* De simples EXEMPLES (Matt, 23/12/2026 : pas de pack a acheter, « juste
+   montrer des exemples de disposition [...] pour donner envie »). Elle
+   choisit ensuite ses quantites, taille par taille, juste en dessous. */
+let tirVue={d:'salon',c:{salon:'moyens',bebe:'trio',parents:'duo'}};
+function dessinerTirPiece(){
+  const box=document.getElementById('tirPiece'); if(!box||!window.Decors) return;
+  const d=tirVue.d, pool=TIR_POOL[d].map(n=>TIR_PH[n]), m=Decors.PEUT&&(Decors.composer(d,tirVue.c[d],pool)||Decors.composer(d,'seul',pool)); if(!m) return;
+  box.innerHTML=Decors.onglets(d)+Decors.html(m,'moyen')
+    +'<p class="tir-ex"><b>'+Decors.titre(m)+'</b><br>Exemple avec '+Decors.detail(m)+', à la bonne échelle</p>'
+    +Decors.boutons(d,pool,m.c);
+}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.tir-orient [data-orient]'); if(!b) return;
-  const mur=document.getElementById('tirMur'); if(!mur) return;
-  mur.dataset.orient=b.dataset.orient;
-  document.querySelectorAll('.tir-orient [data-orient]').forEach(x=>{const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);});
+  const l=e.target.closest('#tirPiece [data-piece]'), c=e.target.closest('#tirPiece [data-compo]'); if(!l&&!c) return;
+  if(l){ tirVue.d=l.dataset.piece; Decors.precharger(); } else tirVue.c[c.dataset.pieceCompo]=c.dataset.compo;
+  dessinerTirPiece();
 });
+dessinerTirPiece();
 /* Le papier des tirages : satine ou brillant. */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-papier]'); if(!b) return;
