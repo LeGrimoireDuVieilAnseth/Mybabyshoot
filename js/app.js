@@ -577,6 +577,12 @@ const PHOTOS_BEBE = [
   'images/g10.jpg',
   'images/g11.jpg',
   'images/g12.jpg',
+  'images/naissance-lune-nuages.jpg',
+  'images/naissance-jumeaux-panier.jpg',
+  'images/naissance-doudou-ours.jpg',
+  'images/naissance-silhouettes-parents.jpg',
+  'images/bebe-panier-rotin.jpg',
+  'images/naissance-mains-et-petit-pied.jpg',
 ];
 /* GALERIE-BEBE:FIN */
 /* GALERIE-GROSSESSE:DEBUT */
@@ -600,6 +606,14 @@ const PHOTOS_GROSSESSE = [
   'images/w16.jpg',
   'images/w17.jpg',
   'images/w18.jpg',
+  'images/grossesse-robe-tulle-rose.jpg',
+  'images/grossesse-couple-salopette.jpg',
+  'images/grossesse-mains-sur-le-ventre.jpg',
+  'images/grossesse-couple-complice.jpg',
+  'images/grossesse-canape-boheme.jpg',
+  'images/grossesse-couple-ombre.jpg',
+  'images/grossesse-couple-fauteuil.jpg',
+  'images/grossesse-allongee-boheme.jpg',
 ];
 /* GALERIE-GROSSESSE:FIN */
 /* Toutes les photos sont desormais hebergees avec le site : plus aucune
@@ -669,8 +683,11 @@ function construireGalerie(){
         const connues=new Set(ALL);
         // on garde l'ordre de Matt, en ignorant les photos qui n'existent plus
         const choisi=j.ordre.filter(p=>connues.has(p)&&!masquees.has(p));
-        // et on ajoute a la fin celles qu'il n'a pas encore classees
-        ALL.forEach(p=>{ if(!masquees.has(p)&&choisi.indexOf(p)<0) choisi.push(p); });
+        /* Celles qu'il n'a pas encore classees se glissent entre les siennes,
+           une toutes les trois : ajoutees a la fin, personne ne les verrait
+           sans toucher "Voir plus de photos" (25/12/2026). */
+        const neuves=ALL.filter(p=>!masquees.has(p)&&choisi.indexOf(p)<0);
+        neuves.forEach((p,n)=>choisi.splice(Math.min(choisi.length,2+n*3),0,p));
         if(choisi.length) ALL=choisi;
       }
     })
@@ -681,14 +698,20 @@ function construireGalerie(){
 function rowH(){ const w=window.innerWidth; return w<560?170:w<980?210:250; }
 function layoutGallery(){
   const W=galleryEl.clientWidth, GAP=10, H=rowH();
-  let row=[],sum=0;
+  let row=[],sum=0,avant=[],sommeAvant=0;
+  function poser(r,h){ r.forEach(it=>{ it.el.style.height=h+'px'; it.el.style.width=(it.ar*h)+'px'; }); }
   function flush(last){
     if(!row.length) return;
-    const gaps=(row.length-1)*GAP;
-    let h=(W-gaps)/sum;
-    if(last && h>H*1.35) h=H;
-    row.forEach(it=>{ it.el.style.height=h+'px'; it.el.style.width=(it.ar*h)+'px'; });
-    row=[];sum=0;
+    let h=(W-(row.length-1)*GAP)/sum;
+    if(last && h>H*1.35){
+      /* Une ou deux photos seules en bas : elles rejoignent la rangee du
+         dessus, si elle ne devient pas trop basse (25/12/2026). */
+      const tout=avant.concat(row),h2=(W-(tout.length-1)*GAP)/(sum+sommeAvant);
+      if(avant.length && h2>=H*.6){ poser(tout,h2); return; }
+      h=H;
+    }
+    poser(row,h);
+    avant=row;sommeAvant=sum;row=[];sum=0;
   }
   galItems.forEach(it=>{
     row.push(it); sum+=it.ar;
@@ -710,40 +733,125 @@ lightbox.addEventListener('click',()=>lightbox.classList.remove('show'));
 
 /* =====================================================================
    3b) AVANT / APRES
-   Liste d'exemples. Pour en ajouter un, mets une nouvelle ligne avec
-   le lien de la photo brute (avant) et de la retouchée (apres).
-   avantBrut : true si "avant" est une vraie photo non retouchée.
+   Une photo = une ligne. "id" est le debut du nom de ses fichiers, dans
+   images/retouches/ :
+     id-avant.webp        id-apres.webp         la photo (telephone)
+     id-avant-grand.webp  id-apres-grand.webp   la meme, pour un grand ecran
+     id-avant-pres.webp   id-apres-pres.webp    le gros plan
+     id-vignette.webp                           la petite image, en dessous
+   "l" et "h" : la photo en largeur (3/2) ou en hauteur (2/3).
+   "pres" : largeur / hauteur du gros plan.
    ===================================================================== */
 const COMPAROS = [
-  { avant:'images/avant.jpg',  apres:'images/apres.jpg',  avantBrut:true },
-  { avant:'images/avant2.jpg', apres:'images/apres2.jpg', avantBrut:true },
-  { avant:'images/avant3.jpg', apres:'images/apres3.jpg', avantBrut:true },
-  { avant:'images/avant4.jpg', apres:'images/apres4.jpg', avantBrut:true },
+  { id:'robe',    sens:'l', pres:2800/2150, nom:'Grossesse', mot:'Le trépied, les accessoires et les plis du fond ont disparu. La lumière est plus claire, la peau plus lumineuse.' },
+  { id:'pyjama',  sens:'h', pres:5/6,       nom:'Naissance', mot:'Le coussin est devenu un fond uni, la lumière et le teint sont plus chauds.' },
+  { id:'voile',   sens:'l', pres:2800/2150, nom:'En couple', mot:'Le matériel à droite a disparu, et le voile traverse maintenant toute la photo.' },
+  { id:'berceau', sens:'h', pres:5/6,       nom:'Naissance', mot:'Le bout de tapis clair en bas a disparu, les couleurs sont plus profondes.' },
+  { id:'nuage',   sens:'h', pres:5/6,       nom:'Bébé',      mot:'Le reflet bleu est corrigé, et le sol ne se voit plus dans les coins.' },
 ];
 (function comparo(){
-  const wrap=document.getElementById('ba'); if(!wrap||!COMPAROS.length) return;
-  const after=document.getElementById('baAfter'),before=document.getElementById('baBefore'),
-        clip=document.getElementById('baBeforeLayer'),handle=document.getElementById('baHandle'),
-        grip=handle.querySelector('.grip'),tabs=document.getElementById('baTabs');
-  tabs.innerHTML=COMPAROS.map((c,i)=>'<button class="ba-tab'+(i===0?' active':'')+'" data-i="'+i+'">Exemple '+(i+1)+'</button>').join('');
-  let pct=50,drag=false;
-  function set(p){pct=Math.max(0,Math.min(100,p));clip.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';handle.style.left=pct+'%';}
-  function fromX(x){const r=wrap.getBoundingClientRect();set((x-r.left)/r.width*100);}
-  function load(i){
+  const scene=document.getElementById('baScene'); if(!scene||!COMPAROS.length) return;
+  const tabs=document.getElementById('baTabs'),mot=document.getElementById('baMot'),vue=document.getElementById('baVue'),
+        cadres=[...scene.querySelectorAll('.ba')].map((el,k)=>({el,pres:k===1,imgs:[...el.querySelectorAll('img')],
+          dessus:el.querySelector('.ba-dessus'),handle:el.querySelector('.handle')}));
+  const calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,pct=50,anim=0,tour=0,touche=false;
+  const visible=c=>c.el.offsetWidth>0;
+  tabs.innerHTML=COMPAROS.map((c,k)=>'<button type="button" class="ba-tab" data-i="'+k+'"><i><img src="images/retouches/'+c.id+'-vignette.webp" width="208" height="208" alt="" loading="lazy"></i>'+c.nom+'</button>').join('');
+
+  /* La photo couvre son cadre. Si elle est plus large que lui (telephone),
+     elle glisse avec la tirette : on la voit en grand, et en entier. */
+  function mesurer(){
     const c=COMPAROS[i];
-    after.onload=()=>{ if(after.naturalWidth) wrap.style.aspectRatio=after.naturalWidth+'/'+after.naturalHeight; };
-    after.src=srcOf(c.apres); before.src=srcOf(c.avant);
-    if(after.complete&&after.naturalWidth) wrap.style.aspectRatio=after.naturalWidth+'/'+after.naturalHeight;
-    before.style.filter=c.avantBrut?'':'saturate(.8) contrast(.9) brightness(1.05)';
-    tabs.querySelectorAll('.ba-tab').forEach(b=>b.classList.toggle('active',+b.dataset.i===i));
-    set(50);
+    cadres.forEach(k=>{
+      if(!visible(k)) return;
+      const w=k.el.clientWidth,h=k.el.clientHeight,r=k.pres?c.pres:(c.sens==='l'?3/2:2/3);
+      const L=Math.max(w,h*r),H=L/r; k.reste=L-w; k.haut=(H-h)*(k.pres?.3:.5);
+      k.imgs.forEach(im=>{im.style.width=L+'px';im.style.height=H+'px';});
+    });
+    set(pct);
   }
-  tabs.addEventListener('click',e=>{const b=e.target.closest('.ba-tab');if(b)load(+b.dataset.i);});
-  grip.addEventListener('pointerdown',e=>{drag=true;e.preventDefault();});
-  wrap.addEventListener('pointerdown',e=>{drag=true;fromX(e.clientX);});
-  window.addEventListener('pointermove',e=>{if(drag)fromX(e.clientX);});
-  window.addEventListener('pointerup',()=>drag=false);
-  load(0);
+  function set(p){
+    pct=Math.max(0,Math.min(100,p));
+    cadres.forEach(k=>{
+      if(!visible(k)) return;
+      k.dessus.style.clipPath='inset(0 '+(100-pct)+'% 0 0)'; k.handle.style.left=pct+'%';
+      const t='translate('+(-k.reste*pct/100)+'px,'+(-k.haut)+'px)'; k.imgs.forEach(im=>im.style.transform=t);
+    });
+    scene.classList.toggle('tout-apres',pct<14); scene.classList.toggle('tout-avant',pct>86);
+    cadres[0].el.setAttribute('aria-valuenow',Math.round(pct));
+  }
+  /* La tirette va d'un point a l'autre, en douceur : [position, duree], ... */
+  function glisser(etapes){
+    cancelAnimationFrame(anim); if(calme){ set(etapes[etapes.length-1][0]); return; }
+    let n=0,de=pct,t0=0;
+    (function pas(t){
+      if(!t0) t0=t; const [but,ms]=etapes[n],x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+      set(de+(but-de)*e);
+      if(x<1) anim=requestAnimationFrame(pas);
+      else if(++n<etapes.length){ de=but; t0=0; anim=requestAnimationFrame(pas); }
+    })(performance.now());
+  }
+  /* Les fichiers utiles seulement : ce qui est a l'ecran, a la bonne taille. */
+  function charger(){
+    const c=COMPAROS[i],moi=++tour,dpr=Math.min(2,window.devicePixelRatio||1),att=[];
+    cadres.forEach(k=>{
+      if(!visible(k)) return;
+      const large=Math.max(k.el.clientWidth,k.el.clientHeight*(c.sens==='l'?3/2:2/3))*dpr;
+      const fin=k.pres?'-pres':(large>(c.sens==='l'?1400:900)*1.12?'-grand':'');
+      k.imgs.forEach(im=>{
+        const src='images/retouches/'+c.id+'-'+im.dataset.ba+fin+'.webp'; if(im.getAttribute('src')===src) return;
+        const n=new Image(); n.src=src; att.push(n.decode().catch(()=>{}).then(()=>{ if(moi===tour) im.src=src; }));
+      });
+    });
+    return Promise.all(att).then(()=>moi===tour);
+  }
+  function montrer(k,arrivee){
+    i=k; const c=COMPAROS[i];
+    tabs.querySelectorAll('.ba-tab').forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i);});
+    mot.innerHTML='<b>'+c.nom+'.</b> '+c.mot;
+    scene.classList.remove('prete'); scene.classList.toggle('paysage',c.sens==='l'); scene.classList.toggle('portrait',c.sens==='h');
+    return charger().then(ok=>{ if(!ok) return; mesurer(); scene.classList.add('prete'); if(arrivee){ set(100); glisser([[100,250],[50,1100]]); } });
+  }
+  function cadrer(pres){
+    scene.classList.toggle('de-pres',pres);
+    vue.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vue==='pres')===pres));
+    scene.classList.remove('prete'); charger().then(ok=>{ if(ok){ mesurer(); scene.classList.add('prete'); } });
+  }
+  tabs.addEventListener('click',e=>{const b=e.target.closest('.ba-tab'); if(!b) return;
+    if(+b.dataset.i!==i){ touche=true; montrer(+b.dataset.i,true); }
+    /* Sur telephone la photo peut etre plus haute que l'ecran : on y remonte. */
+    const y=scene.getBoundingClientRect().top-78; if(y<-30) window.scrollBy({top:y,behavior:calme?'auto':'smooth'}); });
+  vue.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){ touche=true; cadrer(b.dataset.vue==='pres'); }});
+
+  /* A la souris, la tirette vient sous le pointeur. Au doigt, elle suit le
+     geste d'ou qu'il parte, et descendre dans la page ne la bouge pas. */
+  cadres.forEach(k=>{
+    let g=null; const en=x=>{const r=k.el.getBoundingClientRect();return (x-r.left)/r.width*100;};
+    k.el.addEventListener('pointerdown',e=>{
+      if(e.button) return; touche=true; cancelAnimationFrame(anim);
+      g={x:e.clientX,p:pct,doigt:e.pointerType!=='mouse',bouge:false};
+      try{k.el.setPointerCapture(e.pointerId);}catch(x){}
+      if(!g.doigt) set(en(e.clientX));
+    });
+    k.el.addEventListener('pointermove',e=>{
+      if(!g) return; const dx=e.clientX-g.x; if(Math.abs(dx)>4) g.bouge=true;
+      if(!g.doigt) set(en(e.clientX)); else if(g.bouge) set(g.p+dx/k.el.clientWidth*100);
+    });
+    k.el.addEventListener('pointerup',e=>{ if(g&&g.doigt&&!g.bouge) glisser([[en(e.clientX),380]]); g=null; });
+    k.el.addEventListener('pointercancel',()=>{g=null;});
+  });
+  cadres[0].el.addEventListener('keydown',e=>{
+    const d={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key]; if(d===undefined&&e.key!=='Home'&&e.key!=='End') return;
+    e.preventDefault(); touche=true; cancelAnimationFrame(anim); set(e.key==='Home'?0:e.key==='End'?100:pct+d);
+  });
+  let attente; window.addEventListener('resize',()=>{clearTimeout(attente);attente=setTimeout(()=>charger().then(ok=>{if(ok)mesurer();}),120);});
+
+  /* Rien ne se telecharge avant d'approcher de la section ; la premiere fois
+     qu'on la voit, la tirette montre d'elle-meme qu'elle bouge. */
+  if(!('IntersectionObserver' in window)){ montrer(0); return; }
+  const pret=new Promise(f=>{ new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ o.disconnect(); f(montrer(0)); } },{rootMargin:'900px 0px'}).observe(scene); });
+  new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ o.disconnect(); pret.then(()=>{ if(!touche) glisser([[50,200],[82,900],[20,1300],[50,900]]); }); } },{threshold:.55}).observe(scene);
 })();
 
 /* =====================================================================

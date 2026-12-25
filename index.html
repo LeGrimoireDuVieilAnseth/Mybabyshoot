@@ -619,14 +619,29 @@ try{
       <p>Faites glisser la tirette : à gauche la photo brute, à droite la même une fois retouchée.</p>
       <p class="retouche-info">La retouche ajuste la lumière, les couleurs, le contraste et le cadrage, et corrige la peau (rougeurs, petites imperfections). Aucune retouche du corps n'est effectuée sans votre accord, par respect de la personne photographiée.</p>
     </div>
-    <div class="ba-tabs" id="baTabs"></div>
-    <div class="ba reveal" id="ba">
-      <span class="lab lab-av">Avant</span>
-      <span class="lab lab-ap">Après</span>
-      <div class="layer"><img id="baAfter" alt="Photo retouchée"></div>
-      <div class="layer" id="baBeforeLayer"><img id="baBefore" alt="Photo brute"></div>
-      <div class="handle" id="baHandle"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
+    <!-- La scene (25/12/2026) : la photo entiere et son gros plan, une seule
+         tirette pour les deux. app.js (COMPAROS) la remplit. -->
+    <div class="ba-scene paysage reveal" id="baScene">
+      <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Comparer la photo avant et après la retouche" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="layer"><img data-ba="apres" alt="La photo retouchée"></div>
+        <div class="layer ba-dessus"><img data-ba="avant" alt="La même photo, brute"></div>
+        <span class="lab lab-av">Avant</span><span class="lab lab-ap">Après</span>
+        <div class="handle"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
+      </div>
+      <div class="ba ba-pres" id="baPres">
+        <div class="layer"><img data-ba="apres" alt="La photo retouchée, de près"></div>
+        <div class="layer ba-dessus"><img data-ba="avant" alt="La photo brute, de près"></div>
+        <span class="lab lab-av">Avant</span><span class="lab lab-ap">Après</span>
+        <div class="handle"><span class="grip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg></span></div>
+      </div>
     </div>
+    <div class="ba-bas">
+      <p class="ba-mot" id="baMot" aria-live="polite"></p>
+      <div class="ba-vue" id="baVue" role="group" aria-label="Cadrage">
+        <button type="button" data-vue="tout" aria-pressed="true">Toute la photo</button><button type="button" data-vue="pres" aria-pressed="false">De près</button>
+      </div>
+    </div>
+    <div class="ba-tabs" id="baTabs" role="group" aria-label="Choisir une photo"></div>
 
     <div class="ba-explain reveal">
       <div class="bax">

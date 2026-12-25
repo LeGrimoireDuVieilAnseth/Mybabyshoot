@@ -61,11 +61,13 @@ header.scrolled .brand{color:var(--ink)}
 header.scrolled .nav a{color:var(--ink-soft)}
 .nav a:hover{color:var(--coral)}
 .nav .btn{padding:11px 22px;font-size:14px}
+/* Le bouton garde son texte clair quand on descend (il devenait brun sur brun). */
+header.scrolled .nav .btn,.nav .btn:hover{color:var(--cream)}
 /* « Ma galerie » (23/12/2026) : l'acces des clientes ; sur telephone, a cote du menu */
 .nav-gal{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .nav-gal svg{flex:none}
 header .nav-gal-tel{display:none;margin-left:auto;margin-right:12px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;border:1.5px solid currentColor;border-radius:99px;padding:6px 11px}
-header.scrolled .nav-gal-tel,html:not([data-noel]) header .nav-gal-tel{color:var(--ink-soft)}
+html:not([data-noel]) header .nav-gal-tel{color:var(--ink-soft)}
 @media(max-width:980px){header .nav-gal-tel{display:inline-flex}}
 @media(max-width:374px){header .nav-gal-tel{margin-right:9px;padding:6px 10px;font-size:13px}header .nav-gal-tel svg{display:none}}
 .burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;z-index:90}
@@ -254,15 +256,57 @@ section{padding:100px 0}
 .masonry img:hover{transform:translateY(-3px);box-shadow:var(--shadow);filter:brightness(1.03)}
 .compare{background:var(--cream);padding-top:84px;padding-bottom:84px}
 .retouche-info{font-size:14px;color:var(--ink-soft);max-width:580px;margin:16px auto 0;line-height:1.55}
-.ba{position:relative;max-width:430px;margin:0 auto;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);touch-action:pan-y;cursor:ew-resize;user-select:none}
-.ba .layer{position:absolute;inset:0}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
-#baBeforeLayer{clip-path:inset(0 50% 0 0)}
-.ba .lab{position:absolute;top:14px;background:rgba(50,38,25,.78);color:var(--cream);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:999px;backdrop-filter:blur(4px);z-index:3}
+/* La scene : toujours en 3/2 sur ordinateur, pour que la page ne saute pas
+   d'une photo a l'autre. Une photo en largeur la remplit ; une photo en
+   hauteur en prend 4/9, et son gros plan le reste. */
+.compare{--scene:min(100%,calc(clamp(420px,calc(100vh - 150px),760px)*1.5))}
+.ba-scene{display:flex;gap:14px;width:var(--scene);aspect-ratio:3/2;margin:0 auto}
+.ba{position:relative;flex:1 1 0;min-width:0;height:100%;border-radius:var(--r);overflow:hidden;background:var(--line);box-shadow:var(--shadow);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ba:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.portrait #ba{flex:0 0 44.444%}
+.paysage #baPres,.paysage.de-pres #ba{display:none}
+.paysage.de-pres #baPres{display:block}
+.ba .layer{position:absolute;inset:0;overflow:hidden}
+.ba .ba-dessus{clip-path:inset(0 50% 0 0)}
+.ba img{position:absolute;left:0;top:0;max-width:none;display:block;pointer-events:none;-webkit-user-drag:none;will-change:transform;opacity:0;transition:opacity .35s}
+.ba-scene.prete .ba img{opacity:1}
+.ba .lab{position:absolute;top:14px;background:rgba(50,38,25,.78);color:var(--cream);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:999px;z-index:3;transition:opacity .2s;pointer-events:none}
 .ba .lab-av{left:14px}.ba .lab-ap{right:14px}
-.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cream);transform:translateX(-50%);z-index:4;pointer-events:none;box-shadow:0 0 0 1px rgba(50,38,25,.15)}
-.ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--cream);box-shadow:var(--shadow-soft);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:ew-resize}
-.ba .grip svg{width:22px;height:22px;stroke:var(--wine)}
+.ba-scene.tout-apres .lab-av,.ba-scene.tout-avant .lab-ap{opacity:0}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--cream);z-index:4;pointer-events:none;box-shadow:0 0 0 1px rgba(50,38,25,.15)}
+.ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--cream);box-shadow:var(--shadow-soft);display:flex;align-items:center;justify-content:center}
+.ba .grip svg{width:24px;height:24px;stroke:var(--wine)}
+/* Sous la scene : ce qui a change sur cette photo, et le choix du cadrage. */
+.ba-bas{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;width:var(--scene);margin:18px auto 0;min-height:44px}
+.ba-mot{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+.ba-mot b{color:var(--ink)}
+.ba-vue{display:none;flex:none;padding:4px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
+.ba-vue button{border:0;background:none;font:700 14px/1 var(--body);color:var(--ink-soft);padding:11px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.ba-vue button[aria-pressed=true]{background:var(--cta);color:var(--cream)}
+.paysage~.ba-bas .ba-vue{display:flex}
+/* Les vignettes : la moitie brute, la moitie retouchee. */
+.ba-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,104px));gap:14px;justify-content:center;margin:20px 0 0}
+.ba-tab{position:relative;padding:0;border:0;background:none;cursor:pointer;font:700 13px/1.3 var(--body);color:var(--ink-soft);text-align:center}
+.ba-tab i{position:relative;display:block;aspect-ratio:1;margin-bottom:7px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1.5px var(--line);transition:box-shadow .2s,transform .2s}
+.ba-tab img{width:100%;height:100%;object-fit:cover;display:block}
+.ba-tab i::after{content:"";position:absolute;inset:0 auto 0 50%;width:2px;margin-left:-1px;background:var(--cream)}
+.ba-tab:hover i{transform:translateY(-2px)}
+.ba-tab.active{color:var(--coral-deep)}
+.ba-tab.active i{box-shadow:0 0 0 3px var(--cta)}
+.ba-tab:focus-visible,.ba-vue button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:14px}
+/* Telephone : une seule photo, d'un bord a l'autre de l'ecran. Une photo en
+   largeur y est affichee plus grande que l'ecran, et glisse avec la tirette. */
+@media(max-width:760px){
+  .ba-scene{display:block;width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:auto}
+  .ba{height:auto;border-radius:0;box-shadow:none}
+  .portrait #ba{aspect-ratio:2/3}
+  .paysage #ba{aspect-ratio:10/9}
+  .ba-pres{display:none;aspect-ratio:5/6}
+  .ba-scene.de-pres #ba{display:none}.ba-scene.de-pres #baPres{display:block}
+  .ba-bas{width:auto;flex-direction:column-reverse;text-align:center}
+  .ba-bas .ba-vue{display:flex}
+  .ba-tabs{gap:9px}.ba-tab{font-size:11.5px}.ba-tab i{border-radius:11px}
+}
 /* Brute contre retouchee, cote a cote : c'est la seule facon de faire
    comprendre ce qu'on achete en montant d'une formule. */
 .ba-explain{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:26px auto 0}
@@ -278,10 +322,6 @@ section{padding:100px 0}
 @media(max-width:480px){.ba-choix b{white-space:normal}}
 .ba-choix a{color:var(--coral-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:560px){.ba-explain{grid-template-columns:1fr}}
-.ba-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
-.ba-tab{font-family:var(--body);font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;transition:.2s}
-.ba-tab:hover{border-color:var(--coral);color:var(--coral-deep)}
-.ba-tab.active{background:var(--cta);border-color:var(--cta);color:var(--cream)}
 
 /* Inclus */
 .included{background:var(--wine);color:var(--cream);position:relative;overflow:hidden}
