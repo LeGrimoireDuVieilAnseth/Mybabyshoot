@@ -152,6 +152,23 @@ function supplementDimanche(date, section){
   return section!=='mini' && DIMANCHES_DECEMBRE.dates.indexOf(String(date||''))>=0 ? DIMANCHES_DECEMBRE.supplement : 0;
 }
 function supBook(){ return bookState ? supplementDimanche(bookState.date, bookState.section) : 0; }
+/* L'ASCENSEUR EN REPARATION (demande de Matt, 25/12/2026) : du 20 janvier au 12 fevrier 2027 inclus, et le studio est
+   au 7e etage. On peut reserver si on se sent de monter a pied ; sinon, mieux vaut avancer ou decaler. Le message
+   s'affiche en grand des qu'une de ces dates est choisie, puis de nouveau juste avant de payer. Il disparait tout
+   seul : ces dates ne sont plus proposees une fois passees. A GARDER IDENTIQUE dans reserver.html. */
+const ASCENSEUR = { du:'2027-01-20', au:'2027-02-12' };
+function sansAscenseur(iso){ return String(iso||'')>=ASCENSEUR.du && String(iso||'')<=ASCENSEUR.au; }
+/* boutons : la derniere date libre avant les travaux, la premiere apres (seulement s'il y en a une) */
+function messageAscenseur(jours){
+  const avant=jours.filter(d=>d.date<ASCENSEUR.du).pop(), apres=jours.find(d=>d.date>ASCENSEUR.au);
+  return '<div class="book-asc" role="note"><p class="book-asc-t">Ascenseur en réparation</p>'
+    +'<p><b>Du 20 janvier au 12 février inclus</b>, l\'ascenseur est en réparation et le studio se trouve au <b>7e étage</b> : il faudra monter à pied.</p>'
+    +'<p>Si vous vous sentez de venir, vous pouvez réserver. Sinon, le mieux est d\'avancer ou de décaler votre séance.</p>'
+    +(avant||apres?'<div class="book-asc-b">'
+      +(avant?'<button type="button" data-asc="'+avant.date+'">Avancer <span>avant le 20 janvier</span></button>':'')
+      +(apres?'<button type="button" data-asc="'+apres.date+'">Décaler <span>après le 12 février</span></button>':'')+'</div>':'')
+    +'</div>';
+}
 /* Une seance naissance en 45 minutes : possible pour quelques photos, et il
    faut le dire avant qu'elle reserve (demande de Matt). */
 const NOTE_MINI_NAISSANCE='Pour un nouveau-né, 45 minutes c\'est très court (tétée, sommeil) : le mini-shoot convient pour quelques photos. Pour une vraie séance naissance, choisissez plutôt une formule Essentielle, Confort ou Prestige.';
@@ -1347,7 +1364,8 @@ function renderBookStep1(){
     const ok=!!avail[ds], sel=ds===bookState.date;
     /* un dimanche de decembre ouvert : petit point sous le chiffre (explique sous le calendrier) */
     const dim=ok&&bookState.section!=='mini'&&DIMANCHES_DECEMBRE.dates.indexOf(ds)>=0;
-    cells+='<button type="button" class="book-cell'+(ok?'':' off')+(sel?' active':'')+(dim?' dim':'')+'"'+(ok?' data-date="'+ds+'"':' disabled')+'>'+d+'</button>';
+    const asc=ok&&!bookState.exterieur&&sansAscenseur(ds);
+    cells+='<button type="button" class="book-cell'+(ok?'':' off')+(sel?' active':'')+(dim?' dim':'')+(asc?' asc':'')+'"'+(ok?' data-date="'+ds+'"':' disabled')+'>'+d+'</button>';
   }
   const prevOff=ym<=firstMonth?' disabled':'', nextOff=ym>=lastMonth?' disabled':'';
   /* Le petit texte du dimanche (demande de Matt, 13/11/2026) : sous le calendrier de decembre, et plus precis une
@@ -1367,6 +1385,13 @@ function renderBookStep1(){
         : 'Il se règle avec le solde, le jour de la séance : l\'acompte ne change pas.')+'</p>'
     : moisDim
     ? '<p class="book-dim"><span class="book-dim-pt"></span>En décembre, j\'ouvre exceptionnellement le studio le dimanche : <b>supplément de '+supDim+' €</b> pour une séance ce jour-là.</p>'
+    : '';
+
+  /* l'ascenseur : le grand message des que la date tombe dedans, une simple ligne tant qu'on regarde le mois */
+  const ascChoisi=!bookState.exterieur && !!avail[bookState.date] && sansAscenseur(bookState.date) && bookState.date.slice(0,7)===ym;
+  const noteAsc=ascChoisi ? messageAscenseur(days)
+    : !bookState.exterieur && days.some(d=>d.date.slice(0,7)===ym && sansAscenseur(d.date))
+    ? '<p class="book-dim"><span class="book-dim-pt asc"></span>Du 20 janvier au 12 février inclus, <b>l\'ascenseur est en réparation</b> et le studio est au 7e étage.</p>'
     : '';
 
   let slotsHtml;
@@ -1403,15 +1428,24 @@ function renderBookStep1(){
     +'<span class="book-cal-title">'+bookMonthLabel(ym)+'</span>'
     +'<button type="button" class="book-nav" id="bookNextM"'+nextOff+' aria-label="Mois suivant">&rsaquo;</button></div>'
     +'<div class="book-grid book-dow-row">'+dow+'</div><div class="book-grid">'+cells+'</div></div>'
+    +noteAsc
     +slotsHtml
     +foot;
 
   bookBody.querySelectorAll('.book-cell[data-date]').forEach(b=>b.addEventListener('click',()=>{bookState.date=b.dataset.date;bookState.time=null;renderBookStep1();}));
+  brancherAscenseur();
   bookBody.querySelectorAll('.book-slot[data-time]').forEach(b=>b.addEventListener('click',()=>{bookState.time=b.dataset.time;renderBookStep1();}));
   const prev=document.getElementById('bookPrev');if(prev)prev.addEventListener('click',()=>{if(!prev.disabled){bookState.viewMonth=bookAddMonth(ym,-1);renderBookStep1();}});
   const nextM=document.getElementById('bookNextM');if(nextM)nextM.addEventListener('click',()=>{if(!nextM.disabled){bookState.viewMonth=bookAddMonth(ym,1);renderBookStep1();}});
   const nx=document.getElementById('bookNext');if(nx)nx.addEventListener('click',()=>{if(bookState.time)renderBookStep2();});
   const pick=document.getElementById('bookPick');if(pick)pick.addEventListener('click',()=>{closeBooking();gotoTarifs();});
+}
+
+/* « Avancer » ou « Decaler » : retour au calendrier, sur la date libre la plus proche */
+function brancherAscenseur(){
+  bookBody.querySelectorAll('[data-asc]').forEach(b=>b.addEventListener('click',()=>{
+    bookState.date=b.dataset.asc; bookState.time=null; bookState.viewMonth=b.dataset.asc.slice(0,7); renderBookStep1();
+  }));
 }
 
 function renderBookStep2(){
@@ -1481,14 +1515,17 @@ function renderBookStep2(){
            :'<div class="book-sum-l"><span>À régler maintenant</span><b>0 €</b></div>'
             +'<div class="book-sum-note">Votre bon cadeau couvre la totalité de la séance : il n\'y a rien à payer, ni maintenant, ni le jour J.</div>')
        +'</div>')
+    /* l'ascenseur, une derniere fois, juste au-dessus du bouton qui paie */
+    +(!bookState.exterieur&&sansAscenseur(bookState.date)?messageAscenseur(bookState.days):'')
     +'<div class="book-err" id="bookErr"></div>'
     +'<div class="book-actions"><button type="button" class="btn btn-ghost" id="bookBack">Retour</button>'
     /* Le bouton ne porte plus le total sur un 3 fois : "Regler 290 EUR"
        juste avant de partir chez Klarna faisait hesiter au dernier moment. */
-    +'<button type="button" class="btn btn-coral" id="bookPay">'+(aPayer>0?(integral?'Régler en 3 fois sans frais':reste<=0?'Payer '+aPayer+' €':'Payer l\'acompte de '+aPayer+' €'):'Confirmer ma réservation')+'</button></div>';
+    +'<button type="button" class="btn btn-coral" id="bookPay">'+(aPayer>0?(integral?'Régler en 3 fois sans frais':reste<=0?'Payer '+aPayer+'\u00a0€':'Payer l\'acompte de '+aPayer+'\u00a0€'):'Confirmer ma réservation')+'</button></div>';
   bookBody.querySelectorAll('[data-regl]').forEach(b=>b.addEventListener('click',()=>{
     bookState.paiement=b.dataset.regl; renderBookStep2();
   }));
+  brancherAscenseur();
   document.getElementById('bookBack').addEventListener('click',renderBookStep1);
   document.getElementById('bookPay').addEventListener('click',submitBooking);
   const pb=document.getElementById('bPromoBtn');

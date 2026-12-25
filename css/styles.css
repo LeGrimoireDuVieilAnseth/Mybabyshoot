@@ -67,6 +67,7 @@ header.scrolled .nav a{color:var(--ink-soft)}
 header .nav-gal-tel{display:none;margin-left:auto;margin-right:12px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;border:1.5px solid currentColor;border-radius:99px;padding:6px 11px}
 header.scrolled .nav-gal-tel,html:not([data-noel]) header .nav-gal-tel{color:var(--ink-soft)}
 @media(max-width:980px){header .nav-gal-tel{display:inline-flex}}
+@media(max-width:374px){header .nav-gal-tel{margin-right:9px;padding:6px 10px;font-size:13px}header .nav-gal-tel svg{display:none}}
 .burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;z-index:90}
 .burger span{display:block;height:2.5px;border-radius:2px;background:#fff;margin:5px 0;transition:.3s}
 header.scrolled .burger span{background:var(--ink)}
@@ -273,6 +274,8 @@ section{padding:100px 0}
 .bax p b{color:var(--ink);font-weight:700}
 .ba-choix{max-width:780px;margin:18px auto 0;text-align:center;font-size:14.5px;line-height:1.65;color:var(--ink)}
 .ba-choix b{color:var(--coral-deep);white-space:nowrap}
+/* sur telephone, la premiere phrase ne tenait pas sur une ligne : la page glissait de cote (25/12/2026) */
+@media(max-width:480px){.ba-choix b{white-space:normal}}
 .ba-choix a{color:var(--coral-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:560px){.ba-explain{grid-template-columns:1fr}}
 .ba-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
@@ -470,6 +473,7 @@ section{padding:100px 0}
 .opt-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--cream);margin-bottom:11px}
 .opt-row .ot{font-weight:700;font-size:15px}
 .opt-row .os{font-size:12.5px;color:var(--ink-soft)}
+@media(max-width:400px){.opt-row{gap:10px;padding:13px 12px}.opt-row .ob{min-width:0}.opt-row .ob+*{flex:none}.opt-row .stepper button{width:38px;height:42px}.opt-row .stepper .val{min-width:34px}.opt-row .ot{font-size:14.5px;hyphens:auto;overflow-wrap:anywhere}}
 .opt{display:flex;align-items:center;gap:15px;border:1.5px solid var(--line);border-radius:12px;padding:15px 18px;background:var(--cream);cursor:pointer;transition:.22s;margin-bottom:11px}
 .opt:hover{border-color:var(--coral)}
 .opt.active{border-color:var(--coral);background:#fff;box-shadow:0 0 0 2px var(--coral)}
@@ -684,6 +688,17 @@ footer a:hover{color:var(--coral)}
 .book-dim{margin:14px 0 2px;padding:11px 14px;border-radius:12px;background:var(--blush);font-size:13.5px;line-height:1.45;color:var(--ink)}
 .book-dim b{color:var(--coral-deep)}
 .book-dim-pt{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin:0 7px 1px 0;vertical-align:middle}
+/* l'ascenseur en reparation, du 20 janvier au 12 fevrier 2027 (25/12/2026) */
+.book-cell.asc{position:relative}
+.book-cell.asc::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#B4472F}
+.book-cell.asc.active::after{background:var(--cream)}
+.book-asc{margin:16px 0 4px;padding:16px 18px;border-radius:14px;background:#FDF0EC;border:2px solid #B4472F;color:var(--ink);font-size:15.5px;line-height:1.5}
+.book-asc p{margin:0 0 8px}
+.book-asc .book-asc-t{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15;color:#8E3220;letter-spacing:-.01em}
+.book-asc-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.book-asc-b button{flex:1 1 0;min-width:124px;min-height:48px;padding:8px 6px;border:1.5px solid #B4472F;border-radius:12px;background:#fff;color:#8E3220;font-family:inherit;font-weight:800;font-size:15px;line-height:1.25;cursor:pointer}
+.book-asc-b span{display:block;font-weight:600;font-size:13px}
+.book-dim-pt.asc{background:#B4472F}
 .book-slots{display:flex;gap:10px;flex-wrap:wrap}
 .book-slot{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:13px 22px;font-family:var(--display);font-weight:800;font-size:16px;cursor:pointer;transition:.2s}
 .book-slot:hover{border-color:var(--coral)}
@@ -781,6 +796,7 @@ footer a:hover{color:var(--coral)}
 .book-err.show{display:block}
 .book-actions{display:flex;gap:12px;margin-top:16px}
 .book-actions .btn{flex:1;padding-left:16px;padding-right:16px}
+@media(max-width:480px){.book-actions .btn{padding-left:12px;padding-right:12px}.book-actions #bookBack{flex:0 1 92px}}
 .about{padding:90px 0;background:var(--cream)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
 .about-photo{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-soft);min-height:320px;background:var(--cream-2)}

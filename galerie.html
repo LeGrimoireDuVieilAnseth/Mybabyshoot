@@ -373,6 +373,11 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .chx-f{display:flex;align-items:center;gap:12px;padding:10px 16px 12px;border-top:1px solid var(--line)} .chx-f .t{flex:1;min-width:0}
 .chx-f .t b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;line-height:1.15} .chx-f .t span{display:block;font-size:12.5px;line-height:1.3;color:var(--ink-soft)} .chx-f .btn{flex:none;padding:13px 17px}
 .icone .code{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)} .icone .code b{display:inline;font-family:inherit;font-size:inherit;letter-spacing:.06em;color:var(--ink)}
+.carte.enplus p{margin:6px 0 12px;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
+.enplus-p{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.enplus-p button{flex:0 0 auto;border:0;padding:0;border-radius:10px;overflow:hidden;background:#EFE3D0;cursor:pointer;height:92px;min-width:62px}
+.enplus-p img{height:100%;width:auto;display:block}
+.deja.plus{background:var(--cta)}
 .carte.cmds p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
 .carte.cmds .li{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 .carte.cmds .li:first-of-type{border-top:0}
@@ -850,6 +855,11 @@ function retoucheesIds(){
   if(s && !s.enAttente && G.retouches) (s.coeurs || []).forEach(id => ids.add(id));
   return ids;
 }
+/* DES RETOUCHES EN PLUS (25/12/2026) : Matt en ajoute parfois une ou deux,
+   une photo qu'elle n'avait pas choisie, ou une variante. Le serveur dit
+   lesquelles (G.cadeaux), et combien sont offertes. */
+const enPlusMatt = () => { const l = (G && G.cadeaux && G.cadeaux.photos) || []; return l.length ? G.photos.map(p => p.id).filter(id => l.includes(id)) : l; };
+const motEnPlus = () => G.cadeaux && G.cadeaux.offertes === G.cadeaux.photos.length ? "Offerte" : "En plus";
 const listeRetouchees = () => { const ids = retoucheesIds(); return G.photos.filter(p => ids.has(p.id)); };
 
 /* ---------- les prix, copie exacte de mbs-panier.mjs, pour afficher ---------- */
@@ -1042,7 +1052,7 @@ async function charger(){
 
 function installer(){
   const s = G.selection;
-  deja = new Set((G.passees || []).flatMap(t => t.coeurs || []));
+  deja = new Set([...(G.passees || []).flatMap(t => t.coeurs || []), ...((G.passees || []).length ? enPlusMatt() : [])]);
   coeurs = new Set((s ? s.coeurs : G.coeurs).filter(id => !deja.has(id)));
   verrou = !!(s && !s.enAttente);
   apres = verrou && !!G.tiragesApres;
@@ -1087,6 +1097,27 @@ function liensAttendus(){
   const sans = x => G.duo ? (G.sansBrutesSeances || []).indexOf(x.cle) >= 0 : !!G.sansBrutes;
   return tous.filter(x => x.transfert || !sans(x));
 }
+/* Le petit mot de Matt sur les photos en plus (« laissez un petit message
+   d'explication »), avec les photos : un toucher les ouvre en grand. */
+function enPlusHtml(){
+  const c = G.cadeaux, l = enPlusMatt(); if(!l.length) return "";
+  const n = l.length, v = c.variantes.length, off = c.offertes, un = n === 1;
+  const titre = n + " photo" + (un ? "" : "s") + " en plus" + (off === n ? (un ? ", offerte" : ", offertes") : off ? ", dont " + off + " offerte" + (off > 1 ? "s" : "") : "");
+  const mot = "Matteo a sélectionné " + (un ? "une photo" : n + " photos") + " en plus, parce qu'il " + (un ? "la trouvait intéressante" : "les trouvait intéressantes") + "."
+    + (off === n ? (un ? " Elle vous est offerte." : " Elles vous sont offertes.")
+      : off ? " Les premières complètent votre formule, " + (off > 1 ? "les " + off + " autres vous sont offertes." : "la dernière vous est offerte.")
+      : G.quota ? (un ? " Elle complète votre formule." : " Elles complètent votre formule.") : "");
+  const variante = !v ? "" : " " + (un ? "C'est une variante d'une de vos photos" : v === n ? "Ce sont des variantes de vos photos"
+    : v === 1 ? "L'une d'elles est une variante d'une de vos photos" : "Parmi elles, " + v + " sont des variantes de vos photos") + ", avec un autre cadrage ou un autre style.";
+  return '<div class="carte enplus" id="enPlus"><b>' + titre + '</b><p>' + mot + variante + '</p><div class="enplus-p">'
+    + l.slice(0, 12).map(id => '<button type="button" data-enplus="' + esc(id) + '" aria-label="Voir cette photo en grand"><img src="' + esc(vignette(id)) + '" alt="" loading="lazy" decoding="async"></button>').join("") + '</div></div>';
+}
+function brancherEnPlus(){
+  document.querySelectorAll("[data-enplus]").forEach(b => b.onclick = () => {
+    const ids = enPlusMatt(), liste = G.photos.filter(p => ids.includes(p.id));
+    ouvrir(liste.findIndex(p => p.id === b.dataset.enplus), liste);
+  });
+}
 function dessiner(){
   const s = G.selection;
   let h = (DEMO ? '<div class="demo"><b>Galerie de démonstration.</b> Voici ce que reçoit chaque cliente après sa séance. Rien de ce que vous faites ici n\'est enregistré.</div>'
@@ -1112,6 +1143,7 @@ function dessiner(){
       + '<a class="btn btn-plein" href="' + esc(c.lien) + '" target="_blank" rel="noopener">Télécharger mes photos' + esc(de) + ' retouchées</a></div>';
   });
 
+  h += enPlusHtml();
   h += iconeHtml(false);
   /* Ses commandes de tirages, et ses photos retouchees au mur. */
   h += commandesHtml();
@@ -1184,6 +1216,7 @@ function dessiner(){
     if(cv && pc) cv.onclick = () => ouvrir(G.photos.indexOf(pc), G.photos);
   }
   brancherInclus();
+  brancherEnPlus();
   brancherMurs();
   brancherIcone();
   brancherMontees();
@@ -1349,12 +1382,12 @@ document.addEventListener("toggle", e => {
    toucher l'ouvre en grand, comme les autres. */
 function photoDeCouverture(){
   return (G.couverture && G.photos.find(p => p.id === G.couverture))
-    || G.photos.find(p => Number(p.r) > 1.2) || G.photos[0] || null;
+    || G.photos.find(p => Number(p.r) > 1.2 && !p.bonus) || G.photos[0] || null;
 }
 /* La photo de bienvenue d'une seance : celle que Matt a choisie pour elle,
    sinon la premiere en paysage de la seance. */
 function couvertureDe(cle){
-  const ph = G.photos.filter(p => p.s === cle);
+  const ph = G.photos.filter(p => p.s === cle && !p.bonus);
   const choisie = (G.couvertures && G.couvertures[cle]) || G.couverture;
   return ph.find(p => p.id === choisie) || ph.find(p => Number(p.r) > 1.2) || ph[0] || null;
 }
@@ -1468,6 +1501,9 @@ addEventListener("resize", () => {
 });
 function caseHtml(p, largeur){
     const nbT = Object.values(tirages[p.id] || {}).reduce((s, n) => s + n, 0);
+    /* Une vignette etroite n'a pas la place du mot : il passait sur deux
+       lignes, sur le visage. Le signe seul, le mot a l'ecoute. */
+    const marque = (signe, mot, plus) => '<span class="deja' + (plus || "") + '"' + (largeur < 112 ? ' aria-label="' + mot + '">' + signe : '>' + signe + ' ' + mot) + '</span>';
     if(modeChoix){
       const on = choix[modeChoix].has(p.id);
       return '<div class="case' + (on ? " choisie" : "") + '" data-id="' + p.id + '" style="width:' + largeur + 'px">'
@@ -1487,8 +1523,9 @@ function caseHtml(p, largeur){
         : '<button class="imp' + (nbT ? " on" : "") + (largeur < 180 ? " court" : "") + '" data-imp="' + p.id + '" aria-label="Imprimer cette photo">' + SVG_IMP
           + (nbT ? '<b>' + nbT + '</b><span class="l"> tirage' + (nbT > 1 ? "s" : "") + '</span>' : '<span class="l">Imprimer</span>') + '</button>')
       + (coeurs.has(p.id) && (notes[p.id] || "").trim() ? '<span class="nt" title="Demande de retouche" aria-label="Demande de retouche">✎</span>' : "")
-      + (apres ? (retoucheesIds().has(p.id) ? '<span class="deja">✓ Retouchée</span>' : "")
-        : deja.has(p.id) ? '<span class="deja">' + (retouchee(p.id) ? "✓ Retouchée" : "✓ Choisie") + '</span>'
+      + (enPlusMatt().includes(p.id) ? marque("+", motEnPlus(), " plus")
+        : apres ? (retoucheesIds().has(p.id) ? marque("✓", "Retouchée") : "")
+        : deja.has(p.id) ? marque("✓", retouchee(p.id) ? "Retouchée" : "Choisie")
         : '<button class="coeur' + (coeurs.has(p.id) ? " on" : "") + '" data-c="' + p.id + '"'
           + (verrou ? " disabled" : "") + ' aria-label="' + (coeurs.has(p.id) ? "Retirer le cœur" : "Mettre un cœur") + '">' + SVG_COEUR + '</button>')
       + '</div>';
@@ -1661,7 +1698,8 @@ function dessinerBasVue(){
   const on = coeurs.has(p.id);
   const q = tirages[p.id] || {};
   const rt = retoucheesIds().has(p.id);
-  let h = apres ? (rt ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée</b></div>' : "")
+  let h = enPlusMatt().includes(p.id) ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée, ' + (motEnPlus() === "Offerte" ? "offerte par Matteo" : "ajoutée par Matteo") + '</b></div>'
+    : apres ? (rt ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée</b></div>' : "")
     : '<button class="btn btn-clair v-coeur' + (on ? " on" : "") + '" id="vCoeur"' + (verrou || deja.has(p.id) ? " disabled" : "") + '>'
     + (deja.has(p.id) ? "✓ Déjà choisie pour être retouchée" : on ? "♥ Choisie pour être retouchée" : "♡ Choisir pour être retouchée") + '</button>';
   /* La demande de retouche (29/10/2026) : un mot sur une photo choisie. */
@@ -1764,6 +1802,8 @@ function poolMurs(d){
     const semis = [...(cv ? [cv] : []), ...G.photos.filter((p, i) => i % pas === Math.floor(pas / 2))];
     l = aimees.length >= 6 ? aimees : [...new Set([...aimees, ...semis])];
   }
+  /* Une variante au mur a cote de sa photo : on croirait un doublon. */
+  l = [...l.filter(p => !p.de), ...l.filter(p => p.de)];
   const s = G.duo && { bebe: "naissance", parents: "grossesse" }[d];
   if(s) l = [...l.filter(p => p.s === s), ...l.filter(p => p.s !== s)];
   /* Les deux seances sont la : grossesse et naissance alternent sur le mur
