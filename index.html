@@ -42,7 +42,7 @@
   "image": "https://www.mybabyshoot.fr/images/marque/partage.jpg?v=2",
   "telephone": "+33647765417",
   "email": "mybabyshoot.contact@gmail.com",
-  "priceRange": "290 EUR - 890 EUR",
+  "priceRange": "190 EUR - 780 EUR",
   "currenciesAccepted": "EUR",
   "address": {
     "@type": "PostalAddress",
@@ -86,11 +86,21 @@
     "itemListElement": [
       {
         "@type": "Offer",
+        "price": "190",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Seance photo grossesse ou bebe, formule Mini-shoot",
+          "serviceType": "Seance photo grossesse"
+        }
+      },
+      {
+        "@type": "Offer",
         "price": "290",
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo grossesse, naissance ou bebe, formule Mini-shoot",
+          "name": "Seance photo grossesse ou bebe, formule Confort",
           "serviceType": "Seance photo grossesse"
         }
       },
@@ -100,24 +110,44 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo grossesse, naissance ou bebe, formule Confort",
+          "name": "Seance photo grossesse ou bebe, formule Prestige",
+          "serviceType": "Seance photo grossesse"
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "250",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Seance photo naissance, formule Mini-shoot",
           "serviceType": "Seance photo naissance"
         }
       },
       {
         "@type": "Offer",
-        "price": "490",
+        "price": "350",
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo grossesse, naissance ou bebe, formule Prestige",
-          "serviceType": "Seance photo nouveau-ne"
+          "name": "Seance photo naissance, formule Confort",
+          "serviceType": "Seance photo naissance"
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "450",
+        "priceCurrency": "EUR",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Seance photo naissance, formule Prestige",
+          "serviceType": "Seance photo naissance"
         }
       },
       {
         "@type": "AggregateOffer",
-        "lowPrice": "500",
-        "highPrice": "850",
+        "lowPrice": "380",
+        "highPrice": "780",
         "offerCount": 9,
         "priceCurrency": "EUR",
         "itemOffered": {
@@ -130,17 +160,19 @@
   }
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=55">
+<link rel="stylesheet" href="css/styles.css?v=58">
 <link rel="stylesheet" href="css/decors.css?v=3">
-<link rel="stylesheet" href="css/noel.css?v=5">
+<link rel="stylesheet" href="css/noel.css?v=6">
 <script>
 /* Le theme retenu de la derniere visite est applique tout de suite, sinon
    la page changerait de couleur une fois le serveur interroge. Il est
    confirme ou corrige juste apres par js/app.js.
    ?apercu=noel dans l'adresse montre l'habillage de Noel sans l'activer
-   pour les visiteurs (rien n'est retenu). */
+   pour les visiteurs (rien n'est retenu).
+   Du 27 decembre 2026 au 31 octobre 2027, l'habillage retenu ne se pose plus (NOEL_ETEINT, js/app.js). */
 try{
-  if(/[?&]apercu=noel\b/.test(location.search) || localStorage.getItem('mbsTheme')==='noel'){
+  var t0=Date.now(), eteint=t0>=Date.UTC(2026,11,26,23) && t0<Date.UTC(2027,9,31,23);
+  if(/[?&]apercu=noel\b/.test(location.search) || (!eteint && localStorage.getItem('mbsTheme')==='noel')){
     document.documentElement.setAttribute('data-noel','');
     var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content='#B5122B';
   }
@@ -215,10 +247,8 @@ try{
         <p class="on-note">Le pack grossesse + naissance aussi : 100 € de moins sur chaque séance. Bons cadeaux compris.</p>
       </div>
       <div class="on-droite">
-        <span class="on-fin">L'offre se termine dans</span>
-        <div class="on-compte" role="timer" aria-label="Temps restant avant la fin de l'offre">
-          <span><b data-compte="j">0</b>jours</span><span><b data-compte="h">00</b>heures</span><span><b data-compte="m">00</b>min</span><span><b data-compte="s">00</b>s</span>
-        </div>
+        <!-- Le compte a rebours est retire le 25/12/2026 : grossesse et bebe gardent le meme prix apres le 26
+             (grille 2027), il aurait presse les gens pour rien. -->
         <a href="#tarifs" class="btn btn-coral on-btn">Je réserve ma séance
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#tarifs" class="btn on-btn on-btn-cadeau js-gift-nav">
@@ -434,6 +464,8 @@ try{
             <button type="button" class="seg-btn seg-duo" data-mode="duo">Pack grossesse + naissance</button>
           </div>
           <div class="gammes" id="gammes"></div>
+          <!-- Les supplements (dimanche, jumeaux), annonces avec les prix : js/app.js (texteSupplements) -->
+          <p class="gammes-sup" id="gammesSup"></p>
           <!-- Encart "Vous pensez aussi faire la naissance / grossesse ?" retire
                le 15/08/2026 a la demande de Matt. Pour le remettre, il suffit de
                retablir la ligne ci-dessous : renderDuoNudge() est intact et se
@@ -540,7 +572,7 @@ try{
             <span class="l">Total</span>
             <span class="dt-amount">
               <span class="eco-strike" id="ecoNormal"></span>
-              <span class="v" id="totalVal">290 €</span>
+              <span class="v" id="totalVal">190 €</span>
             </span>
           </div>
           <div class="eco-save" id="ecoSave"></div>
@@ -738,6 +770,6 @@ try{
 
 <script src="js/bon.js?v=8"></script>
 <script src="js/decors.js?v=3"></script>
-<script src="js/app.js?v=76"></script>
+<script src="js/app.js?v=79"></script>
 </body>
 </html>

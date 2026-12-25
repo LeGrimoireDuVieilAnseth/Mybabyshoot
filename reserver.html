@@ -57,11 +57,20 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,6vw,34px);l
 .jour.off{background:transparent;border-color:transparent;color:#C9BCA8;cursor:default}
 .jour.vide{border:0;background:transparent}
 .jour.on{background:var(--cta);border-color:var(--cta);color:var(--cream)}
-/* les dimanches de decembre (13/11/2026) : un point sous le chiffre, et le petit texte du supplement */
+/* les dimanches ouverts : un point sous le chiffre, et le petit texte du supplement */
 .jour.dim{position:relative}
 .jour.dim::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#B0824F}
 .jour.dim.on::after{background:var(--cream)}
 .note.dim{background:#F3E7D6;border-radius:12px;padding:11px 14px;color:var(--ink);margin-top:14px}
+/* un bebe ou des jumeaux ? (25/12/2026) */
+.jum{margin:0 0 16px;padding:14px;border-radius:14px;background:#F3E7D6;border:1.5px solid transparent}
+.jum.manque{border-color:#B4472F}
+.jum-t{margin:0 0 10px;font-weight:800;font-size:15.5px;line-height:1.3;color:var(--ink)}
+.jum-c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jum-b{min-height:54px;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.25;cursor:pointer}
+.jum-b b{display:block;font-weight:800}
+.jum-b span{font-size:13px;font-weight:700}
+.jum-b.on{background:var(--cta);border-color:var(--cta);color:var(--cream)}
 /* l'ascenseur en reparation, du 20 janvier au 12 fevrier 2027 (25/12/2026) */
 .jour.asc{position:relative}
 .jour.asc::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#B4472F}
@@ -130,13 +139,22 @@ const pad = n => (n < 10 ? "0" : "") + n;
 const dateLongue = iso => { const d = new Date(iso + "T12:00:00"); return JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()]; };
 const heure = t => t.replace(":", "h");
 
-/* Les dimanches de decembre (demande de Matt, 13/11/2026) : ouverts aux seances habituelles avec un supplement de
-   60 euros, regle avec le solde le jour de la seance (l'acompte convenu ne change pas). A GARDER IDENTIQUE a
-   DIMANCHES_DECEMBRE dans netlify/mbs-lib.mjs (le serveur l'ajoute au total) et dans js/app.js. */
-/* SUPPLEMENT RETIRE le 09/12/2026 (Matt) : les dimanches restent ouverts, sans supplement. */
-const DIMANCHES = { dates: ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"], supplement: 0 };
-const dimOuvert = iso => DIMANCHES.dates.includes(String(iso || ""));
-const supDim = iso => DIMANCHES.dates.includes(String(iso || "")) ? DIMANCHES.supplement : 0;
+/* Les dimanches : ceux de decembre 2026 sans supplement (Matt, 09/12/2026) ; a partir de janvier 2027, tous les
+   dimanches sont ouverts, avec 50 euros de plus (Matt, 25/12/2026), regles avec le solde le jour de la seance
+   (l'acompte convenu ne change pas). A GARDER IDENTIQUE a DIMANCHES_DECEMBRE et DIMANCHES dans
+   netlify/mbs-lib.mjs (le serveur l'ajoute au total) et dans js/app.js. */
+const DIM_DECEMBRE = { dates: ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"], supplement: 0 };
+/* l'interrupteur des supplements : A GARDER IDENTIQUE a SUPPLEMENTS_EN_LIGNE dans mbs-lib.mjs et app.js */
+const SUPPLEMENTS_EN_LIGNE = false;
+const DIMANCHES = { depuis: SUPPLEMENTS_EN_LIGNE ? "2027-01-01" : "9999-01-01", supplement: 50 };
+const dimDec = iso => DIM_DECEMBRE.dates.includes(String(iso || ""));
+const dimOuvert = iso => dimDec(iso) || (String(iso || "") >= DIMANCHES.depuis && new Date(iso + "T12:00:00Z").getUTCDay() === 0);
+const supDim = iso => !dimOuvert(iso) ? 0 : dimDec(iso) ? DIM_DECEMBRE.supplement : DIMANCHES.supplement;
+/* Les jumeaux (Matt, 25/12/2026) : 100 euros de plus pour une naissance, un bebe ou un pack. La question est posee,
+   sauf si Matt les a deja comptes dans son prix (L.jumeaux). A GARDER IDENTIQUE a JUMEAUX dans mbs-lib.mjs et app.js. */
+const JUMEAUX = { supplement: 100, types: SUPPLEMENTS_EN_LIGNE ? ["naissance", "bebe", "duo"] : [] };
+const jumADemander = () => !L.jumeaux && JUMEAUX.types.includes(L.seance);
+const supJum = () => jumADemander() && R.jumeaux === true ? JUMEAUX.supplement : 0;
 
 /* L'ASCENSEUR EN REPARATION (Matt, 25/12/2026) : du 20 janvier au 12 fevrier 2027 inclus, studio au 7e etage. En grand
    des qu'une de ces dates est choisie, puis juste avant de payer. A GARDER IDENTIQUE a ASCENSEUR dans js/app.js. */
@@ -161,7 +179,7 @@ function brancherAscenseur(){
 }
 
 let L = null;                // le lien : seance, formule, montants
-const R = { days: null, date: null, time: null, mois: null };
+const R = { days: null, date: null, time: null, mois: null, jumeaux: null };
 
 function message(titre, texte){ zone.innerHTML = '<div class="carte etat"><h2>' + esc(titre) + '</h2><p>' + texte + '</p></div>'; }
 
@@ -205,10 +223,14 @@ function dessiner(){
     + '<div class="pl"><span>Acompte à régler en ligne</span><b>' + eur(L.acompte) + '</b></div>'
     + (reste > 0 ? '<div class="pl"><span>Solde, le jour de la séance</span><b>' + eur(reste) + '</b></div>' : '<div class="pl"><span>Le jour de la séance</span><b>rien à régler</b></div>')
     + '</div>'
+    + (L.jumeaux ? '<p class="note">Séance pour des jumeaux : c\'est compris dans ce tarif.</p>' : "")
     + (duo ? '<p class="note">Vous choisissez ici la date de votre séance grossesse. La séance naissance se cale plus tard, après la naissance.</p>' : "")
     + '</div>'
     + '<div class="carte"><div class="etape"><span class="n">1</span><h2>Choisissez votre créneau</h2></div><div id="cal"><p class="note">Chargement des disponibilités…</p></div></div>'
     + '<div class="carte" id="coords" hidden><div class="etape"><span class="n">2</span><h2>Vos coordonnées</h2></div>'
+    + (jumADemander() ? '<div class="jum" id="rJum"><p class="jum-t">' + (duo ? "Vous attendez un bébé ou des jumeaux ?" : "La séance est pour un bébé ou des jumeaux ?") + '</p><div class="jum-c">'
+      + '<button type="button" class="jum-b" data-jum="0"><b>Un bébé</b></button>'
+      + '<button type="button" class="jum-b" data-jum="1"><b>Des jumeaux</b><span>+ ' + eur(JUMEAUX.supplement) + '</span></button></div></div>' : "")
     + '<div class="duo"><div class="champ"><label for="rPrenom">Prénom</label><input id="rPrenom" autocomplete="given-name" value="' + esc(L.prenom) + '"></div>'
     + '<div class="champ"><label for="rNom">Nom</label><input id="rNom" autocomplete="family-name"></div></div>'
     + '<div class="champ"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email" inputmode="email"></div>'
@@ -219,6 +241,11 @@ function dessiner(){
     + '<p class="note" style="text-align:center">Paiement sécurisé par carte. Vous recevez la confirmation par email.</p></div>';
   zone.innerHTML = h;
   document.getElementById("rPayer").onclick = payer;
+  document.querySelectorAll("[data-jum]").forEach(b => b.onclick = () => {
+    R.jumeaux = b.dataset.jum === "1";
+    document.querySelectorAll("[data-jum]").forEach(x => x.classList.toggle("on", x === b));
+    document.getElementById("rJum").classList.remove("manque"); document.getElementById("rErr").classList.remove("show"); majCoords();
+  });
 }
 
 async function chargerCreneaux(){
@@ -248,15 +275,17 @@ function dessinerCal(){
     const iso = y + "-" + pad(m) + "-" + pad(d), libre = !!libres[iso];
     cases += '<button type="button" class="jour' + (libre ? "" : " off") + (iso === R.date ? " on" : "") + (libre && dimOuvert(iso) ? " dim" : "") + (libre && sansAscenseur(iso) ? " asc" : "") + '"' + (libre ? ' data-d="' + iso + '"' : " disabled") + '>' + d + '</button>';
   }
-  /* le petit texte du dimanche : sous le calendrier de decembre, plus precis une fois le dimanche choisi */
-  const noteDim = R.date && libres[R.date] && dimOuvert(R.date) && !DIMANCHES.supplement
+  /* le petit texte du dimanche : sous le calendrier du mois, plus precis une fois le dimanche choisi */
+  const dimMois = R.days.find(d => d.date.slice(0, 7) === R.mois && dimOuvert(d.date));
+  const dimChoisi = R.date && libres[R.date] && dimOuvert(R.date);
+  const noteDim = dimChoisi && !supDim(R.date)
     ? '<p class="note dim"><b>Séance un dimanche, sans supplément.</b> J\'ouvre exceptionnellement le studio le dimanche en décembre.</p>'
-    : !DIMANCHES.supplement && DIMANCHES.dates.some(x => x.slice(0, 7) === R.mois && libres[x])
+    : dimChoisi
+    ? '<p class="note dim"><b>Séance un dimanche : supplément de ' + eur(supDim(R.date)) + '.</b> Il se règle avec le solde, le jour de la séance : l\'acompte ne change pas.</p>'
+    : dimMois && !supDim(dimMois.date)
     ? '<p class="note dim">En décembre, j\'ouvre exceptionnellement le studio le dimanche, <b>sans supplément</b>.</p>'
-    : R.date && libres[R.date] && supDim(R.date)
-    ? '<p class="note dim"><b>Séance un dimanche : supplément de ' + eur(DIMANCHES.supplement) + '.</b> Il se règle avec le solde, le jour de la séance : l\'acompte ne change pas.</p>'
-    : DIMANCHES.dates.some(x => x.slice(0, 7) === R.mois && libres[x])
-    ? '<p class="note dim">En décembre, j\'ouvre exceptionnellement le studio le dimanche : <b>supplément de ' + eur(DIMANCHES.supplement) + '</b> pour une séance ce jour-là.</p>'
+    : dimMois
+    ? '<p class="note dim">Le studio est aussi ouvert le dimanche : <b>supplément de ' + eur(supDim(dimMois.date)) + '</b> pour une séance ce jour-là.</p>'
     : "";
   const noteAsc = R.date && libres[R.date] && sansAscenseur(R.date) && R.date.slice(0, 7) === R.mois ? messageAscenseur()
     : R.days.some(d => d.date.slice(0, 7) === R.mois && sansAscenseur(d.date))
@@ -285,8 +314,8 @@ function majCoords(){
   const c = document.getElementById("coords");
   c.hidden = !R.time;
   if(R.time) document.getElementById("rRecap").innerHTML = "Votre créneau : <b>" + dateLongue(R.date) + " à " + heure(R.time) + "</b>."
-    + (supDim(R.date) ? " Supplément dimanche de <b>" + eur(supDim(R.date)) + "</b>, réglé avec le solde : "
-      + eur(L.total - L.acompte + supDim(R.date)) + " le jour de la séance." : "");
+    + (supDim(R.date) || supJum() ? " " + [supDim(R.date) ? "supplément dimanche de <b>" + eur(supDim(R.date)) + "</b>" : "", supJum() ? "supplément jumeaux de <b>" + eur(supJum()) + "</b>" : ""].filter(Boolean).join(" et ").replace(/^s/, "S")
+      + (supDim(R.date) && supJum() ? ", réglés" : ", réglé") + " avec le solde : " + eur(L.total - L.acompte + supDim(R.date) + supJum()) + " le jour de la séance." : "");
   document.getElementById("rAsc").innerHTML = R.time && sansAscenseur(R.date) ? messageAscenseur() : "";
   brancherAscenseur();
 }
@@ -298,6 +327,10 @@ async function payer(){
   const client = { prenom: v("rPrenom"), nom: v("rNom"), email: v("rEmail"), tel: v("rTel") };
   document.getElementById("rErr").classList.remove("show");
   if(!R.time){ erreur("Choisissez d'abord un créneau."); return; }
+  if(jumADemander() && typeof R.jumeaux !== "boolean"){
+    erreur("Dites-moi si la séance est pour un bébé ou des jumeaux.");
+    const q = document.getElementById("rJum"); q.classList.add("manque"); q.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+  }
   if(!client.prenom || !client.email){ erreur("Indiquez au moins votre prénom et votre email."); return; }
   if(!/^\S+@\S+\.\S+$/.test(client.email)){ erreur("Vérifiez votre adresse email."); return; }
   const b = document.getElementById("rPayer"); b.disabled = true; b.textContent = "Redirection vers le paiement…";
@@ -305,7 +338,7 @@ async function payer(){
   try {
     r = await fetch(API + "/mbs-checkout", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ surMesure: true, coupon: CODE, type: L.seance, paiement: "acompte", origine: "Direct",
-                             date: R.date, time: R.time, client }) });
+                             date: R.date, time: R.time, jumeaux: jumADemander() && R.jumeaux === true, client }) });
     j = await r.json();
   } catch(e){ j = null; }
   if(j && j.ok && j.url){ location.href = j.url; return; }

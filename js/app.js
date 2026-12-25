@@ -2,7 +2,7 @@
 /* =====================================================================
    1) PRIX  (modifie librement)
    ===================================================================== */
-const PRIX = { photoSupp:15, album:190, seuilAcompte:590, acompteBas:90, acompteHaut:190,
+const PRIX = { photoSupp:15, album:190, acompteBas:90, acompteHaut:190,
   /* Le coffret en bois (18/12/2026, Matt) : 150 EUR, 15 photos 13 x 18
      comprises, choisies dans la galerie. Le meme prix dans PRIX_COFFRET
      (mbs-lib.mjs, CRM) : sinon la reservation est refusee. Vide = option
@@ -67,6 +67,28 @@ const GAMMES = {
     { id:'mini', nom:'Mini-shoot spécial Noël', sous:'Uniquement le dimanche', prix:97, retouchees:5, inclus:['Séance @T de <b>45 minutes</b>, un dimanche de décembre (6, 13, 20 ou 27)','<b>5 photos retouchées</b>, que vous choisissez','Les photos brutes ne sont pas comprises dans le mini-shoot'] }
   ]
 };
+
+/* LA GRILLE 2027 (demande de Matt, 25/12/2026) : elle remplace TOUTE SEULE les prix de GAMMES le 27 decembre 2026 a
+   0 h, heure de Paris, au moment ou s'arrete l'offre de Noel.
+   Grossesse et bebe : 190, 290, 390. Naissance : 250, 350, 450 (plus de temps, plus d'efforts). Le pack : la somme des
+   deux seances, moins 60 euros. L'acompte passe a 190 euros des 580 (le pack Confort + Confort).
+   A garder identique a GRILLE_2027 dans mbs-lib.mjs (CRM), qui seul decide du prix demande. */
+const GRILLE_2027 = {
+  debut:Date.UTC(2026,11,26,23,0,0),       // 27 decembre 0 h, heure de Paris
+  autres:{ minishoot:190, confort:290, prestige:390 },
+  naissance:{ minishoot:250, confort:350, prestige:450 },
+  remisePack:60,
+  seuilAcompte:580
+};
+function grille2027(){ return Date.now()>=GRILLE_2027.debut; }
+/* Le prix d'une formule pour un type de seance, avant les 100 euros de Noel. */
+function prixFormule(id,type){
+  if(!grille2027()) return gammeSimple(id).prix;
+  const p=type==='naissance'?GRILLE_2027.naissance:GRILLE_2027.autres;
+  return p[id]||p.minishoot;
+}
+/* L'acompte selon le total : la meme regle que acompteFor (mbs-lib.mjs). */
+function acomptePour(t){ return t>=(grille2027()?GRILLE_2027.seuilAcompte:590)?PRIX.acompteHaut:PRIX.acompteBas; }
 
 /* LE MINI-SHOOT DU DIMANCHE (demande de Matt, 02/11/2026)
    97 euros, 45 minutes, 5 photos retouchees, SANS les photos brutes.
@@ -147,11 +169,38 @@ function texteDimanches(liste){
   const j=liste.map(x=>String(+x.slice(8)));
   return j.length>1 ? 'Les dimanches '+j.slice(0,-1).join(', ')+' et '+j[j.length-1]+' décembre' : 'Le dimanche '+j[0]+' décembre';
 }
-/* Le supplement de la date choisie : 50 euros un dimanche de decembre, rien sinon, rien pour le mini-shoot. */
-function supplementDimanche(date, section){
-  return section!=='mini' && DIMANCHES_DECEMBRE.dates.indexOf(String(date||''))>=0 ? DIMANCHES_DECEMBRE.supplement : 0;
+/* L'INTERRUPTEUR DES DEUX SUPPLEMENTS (25/12/2026), jumeaux et dimanches de 2027 : tout est pret, mais Matt a d'abord mis
+   en ligne « juste » le nouveau style. A GARDER IDENTIQUE a SUPPLEMENTS_EN_LIGNE dans netlify/mbs-lib.mjs. */
+const SUPPLEMENTS_EN_LIGNE = false;
+/* TOUS LES DIMANCHES (demande de Matt, 25/12/2026) : a partir de janvier 2027, le studio ouvre chaque dimanche, aux
+   heures de la semaine, avec un supplement de 50 euros. Les dimanches de decembre 2026 restent sans supplement. Il se
+   regle comme en decembre : avec le solde, le jour J ; avec un bon ou un code, en ligne pour confirmer.
+   A GARDER IDENTIQUE a DIMANCHES dans netlify/mbs-lib.mjs et dans reserver.html. */
+const DIMANCHES = { depuis: SUPPLEMENTS_EN_LIGNE ? '2027-01-01' : '9999-01-01', supplement:50 };
+function dimancheDecembre(iso){ return DIMANCHES_DECEMBRE.dates.indexOf(String(iso||''))>=0; }
+function dimancheOuvert(iso){
+  const d=String(iso||''); if(dimancheDecembre(d)) return true;
+  const p=d.split('-').map(Number);
+  return p.length===3 && d>=DIMANCHES.depuis && new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()===0;
 }
-function supBook(){ return bookState ? supplementDimanche(bookState.date, bookState.section) : 0; }
+/* Le supplement de la date choisie : 50 euros un dimanche a partir de janvier 2027, rien pour le mini-shoot. */
+function supplementDimanche(date, section){
+  if(section==='mini' || !dimancheOuvert(date)) return 0;
+  return dimancheDecembre(date) ? DIMANCHES_DECEMBRE.supplement : DIMANCHES.supplement;
+}
+/* LES JUMEAUX (demande de Matt, 25/12/2026 : « des fois, on me le précise pas, mais c'est des jumeaux et c'est double
+   travail ») : 100 euros de plus pour une seance naissance ou bebe, et une seule fois dans un pack (sa seance
+   naissance). Rien pour une grossesse seule. La question est obligatoire, juste avant de payer. Meme reglement que
+   le dimanche. Pas de question avec un code de seconde seance : le pack est deja regle.
+   A GARDER IDENTIQUE a JUMEAUX dans netlify/mbs-lib.mjs et dans reserver.html. */
+const JUMEAUX = { supplement:100, types: SUPPLEMENTS_EN_LIGNE ? ['naissance','bebe','duo'] : [] };
+function jumeauxADemander(){
+  return !!bookState && bookState.section!=='mini' && !bookState.estResa && JUMEAUX.types.indexOf(bookState.type)>=0;
+}
+function supDimBook(){ return bookState ? supplementDimanche(bookState.date, bookState.section) : 0; }
+function supJumBook(){ return jumeauxADemander() && bookState.jumeaux===true ? JUMEAUX.supplement : 0; }
+/* les deux supplements de la reservation en cours */
+function supBook(){ return supDimBook()+supJumBook(); }
 /* L'ASCENSEUR EN REPARATION (demande de Matt, 25/12/2026) : du 20 janvier au 12 fevrier 2027 inclus, et le studio est
    au 7e etage. On peut reserver si on se sent de monter a pied ; sinon, mieux vaut avancer ou decaler. Le message
    s'affiche en grand des qu'une de ces dates est choisie, puis de nouveau juste avant de payer. Il disparait tout
@@ -184,18 +233,28 @@ const DUO = {
   remise: .125,
   seances: [
     { cle:'grossesse', titre:'Votre séance grossesse', sous:'Vers 7 ou 8 mois, quand le ventre est bien rond' },
-    { cle:'naissance', titre:'Votre séance naissance', sous:'Dans les 10 jours qui suivent la naissance' }
+    { cle:'naissance', titre:'Votre séance naissance', sous:'Idéalement dans les 10 jours qui suivent la naissance, et jusqu\'à 3 mois' }
   ]
+};
+/* A QUEL AGE ? (Matt, 25/12/2026 : « si je dis qu'un bébé c'est à partir de 6 à 7 mois, on va me dire que je ne peux
+   pas faire de photos de mon bébé entre 3 et 6 mois »). Les deux seances se touchent a 3 mois : pas de trou, personne
+   n'est refuse, et l'age ideal reste dit. Affiche au-dessus des formules ; les memes ages dans l'assistant du site
+   (chat-brands.mjs, CRM). */
+const AGES = {
+  grossesse:'Vers <b>7 ou 8 mois</b>, quand le ventre est bien rond.',
+  naissance:'Idéalement dans les <b>10 jours qui suivent la naissance</b>, et jusqu\'à 3 mois.',
+  bebe:'<b>Dès 3 mois.</b> L\'âge idéal : 6 à 7 mois, quand bébé tient assis.'
 };
 function gammeSimple(id){ return GAMMES.simple.find(g=>g.id===id)||GAMMES.simple[0]; }
 function prixPaireDuo(grossesse,naissance){
-  const plein=gammeSimple(grossesse).prix+gammeSimple(naissance).prix;
+  const plein=prixFormule(grossesse,'grossesse')+prixFormule(naissance,'naissance');
   /* Noel 2026 (demande de Matt) : pendant l'offre, le pack passe aux prix de
      Noel, 100 euros de moins sur chaque seance, A LA PLACE de sa remise.
      Rien d'autre : les 5 photos imprimees offertes sont retirees (Matt,
      16/11/2026 : pas de cadeau en plus sur les packs). Meme regle dans
      prixPaireDuo de mbs-lib.mjs, qui seul fait foi. */
   if(offreNoelActive()) return { plein:plein, prix:plein-2*REMISE_NOEL.montant, remise:2*REMISE_NOEL.montant, noel:true };
+  if(grille2027()) return { plein:plein, prix:plein-GRILLE_2027.remisePack, remise:GRILLE_2027.remisePack };
   /* On arrondit au centime avant de descendre a la dizaine : sans ce
      passage, un produit qui tombe pile sur une dizaine peut valoir
      629,9999999 en binaire et perdre 10 euros. */
@@ -703,7 +762,7 @@ function currentGamme(){ return state.section==='mini' ? GAMMES.mini[0] : gammeS
 function prixBase(){
   return state.section==='duo'
     ? prixPaireDuo(state.duo.grossesse,state.duo.naissance).prix
-    : currentGamme().prix;
+    : state.section==='mini' ? currentGamme().prix : prixFormule(state.gamme,state.type);
 }
 function bookingType(){return state.section==='duo'?'duo':state.type;}
 /* Le mot de la seance, pour "Seance @T en studio". */
@@ -795,23 +854,52 @@ function renderDuoNudge(){
   });
 }
 
-/* Le pack : une colonne par seance, trois formules dans chacune, puis
-   l'addition et la remise. Les formules etant celles d'une seance seule, on
-   ne repete pas la galerie trois fois par colonne : une seule ligne sous le
-   tableau le dit pour les deux seances. */
+/* LA LISTE DES FORMULES (choix de Matt, 25/12/2026, parmi quatre presentations) : trois lignes, celle qu'on choisit
+   s'ouvre et montre ce qu'elle comprend. Le pack suit le meme dessin, une liste par seance.
+   Les vignettes (images/formules, 240 x 300, une quinzaine de Ko) sont tirees des photos du site : `une` = la photo de
+   chaque formule, `bande` = les cinq photos de la formule ouverte. */
+const VIGNETTES = {
+  grossesse:{ une:{minishoot:'w07',confort:'apres4',prestige:'w11'}, bande:['w07','apres4','w09','w15','w14','w12'] },
+  naissance:{ une:{minishoot:'g8',confort:'g11',prestige:'g7'}, bande:['apres','g8','g11','g7','g5','apres2'] },
+  bebe:{ une:{minishoot:'g3',confort:'g9',prestige:'g6'}, bande:['g3','g9','g6','apres3','g4','g2'] }
+};
+VIGNETTES.famille=VIGNETTES.naissance;
+/* Ce que chaque seance comprend, quelle que soit la formule (ses mots, 25/12/2026). */
+const COMPRIS = {
+  grossesse:['<b>Séance guidée</b>, pose après pose','<b>Tenues, robes, kimonos, voilages</b> disponibles au studio, sans supplément'],
+  naissance:['<b>Plusieurs décors</b> installés pendant la séance','<b>Les parents participent</b>, et les aînés aussi s\'il y en a']
+};
+COMPRIS.bebe=COMPRIS.naissance; COMPRIS.famille=COMPRIS.naissance;
+const FO_OUI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg>', FO_NON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>';
+const insec=t=>t.replace(/ (€|h\b)/g,'\u00a0$1');
+function foPhoto(n,cl){ return '<img src="images/formules/'+n+'.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"'+(cl?' class="'+cl+'"':'')+'>'; }
+/* Le prix d'une formule, prix habituel barre pendant l'offre de Noel. */
+function foPrix(g,type){
+  const noel=g.id!=='mini' && offreNoelActive(), prix=g.id==='mini'?g.prix:prixFormule(g.id,type);
+  return (noel?'<s>'+insec(euro(prix))+'</s> ':'')+insec(euro(noel?prix-REMISE_NOEL.montant:prix));
+}
+function foLigne(oui,t){ return '<span class="fo-l'+(oui?'':' non')+'">'+(oui?FO_OUI:FO_NON)+'<span>'+t+'</span></span>'; }
+function foRetouches(g){ return g.retouchees ? '<b>'+g.retouchees+' photos retouchées</b>, que vous choisissez' : '<b>Toutes les plus belles photos retouchées</b>, sans limite'; }
+function foBrutes(g){ return g.sansBrutes ? foLigne(false,'Photos brutes non comprises, offertes à partir de la formule Confort') : foLigne(true,'<b>Toutes les photos brutes</b>, à récupérer le jour même, sans retouche'); }
+function foTete(g,type,choisie){
+  const etiq=g.populaire?'Le + choisi':(g.tag||''), court=g.retouchees?g.retouchees+' photos retouchées':'Retouches sans limite';
+  return '<span class="fo-h">'+foPhoto((VIGNETTES[type]||VIGNETTES.grossesse).une[g.id]||'w07','fo-i')
+    +'<span class="fo-n"><b>'+g.nom+'</b><small>'+(choisie&&etiq?etiq:court)+'</small></span>'
+    +'<span class="fo-p"><b>'+foPrix(g,type)+'</b>'+(!choisie&&etiq?'<small>'+etiq+'</small>':'')+'</span></span>';
+}
+
+/* Le pack : une liste par seance, puis l'addition et la remise. */
 function duoHtml(){
   const p=prixPaireDuo(state.duo.grossesse,state.duo.naissance);
   return '<div class="duo-wrap">'
-    +DUO.seances.map(s=>
-      '<div class="duo-col"><div class="duo-col-h"><b>'+s.titre+'</b><span>'+s.sous+'</span></div>'
-      +GAMMES.simple.map(g=>
-        '<button type="button" class="duo-pick'+(state.duo[s.cle]===g.id?' active':'')+'"'
-        +' data-duo="'+s.cle+'" data-duo-gamme="'+g.id+'">'
-        +'<span class="duo-pick-t"><b>'+g.nom+'</b><span>'+retouchesTexte(g)+'</span>'
-        +(g.sansBrutes?'<span class="duo-pick-sans">sans les photos brutes</span>'
-                       :'<span class="duo-pick-brutes">+ toutes les photos brutes</span>')+'</span>'
-        +'<span class="duo-pick-p">'+(p.noel?'<s>'+euro(g.prix)+'</s> '+euro(g.prix-REMISE_NOEL.montant):euro(g.prix))+'</span></button>').join('')
-      +'</div>').join('')
+    +DUO.seances.map((s,k)=>
+      '<div class="duo-col" role="radiogroup" aria-label="'+s.titre+'"><div class="duo-col-h"><i>'+(k+1)+'</i><span><b>'+s.titre+'</b><small>'+s.sous+'</small></span></div>'
+      +GAMMES.simple.map(g=>{
+        const on=state.duo[s.cle]===g.id;
+        return '<button type="button" class="fo fo-duo'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-duo="'+s.cle+'" data-duo-gamme="'+g.id+'">'
+          +foTete(g,s.cle,on)
+          +(on?'<span class="fo-d">'+foLigne(true,foRetouches(g))+foBrutes(g)+COMPRIS[s.cle].map(t=>foLigne(true,t)).join('')+'</span>':'')+'</button>';
+      }).join('')+'</div>').join('')
     +'</div>'
     +'<p class="duo-gal"><b>La séance naissance se programme plus tard</b> : vous réservez '
     +'aujourd\'hui la date de la grossesse, et nous fixons la seconde dès l\'arrivée de bébé.</p>'
@@ -828,37 +916,33 @@ function renderGammes(){
   const sec=state.section;
   const box=document.getElementById('gammes');
   if(sec==='duo'){ box.innerHTML=duoHtml(); return; }
-  /* Pendant l'offre, le mini-shoot est une formule comme les autres, juste
-     au-dessus de l'Essentielle (demande de Matt) : meme carte, memes
-     boutons de seance au-dessus. Le choisir passe la section a "mini". */
-  const liste=(offreMiniActive()?GAMMES.mini:[]).concat(GAMMES.simple);
-  box.innerHTML=liste.map(g=>{
-    const mini=g.id==='mini';
-    const active=sec==='mini'?mini:(state.gamme===g.id);
-    /* Pendant Noel : le prix habituel barre, le prix de Noel en rouge. */
-    const noelCarte=!mini && offreNoelActive();
-    const prixCarte=noelCarte ? g.prix-REMISE_NOEL.montant : g.prix;
-    return '<button type="button" class="gamme'+(mini?' gmini':'')+(active?' active':'')+(g.populaire?' pop':'')+'" data-gamme="'+g.id+'">'
-      +(g.populaire?'<span class="gamme-tag">Le + choisi</span>':'')
-      +(g.tag?'<span class="gamme-tag gamme-tag-cadeau">'+g.tag+'</span>':'')
-      +(mini?'<span class="gamme-tag gamme-tag-mini">Spécial Noël</span>':'')
-      +'<div class="gamme-top"><span class="gamme-nom">'+g.nom+(g.sous?'<span class="gamme-sous">'+g.sous+'</span>':'')+'</span>'
-        +'<span class="gamme-px"><span class="gamme-prix">'+(noelCarte?'<s>'+euro(g.prix)+'</s> ':'')+euro(prixCarte)+'</span>'
-        /* Le mini-shoot se regle en une fois : pas de 3 fois. */
-        +(mini?'<span class="gamme-3x">réglé en une fois</span>'
-          :'<span class="gamme-3x">ou <b>'+mensualite3(prixCarte)+'/mois</b> en 3 fois sans frais</span>')
-        +'</span></div>'
-      /* "!" en tete : ce que la formule ne comprend PAS (les photos brutes du Mini-shoot). */
-      +'<ul class="gamme-inc">'+g.inclus.map(i=>i.charAt(0)==='!'?'<li class="inc-non">'+resolveInc(i.slice(1))+'</li>'
-          :i.charAt(0)==='+'?'<li class="inc-fort">'+resolveInc(i.slice(1))+'</li>':'<li>'+resolveInc(i)+'</li>').join('')+'</ul>'
-      +'</button>'
-      /* Un nouveau-ne en 45 minutes : on le dit juste sous la carte, avant
-         qu'elle reserve. */
-      +(mini&&sec==='mini'&&state.type==='naissance'?'<p class="mini-note">'+NOTE_MINI_NAISSANCE+'</p>':'');
-  }).join('');
+  /* GAMMES.mini (le mini-shoot special Noel a 97 euros) est en sommeil : voir offreMiniActive. */
+  const liste=(offreMiniActive()?GAMMES.mini:[]).concat(GAMMES.simple), V=VIGNETTES[state.type]||VIGNETTES.grossesse;
+  const duree=DUREE_SEANCE[state.type];
+  box.innerHTML=(AGES[state.type]?'<p class="fo-age">'+AGES[state.type]+'</p>':'')+'<div class="fo-liste" role="radiogroup" aria-label="Votre formule">'+liste.map(g=>{
+    const on=sec==='mini'?g.id==='mini':state.gamme===g.id;
+    const prix=g.id==='mini'?g.prix:prixFormule(g.id,state.type)-(offreNoelActive()?REMISE_NOEL.montant:0);
+    return '<button type="button" class="fo'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-gamme="'+g.id+'">'+foTete(g,state.type,on)
+      +(on?'<span class="fo-d"><span class="fo-f">'+V.bande.filter(n=>n!==V.une[g.id]).slice(0,5).map(n=>foPhoto(n)).join('')
+          +(g.retouchees>5?'<em>+ '+(g.retouchees-5)+'</em>':g.retouchees?'':'<em>toutes</em>')+'</span>'
+          +foLigne(true,foRetouches(g))+foBrutes(g)+(COMPRIS[state.type]||COMPRIS.grossesse).map(t=>foLigne(true,t)).join('')
+          +(g.id==='mini'?'':'<span class="fo-3x">En 3 fois sans frais : '+insec(mensualite3(prix))+' par mois</span>')+'</span>':'')
+      +'</button>';
+  }).join('')+'</div>'
+  +'<p class="fo-commun"><b>Dans les trois formules :</b> séance '+motSeance()+' en studio, créneau de 4\u00a0h rien que pour vous'+(duree?' ('+insec(duree).replace(/h (\d)/g,'h\u00a0$1')+')':'')+'.</p>'
+  +(sec==='mini'&&state.type==='naissance'?'<p class="mini-note">'+NOTE_MINI_NAISSANCE+'</p>':'');
+}
+/* Les supplements, dits a cote des prix (25/12/2026) : les jumeaux seulement pour une naissance, un bebe ou un pack ;
+   le dimanche « à partir de janvier » tant qu'il reste un dimanche de decembre sans supplement. */
+function texteSupplements(){
+  if(!SUPPLEMENTS_EN_LIGNE || state.section==='mini') return '';
+  const jum=JUMEAUX.types.indexOf(bookingType())>=0;
+  return (jum?'Pour des jumeaux : <b>+ '+JUMEAUX.supplement+'\u00a0€</b>. ':'')
+    +'Le dimanche'+(dimanchesAVenir().length?', à partir de janvier':'')+' : <b>+ '+DIMANCHES.supplement+'\u00a0€</b>.';
 }
 function render(){
   renderGammes();
+  const gs=document.getElementById('gammesSup'); if(gs) gs.innerHTML=texteSupplements();
   renderDuoNudge();
   if(typeof majAnnonceDuo==='function') majAnnonceDuo();
   const modeActif=(state.section==='simple'||state.section==='mini')?state.type:state.section;
@@ -890,7 +974,7 @@ function render(){
     DUO.seances.forEach(s=>{
       const gs=gammeSimple(state.duo[s.cle]);
       L.push({n:gs.nom+' . '+(s.cle==='grossesse'?'Grossesse':'Naissance'),
-              s:retouchesTexte(gs)+(gs.sansBrutes?', sans les photos brutes':' + toutes les brutes'),p:gs.prix});
+              s:retouchesTexte(gs)+(gs.sansBrutes?', sans les photos brutes':' + toutes les brutes'),p:prixFormule(gs.id,s.cle)});
     });
     if(p.noel){
       L.push({n:'Prix de Noël',s:'100 € de moins sur chaque séance',p:-p.remise});
@@ -899,7 +983,7 @@ function render(){
   }else{
     const g=currentGamme();
     const titreSeance = motSeance().charAt(0).toUpperCase()+motSeance().slice(1);
-    L.push({n:g.nom+' . '+titreSeance,s:resolveInc(g.inclus[0].replace('@D','')),p:g.prix});
+    L.push({n:g.nom+' . '+titreSeance,s:resolveInc(g.inclus[0].replace('@D','')),p:state.section==='mini'?g.prix:prixFormule(g.id,state.type)});
     if(remiseNoelSeance()) L.push({n:'Prix de Noël',s:'100 € de moins sur votre séance',p:-remiseNoelSeance()});
   }
   if(state.photos>0)L.push({n:state.photos+' photo'+(state.photos>1?'s':'')+' supplémentaire'+(state.photos>1?'s':''),s:euro(PRIX.photoSupp)+' la photo',p:state.photos*PRIX.photoSupp});
@@ -916,7 +1000,7 @@ function render(){
   const t=total();
   totalEl.textContent=euro(t);
   totalEl.classList.add('pulse');setTimeout(()=>totalEl.classList.remove('pulse'),250);
-  const acompte=t>=PRIX.seuilAcompte?PRIX.acompteHaut:PRIX.acompteBas;
+  const acompte=acomptePour(t);
   document.getElementById('acompteVal').textContent=euro(acompte);
   const t3=document.getElementById('troisFois');
   if(t3){
@@ -1029,7 +1113,7 @@ document.getElementById('gammes').addEventListener('click',e=>{
   /* Le pack : un choix par seance, et non une formule unique. */
   const d=e.target.closest('[data-duo]');
   if(d){ state.duo[d.dataset.duo]=d.dataset.duoGamme; render(); return; }
-  const b=e.target.closest('.gamme'); if(!b) return;
+  const b=e.target.closest('[data-gamme]'); if(!b) return;
   if(b.dataset.gamme==='mini'){ state.section='mini'; }
   else { state.section='simple'; state.gamme=b.dataset.gamme; }
   render();
@@ -1102,8 +1186,11 @@ function majAnnonceDuo(){
   bandeauDuo.innerHTML=offreNoelActive()
     ? '<b>Vous prévoyez les deux séances ?</b> Pour Noël, le pack grossesse + naissance passe aux prix de Noël, '
       +'<b>100 € de moins sur chaque séance</b>.'
+    : grille2027()
+    ? '<b>Vous prévoyez les deux séances ?</b> Avec le pack grossesse + naissance, vous économisez '
+      +'<b>'+euro(GRILLE_2027.remisePack).replace(/ /g,'\u00a0')+'</b>.'
     : '<b>Vous prévoyez les deux séances ?</b> Le pack grossesse + naissance '
-      +'est remisé, jusqu\'à <b>'+euro(remiseDuoMax())+' d\'économie</b>.';
+      +'est remisé, jusqu\'à <b>'+euro(remiseDuoMax()).replace(/ /g,'\u00a0')+' d\'économie</b>.';
 }
 majAnnonceDuo();
 
@@ -1144,7 +1231,7 @@ function bookTypeLabel(t){
   const m = MOT_SEANCE[t];
   return m ? 'Séance ' + m : 'Séance grossesse';
 }
-function bookAcompte(t){return t>=590?190:90;}
+function bookAcompte(t){return acomptePour(t);}
 function hLabel(t){return t.replace(':','h');}
 
 const bookModal=document.getElementById('bookModal');
@@ -1245,12 +1332,13 @@ function renderBonCode(msg,err){
     +'<li><b>Séance grossesse</b> : idéalement entre 7 et 8 mois, quand le ventre est bien rond. '
     +'Robes et accessoires sont prêtés sur place, et vous pouvez tout à fait apporter vos propres vêtements '
     +'si vous le souhaitez : le tout est simplement de s\'accorder sur les couleurs et le style.</li>'
-    +'<li><b>Séance naissance</b> : chez Mybabyshoot, entre 10 jours et 2 mois. '
+    +'<li><b>Séance naissance</b> : idéalement dans les 10 jours qui suivent la naissance, et jusqu\'à 3 mois. '
     +'Les créneaux sont espacés de 4 heures, la séance suit le rythme de bébé.</li>'
+    +'<li><b>Séance bébé</b> : dès 3 mois. L\'âge idéal est 6 à 7 mois, quand bébé tient assis.</li>'
     +'</ul>'
     +'<p class="bon-comment"><b>Comment ça se passe :</b> vous entrez votre code ci-dessous, vous choisissez le jour '
     +'et l\'heure qui vous arrangent, vous laissez vos coordonnées, et c\'est réservé. '
-    +'Vous n\'avez rien à payer, ni maintenant ni le jour de la séance.</p>'
+    +'Vous n\'avez rien à payer, ni maintenant ni le jour de la séance'+(SUPPLEMENTS_EN_LIGNE?', sauf un supplément pour un dimanche ou pour des jumeaux':'')+'.</p>'
     +'</div>'
 
     +'<div class="field"><label for="bonCode">Votre code</label>'
@@ -1362,29 +1450,29 @@ function renderBookStep1(){
   for(let d=1;d<=nbDays;d++){
     const ds=y+'-'+bookPad(m)+'-'+bookPad(d);
     const ok=!!avail[ds], sel=ds===bookState.date;
-    /* un dimanche de decembre ouvert : petit point sous le chiffre (explique sous le calendrier) */
-    const dim=ok&&bookState.section!=='mini'&&DIMANCHES_DECEMBRE.dates.indexOf(ds)>=0;
+    /* un dimanche ouvert : petit point sous le chiffre (explique sous le calendrier) */
+    const dim=ok&&bookState.section!=='mini'&&dimancheOuvert(ds);
     const asc=ok&&!bookState.exterieur&&sansAscenseur(ds);
     cells+='<button type="button" class="book-cell'+(ok?'':' off')+(sel?' active':'')+(dim?' dim':'')+(asc?' asc':'')+'"'+(ok?' data-date="'+ds+'"':' disabled')+'>'+d+'</button>';
   }
   const prevOff=ym<=firstMonth?' disabled':'', nextOff=ym>=lastMonth?' disabled':'';
-  /* Le petit texte du dimanche (demande de Matt, 13/11/2026) : sous le calendrier de decembre, et plus precis une
-     fois le dimanche choisi. Jamais pour le mini-shoot, qui n'a pas de supplement. */
-  const supDim=DIMANCHES_DECEMBRE.supplement;
-  const moisDim=bookState.section!=='mini' && DIMANCHES_DECEMBRE.dates.some(x=>x.slice(0,7)===ym && avail[x]);
-  const dimChoisi=bookState.section!=='mini' && DIMANCHES_DECEMBRE.dates.indexOf(bookState.date)>=0 && !!avail[bookState.date];
-  /* sans supplement (09/12/2026) : on le dit, c'est un argument */
+  /* Le petit texte du dimanche (demande de Matt, 13/11/2026) : sous le calendrier du mois, et plus precis une fois le
+     dimanche choisi. Jamais pour le mini-shoot. Les dimanches de decembre 2026 sont sans supplement (09/12/2026),
+     les suivants a 50 euros (25/12/2026). */
+  const dimDuMois=bookState.section!=='mini' && days.find(d=>d.date.slice(0,7)===ym && dimancheOuvert(d.date));
+  const dimChoisi=bookState.section!=='mini' && dimancheOuvert(bookState.date) && !!avail[bookState.date];
+  const supDim=supplementDimanche(dimChoisi?bookState.date:dimDuMois?dimDuMois.date:'', bookState.section);
   const noteDim=(dimChoisi&&!supDim)
     ? '<p class="book-dim on"><b>Séance un dimanche, sans supplément.</b> J\'ouvre exceptionnellement le studio le dimanche en décembre.</p>'
-    : (moisDim&&!supDim)
-    ? '<p class="book-dim"><span class="book-dim-pt"></span>En décembre, j\'ouvre exceptionnellement le studio le dimanche, <b>sans supplément</b>.</p>'
     : dimChoisi
-    ? '<p class="book-dim on"><b>Séance un dimanche : supplément de '+supDim+' €.</b> '
+    ? '<p class="book-dim on"><b>Séance un dimanche : supplément de '+supDim+'\u00a0€.</b> '
       +(bookState.giftOnly
         ? (bookState.estResa?'Votre séance est déjà réglée ; ':'Votre séance reste réglée par votre bon ; ')+'seul ce supplément se règle en ligne pour confirmer.'
         : 'Il se règle avec le solde, le jour de la séance : l\'acompte ne change pas.')+'</p>'
-    : moisDim
-    ? '<p class="book-dim"><span class="book-dim-pt"></span>En décembre, j\'ouvre exceptionnellement le studio le dimanche : <b>supplément de '+supDim+' €</b> pour une séance ce jour-là.</p>'
+    : (dimDuMois&&!supDim)
+    ? '<p class="book-dim"><span class="book-dim-pt"></span>En décembre, j\'ouvre exceptionnellement le studio le dimanche, <b>sans supplément</b>.</p>'
+    : dimDuMois
+    ? '<p class="book-dim"><span class="book-dim-pt"></span>Le studio est aussi ouvert le dimanche : <b>supplément de '+supDim+'\u00a0€</b> pour une séance ce jour-là.</p>'
     : '';
 
   /* l'ascenseur : le grand message des que la date tombe dedans, une simple ligne tant qu'on regarde le mois */
@@ -1450,9 +1538,10 @@ function brancherAscenseur(){
 
 function renderBookStep2(){
   const remise=bookState.remise||0;
-  /* le supplement d'un dimanche de decembre (50 euros) : dans le total, il se regle avec le solde ; avec un bon ou un
-     code, il est seul a payer, en ligne */
-  const sup=supBook();
+  /* les supplements (dimanche, jumeaux) : dans le total, ils se reglent avec le solde ; avec un bon ou un code, ils
+     sont seuls a payer, en ligne */
+  const supD=supDimBook(), supJ=supJumBook(), sup=supD+supJ;
+  const nomSup=supD&&supJ?'Suppléments dimanche et jumeaux':supJ?'Supplément jumeaux':'Supplément dimanche';
   const totalNet=bookState.total-remise+sup;
   // un bon cadeau peut couvrir toute la seance : il ne reste alors rien a payer
   // "integral" : tout est regle maintenant, il ne reste rien pour le jour J.
@@ -1479,6 +1568,7 @@ function renderBookStep2(){
     +'<p class="book-recap">'+bookTypeLabel(bookState.type)+' <span>'+bookDateLabel(bookState.date)+' à '+hLabel(bookState.time)+'</span></p>'
     +(bookState.exterieur?'<p class="book-lieu">Séance en extérieur · '+esc(bookState.exterieur.adresse)+'</p>':'')
     +'</div>'
+    +questionJumeaux()
     +'<div class="frow"><div class="field"><label for="bPrenom">Prénom</label><input id="bPrenom" type="text" autocomplete="given-name"></div>'
     +'<div class="field"><label for="bNom">Nom</label><input id="bNom" type="text" autocomplete="family-name"></div></div>'
     +'<div class="frow"><div class="field"><label for="bEmail">Email</label><input id="bEmail" type="email" autocomplete="email"></div>'
@@ -1488,18 +1578,19 @@ function renderBookStep2(){
     // sur un bon cadeau on n'affiche aucun montant : la personne qui l'a recu
     // n'a pas a decouvrir le prix de son cadeau
     +(bookState.giftOnly&&sup
-      ?'<div class="book-sum"><div class="book-sum-l"><span>Supplément dimanche, à régler maintenant</span><b>'+euro(sup)+'</b></div>'
+      ?'<div class="book-sum"><div class="book-sum-l"><span>'+nomSup+', à régler maintenant</span><b>'+euro(sup)+'</b></div>'
        +'<div class="book-sum-note">'+(bookState.estResa?'Votre séance est déjà réglée':'Votre séance est déjà réglée par le bon cadeau')
-       +' : seul le supplément du dimanche se règle maintenant, en ligne. Rien à payer le jour J.</div></div>'
+       +' : seul'+(supD&&supJ?'s ces suppléments se règlent':' ce supplément se règle')+' maintenant, en ligne. Rien à payer le jour J.</div></div>'
       :bookState.giftOnly
       ?'<div class="book-sum"><div class="book-sum-l"><span>À régler maintenant</span><b>0 €</b></div>'
        +'<div class="book-sum-note">'+(bookState.estResa
            ?'Votre séance est déjà réglée. Rien à payer, ni maintenant, ni le jour J.'
            :'Votre séance est déjà réglée par le bon cadeau. Rien à payer, ni maintenant, ni le jour J.')+'</div></div>'
       :'<div class="book-sum"><div class="book-sum-l"><span>Total de la séance</span><b>'+euro(bookState.total)+'</b></div>'
-       +(sup?'<div class="book-sum-l"><span>Supplément dimanche</span><b>+ '+euro(sup)+'</b></div>':'')
+       +(supD?'<div class="book-sum-l"><span>Supplément dimanche</span><b>+ '+euro(supD)+'</b></div>':'')
+       +(supJ?'<div class="book-sum-l"><span>Supplément jumeaux</span><b>+ '+euro(supJ)+'</b></div>':'')
        +(remise?'<div class="book-sum-l promo"><span>'+libRemise+'</span><b>- '+euro(remise)+'</b></div>':'')
-       +(remise||sup?'<div class="book-sum-l"><span>'+(remise?'Nouveau total':'Total avec le dimanche')+'</span><b>'+euro(totalNet)+'</b></div>':'')
+       +(remise||sup?'<div class="book-sum-l"><span>'+(remise?'Nouveau total':supD&&supJ?'Total avec les suppléments':supJ?'Total avec les jumeaux':'Total avec le dimanche')+'</span><b>'+euro(totalNet)+'</b></div>':'')
        +(aPayer>0
            /* Sur un paiement en 3 fois, ecrire "a regler maintenant 290 EUR"
               fait croire qu'on prend tout d'un coup. On montre la mensualite,
@@ -1523,7 +1614,10 @@ function renderBookStep2(){
        juste avant de partir chez Klarna faisait hesiter au dernier moment. */
     +'<button type="button" class="btn btn-coral" id="bookPay">'+(aPayer>0?(integral?'Régler en 3 fois sans frais':reste<=0?'Payer '+aPayer+'\u00a0€':'Payer l\'acompte de '+aPayer+'\u00a0€'):'Confirmer ma réservation')+'</button></div>';
   bookBody.querySelectorAll('[data-regl]').forEach(b=>b.addEventListener('click',()=>{
-    bookState.paiement=b.dataset.regl; renderBookStep2();
+    bookState.paiement=b.dataset.regl; redessinerStep2();
+  }));
+  bookBody.querySelectorAll('[data-jum]').forEach(b=>b.addEventListener('click',()=>{
+    bookState.jumeaux=b.dataset.jum==='1'; redessinerStep2();
   }));
   brancherAscenseur();
   document.getElementById('bookBack').addEventListener('click',renderBookStep1);
@@ -1534,12 +1628,32 @@ function renderBookStep2(){
   if(pi) pi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();togglePromo();}});
 }
 
+/* La question des jumeaux (25/12/2026) : deux boutons, rien de coche d'avance, et on ne paie pas sans avoir repondu. */
+function questionJumeaux(){
+  if(!jumeauxADemander()) return '';
+  const j=bookState.jumeaux, b=(v,t,s)=>'<button type="button" class="jum-b'+(j===(v==='1')?' on':'')+'" data-jum="'+v+'" role="radio" aria-checked="'+(j===(v==='1'))+'"><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</button>';
+  return '<div class="jum" id="bJum" role="radiogroup" aria-label="Un bébé ou des jumeaux">'
+    +'<p class="jum-t">'+(bookState.type==='duo'?'Vous attendez un bébé ou des jumeaux ?':'La séance est pour un bébé ou des jumeaux ?')+'</p>'
+    +'<div class="jum-c">'+b('0','Un bébé','')+b('1','Des jumeaux','+ '+JUMEAUX.supplement+'\u00a0€')+'</div>'
+    +(j===true?'<p class="jum-n">Deux bébés à installer, chacun seul puis ensemble. Le supplément '
+      +(bookState.giftOnly?'se règle en ligne maintenant, votre bon couvre le reste.'
+        :'se règle avec le solde, le jour de la séance : l\'acompte ne change pas.')+'</p>':'')
+    +'</div>';
+}
+/* Redessine l'etape sans effacer ce qu'elle a deja tape (prenom, email, code). */
+function redessinerStep2(){
+  const ids=['bPrenom','bNom','bEmail','bTel','bPromo'], v={};
+  ids.forEach(id=>{ const el=document.getElementById(id); if(el) v[id]=el.value; });
+  renderBookStep2();
+  ids.forEach(id=>{ const el=document.getElementById(id); if(el && v[id]) el.value=v[id]; });
+}
+
 /* Applique ou retire un code de reduction (la remise est revalidee au paiement). */
 async function togglePromo(){
   const inp=document.getElementById('bPromo');
   const msg=document.getElementById('bPromoMsg');
   const btn=document.getElementById('bPromoBtn');
-  if(bookState.remise){ bookState.remise=0; bookState.coupon=''; bookState.kind=''; renderBookStep2(); return; }
+  if(bookState.remise){ inp.value=''; bookState.remise=0; bookState.coupon=''; bookState.kind=''; redessinerStep2(); return; }
   const code=(inp.value||'').trim();
   if(!code){ msg.className='promo-msg err'; msg.textContent='Entrez votre code.'; return; }
   btn.disabled=true; msg.className='promo-msg'; msg.textContent='Vérification...';
@@ -1547,7 +1661,7 @@ async function togglePromo(){
     const r=await fetch(CRM_API+'/mbs-coupon',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({code,total:bookState.total,section:bookState.section})});
     const j=await r.json();
-    if(j&&j.valide){ bookState.remise=j.remise; bookState.coupon=code; bookState.kind=j.kind||'promo'; renderBookStep2(); }
+    if(j&&j.valide){ bookState.remise=j.remise; bookState.coupon=code; bookState.kind=j.kind||'promo'; redessinerStep2(); }
     else { msg.className='promo-msg err'; msg.textContent=(j&&j.message)||"Ce code n'est pas valable."; btn.disabled=false; }
   }catch(e){
     msg.className='promo-msg err'; msg.textContent='Vérification impossible, réessayez.'; btn.disabled=false;
@@ -1557,7 +1671,7 @@ async function togglePromo(){
 function bookVal(id){const el=document.getElementById(id);return el?el.value.trim():'';}
 function bookErr(msg){const e=document.getElementById('bookErr');if(e){e.textContent=msg;e.classList.add('show');}}
 function bookAPayer(){
-  /* avec un bon ou un code, seul le supplement d'un dimanche de decembre reste a payer */
+  /* avec un bon ou un code, seuls les supplements (dimanche, jumeaux) restent a payer */
   if(bookState.giftOnly) return supBook();
   return Math.max(0,Math.min(bookState.acompte,bookState.total-(bookState.remise||0)+supBook()));
 }
@@ -1565,6 +1679,11 @@ function resetPayBtn(){const b=document.getElementById('bookPay');if(b){const p=
 
 async function submitBooking(){
   const client={prenom:bookVal('bPrenom'),nom:bookVal('bNom'),email:bookVal('bEmail'),tel:bookVal('bTel')};
+  if(jumeauxADemander()&&typeof bookState.jumeaux!=='boolean'){
+    bookErr('Dites-moi si la séance est pour un bébé ou des jumeaux, en haut de cette fenêtre.');
+    const q=document.getElementById('bJum'); if(q){ q.classList.add('manque'); q.scrollIntoView({behavior:'smooth',block:'center'}); }
+    return;
+  }
   if(!client.prenom||!client.email){bookErr('Indiquez au moins votre prénom et votre email.');return;}
   const gratuit=bookAPayer()===0;
   const btn=document.getElementById('bookPay');btn.disabled=true;
@@ -1579,8 +1698,9 @@ async function submitBooking(){
         photos:bookState.photos,album:bookState.album,coffret:!!bookState.coffret,
         tirages:bookState.tirages||{},
         finition:bookState.finition||'satin',
-        /* le supplement du dimanche compte : le serveur refuse un ecran qui ne l'annonce pas */
+        /* les supplements comptent : le serveur refuse un ecran qui ne les annonce pas */
         totalAffiche:bookState.total+supBook(),
+        jumeaux:jumeauxADemander()&&bookState.jumeaux===true,
         origine:origineMemorisee(),
         paiement:bookState.paiement||'acompte',
         date:bookState.date,time:bookState.time,client,
@@ -1595,7 +1715,7 @@ async function submitBooking(){
     if(j.error==='slot_taken'){bookErr('Ce créneau vient d\'être pris. Choisissez-en un autre.');resetPayBtn();loadAvailability();return;}
     if(j.error==='coupon'){
       if(bookState.giftOnly){ renderBonCode('', j.message||"Ce bon n'est plus utilisable."); return; }
-      bookErr(j.message||"Ce code n'est pas valable.");bookState.remise=0;bookState.coupon='';bookState.kind='';renderBookStep2();return;
+      bookErr(j.message||"Ce code n'est pas valable.");bookState.remise=0;bookState.coupon='';bookState.kind='';redessinerStep2();return;
     }
     bookErr('Le paiement en ligne n\'est pas encore actif. Appelez-moi au 06 47 76 54 17 pour réserver.');resetPayBtn();
   }catch(e){
@@ -1799,7 +1919,7 @@ document.querySelectorAll('.num[data-count]').forEach(el=>cio.observe(el));
 })();
 function majPrepare(){
   const el=document.getElementById('prepare'); if(!el) return;
-  const t=total(), acompte=t>=PRIX.seuilAcompte?PRIX.acompteHaut:PRIX.acompteBas;
+  const t=total(), acompte=acomptePour(t);
   let quoi, date='votre date et votre heure';
   if(state.section==='duo'){
     const g=gammeSimple(state.duo.grossesse), n=gammeSimple(state.duo.naissance);
@@ -2042,8 +2162,13 @@ chargerDispoNote();
    Matt l'active depuis son CRM. On retient le dernier theme connu pour
    l'appliquer instantanement a la visite suivante ; le serveur fait foi.
    ===================================================================== */
+/* Le 27 decembre 2026 a 0 h, l'habillage s'eteint tout seul, avec l'offre, meme si l'interrupteur du CRM est reste
+   sur Noel (Matt, 25/12/2026 : « repasser sur le site normal »). Il se rallume depuis le CRM a partir de novembre
+   2027. Memes dates dans index.html (l'habillage retenu, pose avant ce script). */
+const NOEL_ETEINT = { du:REMISE_NOEL.fin, au:Date.UTC(2027,9,31,23,0,0) };
+function noelEteint(){ const t=Date.now(); return t>=NOEL_ETEINT.du && t<NOEL_ETEINT.au; }
 function appliquerTheme(theme){
-  const noel = theme === 'noel';
+  const noel = theme === 'noel' && !noelEteint();
   document.documentElement.toggleAttribute('data-noel', noel);
   const tc = document.querySelector('meta[name="theme-color"]');
   if(tc) tc.content = noel ? '#B5122B' : '#FAF4EA';
@@ -2073,7 +2198,9 @@ function majOffreNoel(){
 
 /* Le compte a rebours : la vraie fin du code, jamais une date qui recule
    a chaque visite. */
+let noelFini=false;
 function majCompteNoel(){
+  if(noelFini) return;
   const reste = Math.max(0, REMISE_NOEL.fin - Date.now());
   const j = Math.floor(reste/864e5), h = Math.floor(reste/36e5)%24,
         m = Math.floor(reste/6e4)%60, s = Math.floor(reste/1e3)%60;
@@ -2082,7 +2209,12 @@ function majCompteNoel(){
     const v = {j:j, h:deux(h), m:deux(m), s:deux(s)}[el.dataset.compte];
     if(el.textContent !== String(v)) el.textContent = v;
   });
-  if(!reste) majOffreNoel();
+  /* La fin, une seule fois : l'habillage et l'offre s'eteignent et les prix du 27 decembre s'affichent, meme sur une
+     page restee ouverte. Avant le 25/12/2026, la page se redessinait ensuite chaque seconde. */
+  if(!reste){
+    noelFini=true;
+    if(noelEteint() && !/[?&]apercu=noel\b/.test(location.search)) appliquerTheme('normal'); else majOffreNoel();
+  }
 }
 /* Les prix de l'encadre viennent des formules : ecrits en dur, ils
    mentiraient au prochain changement de grille. */
@@ -2178,6 +2310,14 @@ setTimeout(()=>{
 
   function err(t){ const e=document.getElementById('giftErr'); if(e){ e.textContent=t; e.classList.add('show'); } }
 
+  /* Le prix d'une offre, avant Noel : celui de la formule pour la seance choisie, ou du pack. Le serveur refait le
+     calcul (prixBon, mbs-lib.mjs). Avant la grille 2027, c'est le prix ecrit dans OFFRES_CADEAU. */
+  function prixOffre(offre){
+    if(!grille2027() || offre.ancien || offre.id==='mini') return offre.prix;
+    const m=/^duo-(minishoot|confort|prestige)-(minishoot|confort|prestige)$/.exec(offre.id||'');
+    return m ? prixPaireDuo(m[1],m[2]).prix : prixFormule(offre.id,state.type);
+  }
+
   function render(){
     const offre=offreCourante();
     if(!offre){
@@ -2190,7 +2330,7 @@ setTimeout(()=>{
     const quoi=duo?'Séances grossesse et naissance':('Séance '+motSeance());
     body.innerHTML=
       '<div class="book-head"><span class="book-eyebrow">Bon cadeau</span><h3>Offrir cette séance</h3>'
-      +'<p class="book-recap">Formule '+offre.nom+' <span>'+quoi+' · '+(prixBaseCadeau(offre)<offre.prix?'<s>'+euro(offre.prix)+'</s> ':'')+euro(prixBaseCadeau(offre))+'</span></p>'
+      +'<p class="book-recap">Formule '+offre.nom+' <span>'+quoi+' · '+(prixBaseCadeau(offre)<prixOffre(offre)?'<s>'+euro(prixOffre(offre))+'</s> ':'')+euro(prixBaseCadeau(offre))+'</span></p>'
       +(packNoelCadeau(offre)
         ? '<p class="gift-noel">Pour Noël, le pack est aux prix de Noël : <b>100 € de moins sur chaque séance</b>. Le bon est valable 18 mois.</p>'
         : '')
@@ -2208,7 +2348,7 @@ setTimeout(()=>{
       +'<div class="field" style="margin-top:4px"><label>Habillage du bon</label>'
       +'<div id="gStyles"></div><p class="gift-note" id="gStyleNom" style="margin-top:6px"></p></div>'
       +'<div id="gApercuZone" style="margin:2px 0 12px"></div>'
-      +'<div class="book-sum"><div class="book-sum-l"><span>Formule '+offre.nom+'</span><b>'+euro(offre.duo?prixBaseCadeau(offre):offre.prix)+'</b></div>'
+      +'<div class="book-sum"><div class="book-sum-l"><span>Formule '+offre.nom+'</span><b>'+euro(offre.duo?prixBaseCadeau(offre):prixOffre(offre))+'</b></div>'
       +(noelPossible(offre)?'<div class="book-sum-l promo"><span>Prix de Noël</span><b>- '+euro(REMISE_NOEL.montant)+'</b></div>':'')
       +'<div class="book-sum-note">'+(offre.id==='mini'
         ? 'Le bon couvre un mini-shoot de 45 minutes avec 5 photos retouchées (sans les photos brutes). Il est valable 18 mois, en semaine sur mes créneaux habituels. '
@@ -2250,7 +2390,7 @@ setTimeout(()=>{
   function prixBaseCadeau(offre){
     const m=/^duo-(minishoot|confort|prestige)-(minishoot|confort|prestige)$/.exec(offre.id||'');
     if(packNoelCadeau(offre) && m) return prixPaireDuo(m[1],m[2]).prix;
-    return offre.prix-(noelPossible(offre)?REMISE_NOEL.montant:0);
+    return prixOffre(offre)-(noelPossible(offre)?REMISE_NOEL.montant:0);
   }
 
   /* moyen vaut 'carte' ou '3x'. Le choix est fait ICI, avant Stripe, pour
@@ -2451,7 +2591,7 @@ setTimeout(()=>{
 
   if(/[?&]reservation=ok(&|$)/.test(location.search)){
     const sid = paramRetour('session_id');
-    /* Seul le supplement d'un dimanche de decembre a ete paye (seance reglee par un bon ou un code) : ce n'est pas
+    /* Seul un supplement (dimanche, jumeaux) a ete paye (seance reglee par un bon ou un code) : ce n'est pas
        une vente de seance, Google Ads ne la compte pas, et il n'y a rien a payer le jour J. */
     const supSeul = paramRetour('supplement')==='1';
     if(!supSeul) MESURE.reservation(paramRetour('valeur'), sid);
@@ -2464,7 +2604,7 @@ setTimeout(()=>{
       +'<p class="book-recap">Un email de confirmation vient de partir <span>Pensez à vérifier vos spams</span></p></div>'
       +'<div class="book-sum"><div class="book-sum-note">'
       +(supSeul
-          ? 'Le supplément du dimanche est bien réglé et votre créneau vous est réservé. '
+          ? 'Votre supplément est bien réglé et votre créneau vous est réservé. '
             +'Vous retrouverez la date, l\'heure et la facture du supplément dans l\'email. Il n\'y aura rien à payer le jour de la séance.'
           : paramRetour('integral')==='1'
           ? 'Votre séance est réglée en totalité et votre créneau vous est réservé. '

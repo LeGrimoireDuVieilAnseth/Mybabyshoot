@@ -353,41 +353,55 @@ section{padding:100px 0}
 .bon-seconde{margin:0 0 14px;padding:10px 13px;border-radius:11px;background:rgba(194,160,107,.13);
   font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
 .bon-seconde b{color:var(--ink)}
-.gammes{display:flex;flex-direction:column;gap:11px}
-.gamme{position:relative;display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:14px;padding:16px 18px;cursor:pointer;font-family:var(--body);transition:.2s}
-.gamme:hover{border-color:var(--coral);transform:translateY(-2px)}
-.gamme.active{border-color:var(--coral);background:#fff;box-shadow:0 0 0 2px var(--coral)}
-.gamme.pop{border-color:var(--coral)}
-.gamme.gduo{background:var(--wine);border-color:var(--wine)}
-.gamme.gduo:hover{border-color:var(--coral)}
-.gamme.gduo.active{border-color:var(--coral);background:var(--wine-deep);box-shadow:0 0 0 2px var(--coral)}
-.gamme.gduo .gamme-nom{color:#fff}
-.gamme.gduo .gamme-prix{color:var(--gold)}
-.gamme.gduo .gamme-inc li{color:rgba(252,248,242,.82)}
-.gamme.gduo .gamme-inc li::before{border-color:var(--coral)}
-/* Sous "Seance ... en studio" : le creneau de 4 h et la duree de la seance. */
-.gamme-inc .inc-sous{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--coral-deep);line-height:1.35}
-/* ---- Le pack 2 seances : une colonne par seance ----
-   Deux colonnes cote a cote des 560 px, l'une sous l'autre en dessous :
-   sur un telephone, deux colonnes de trois formules rendraient les prix
-   illisibles. */
-.duo-wrap{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.duo-col{border:1.5px solid var(--line);border-radius:14px;background:var(--cream);padding:12px}
-.duo-col-h{margin-bottom:10px}
-.duo-col-h b{display:block;font-family:var(--display);font-weight:800;font-size:1rem;color:var(--ink)}
-.duo-col-h span{display:block;font-size:12px;color:var(--ink-soft);line-height:1.35;margin-top:2px}
-.duo-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
-  text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;
-  padding:9px 11px;margin-bottom:7px;cursor:pointer;font-family:var(--body);transition:.18s}
-.duo-pick:last-child{margin-bottom:0}
-.duo-pick:hover{border-color:var(--coral)}
-.duo-pick.active{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
-.duo-pick-t b{display:block;font-weight:800;font-size:14.5px;color:var(--ink)}
-.duo-pick-t span{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.3;margin-top:1px}
-.duo-pick-brutes{color:var(--coral-deep);font-weight:800;font-size:12.5px!important}
-/* Le Mini-shoot (30/11/2026) : les photos brutes ne sont pas comprises. */
-.duo-pick-sans{color:var(--ink-soft);font-weight:600}
-.duo-pick-p{font-family:var(--display);font-weight:800;font-size:15px;color:var(--coral-deep);white-space:nowrap}
+/* LA LISTE DES FORMULES (25/12/2026) : trois lignes, celle qu'on choisit s'ouvre. Voir renderGammes dans js/app.js. */
+.config-layout>*,.steps>.scard{min-width:0}
+.fo-liste{display:grid;gap:9px}
+.fo{display:block;width:100%;text-align:left;border:0;border-radius:20px;background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--line);padding:10px;
+  font-family:var(--body);color:var(--ink);cursor:pointer;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.fo:hover{box-shadow:inset 0 0 0 1.5px var(--coral)}
+.fo:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fo-h{display:flex;align-items:center;gap:12px}
+.fo-i{width:58px;height:58px;border-radius:14px;object-fit:cover;object-position:50% 25%;flex:none}
+.fo-n{flex:1;min-width:0}
+.fo-n b{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.fo small{display:block;font-size:13px;line-height:1.35;color:var(--ink-soft)}
+.fo-p{text-align:right;padding-right:6px}
+.fo-p b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.fo-p s{font-size:.72em;font-weight:600;opacity:.65;margin-right:2px}
+.fo .fo-p small{font-size:12px;color:var(--coral-deep);font-weight:700}
+.fo.on{background:var(--wine-deep);color:var(--cream);box-shadow:0 18px 34px -22px rgba(56,40,25,.95)}
+.fo.on small{color:#EBCFA6;font-weight:700}
+.fo-d{display:grid;gap:9px;padding:14px 6px 8px;animation:fo-ouvre .28s ease}
+@keyframes fo-ouvre{from{opacity:0;transform:translateY(-6px)}}
+.fo-f{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:5px}
+.fo-f img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.fo-f em{position:absolute;right:4px;bottom:6px;font-style:normal;font-weight:800;font-size:13px;line-height:1.5;background:var(--cream);color:var(--ink);border-radius:999px;padding:2px 9px}
+.fo-l{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.42;color:rgba(250,244,234,.84)}
+.fo-l b{font-weight:800;color:var(--cream)}
+.fo-l svg{width:19px;height:19px;flex:none;margin-top:1px;fill:none;stroke:#E3BF8F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fo-l.non{color:rgba(250,244,234,.7)}
+.fo-l.non svg{stroke:rgba(250,244,234,.6)}
+.fo-3x{display:block;margin-top:5px;padding-top:12px;border-top:1px solid rgba(250,244,234,.18);font-size:13.5px;font-weight:700;color:#EBCFA6}
+.fo-age{margin:0 2px 12px;font-size:14px;line-height:1.45;color:var(--ink-soft)}
+.fo-age b{color:var(--ink)}
+.fo-commun{margin:14px 2px 0;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.fo-commun b{color:var(--ink)}
+@media(max-width:560px){.steps>.scard:first-child{padding:24px 16px}}
+@media(max-width:375px){.fo{padding:9px}.fo-h{gap:9px}.fo-i{width:46px;height:46px;border-radius:12px}.fo-n b{font-size:15.5px}.fo-p{padding-right:2px}.fo-p b{font-size:17px}.fo small{font-size:12px}}
+@media(max-width:335px){.fo-i{display:none}.fo{padding:12px}}
+@media(min-width:900px){.fo-i{width:66px;height:66px}.fo-n b{font-size:20px}.fo-p b{font-size:24px}.fo small{font-size:14px}.fo .fo-p small{font-size:13px}.fo-l{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.fo,.fo-d{transition:none;animation:none}}
+
+/* Le pack : une liste par seance. */
+.duo-wrap{display:grid;gap:22px}
+.duo-col{display:grid;gap:8px}
+.duo-col-h{display:flex;align-items:center;gap:11px;margin-bottom:2px}
+.duo-col-h i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:800;font-size:14px;background:var(--blush);color:var(--wine)}
+.duo-col-h b{display:block;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
+.duo-col-h small{display:block;font-size:13px;color:var(--ink-soft);line-height:1.35;margin-top:2px}
+.fo-duo .fo-i{width:48px;height:48px;border-radius:12px}
+.fo-duo .fo-d{padding-top:11px}
+@media(max-width:335px){.fo-duo .fo-i{display:none}}
 .duo-gal{margin:11px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.45}
 .duo-gal b{color:var(--ink)}
 /* L'addition : le plein barre, la remise, puis le prix du pack. Le plein
@@ -400,28 +414,9 @@ section{padding:100px 0}
 .duo-sum-r b{font-weight:800;color:var(--coral-deep)}
 .duo-sum-t{border-top:1px solid var(--line);padding-top:7px;margin-top:2px;font-weight:700;color:var(--ink)}
 .duo-sum-t b{font-family:var(--display);font-weight:800;font-size:1.35rem;color:var(--coral-deep)}
-@media(max-width:560px){.duo-wrap{grid-template-columns:1fr}}
-.gamme-tag{position:absolute;top:-10px;right:16px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
-.gamme-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:9px}
-/* Le prix et sa mensualite forment un bloc : le 3 fois se lit sous le
-   chiffre auquel il se rapporte, pas sous le nom de la formule. */
-.gamme-px{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
-/* nowrap : « Mini-shoot » ne se coupe pas au trait d'union sur telephone (30/11/2026) */
-.gamme-nom{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);white-space:nowrap}
-.gamme-nom .gamme-sous{white-space:normal}
-.gamme-prix{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--coral-deep);white-space:nowrap}
-.gamme-inc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
-.gamme-inc li{position:relative;padding-left:20px;font-size:13.5px;color:var(--ink-soft);line-height:1.4}
-.gamme-inc li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:6px;border-left:2.2px solid var(--coral);border-bottom:2.2px solid var(--coral);transform:rotate(-45deg)}
-/* Ce que la formule ne comprend pas (les photos brutes du Mini-shoot,
-   30/11/2026) : un petit trait a la place de la coche, en plus discret. */
-.gamme-inc li.inc-non{font-size:12.5px;opacity:.85}
-.gamme-inc li.inc-non::before{top:9px;width:10px;height:0;border-left:0;border-bottom:2px solid var(--ink-soft);transform:none}
-/* Ce qu'on veut qu'elle voie d'abord (toutes les photos brutes, des la
-   Confort) : plus gros et en gras, « qu'on le voie bien » (Matt, 30/11/2026). */
-.gamme-inc li.inc-fort{font-size:15px;line-height:1.35}
-.gamme-inc li.inc-fort b{font-size:16.5px;font-weight:800;color:var(--ink)}
-.gamme-inc li.inc-fort::before{top:7px;width:13px;height:7px;border-left-width:2.8px;border-bottom-width:2.8px}
+.gammes-sup{margin:6px 2px 0;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.gammes-sup:empty{display:none}
+.gammes-sup b{color:var(--ink);white-space:nowrap}
 /* LES TIRAGES MIS EN AVANT dans les options (18/12/2026, Matt), comme dans
    la galerie : les trois tailles encadrees au mur, a l'echelle (2,2 px par
    cm), celles qu'elle commande s'allument ; le papier ; « cadre non fourni ». */
@@ -681,13 +676,24 @@ footer a:hover{color:var(--coral)}
 .book-cell.off{color:var(--line);border-color:transparent;background:transparent;cursor:default;font-weight:600}
 .book-cell.empty{border:0;background:transparent;cursor:default}
 .book-slot-hint{font-size:13.5px;color:var(--ink-soft);text-align:center;padding:14px 0 4px}
-/* Les dimanches de decembre (13/11/2026) : un point sous le chiffre, et le petit texte du supplement */
+/* Les dimanches ouverts : un point sous le chiffre, et le petit texte du supplement */
 .book-cell.dim{position:relative}
 .book-cell.dim::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--coral)}
 .book-cell.dim.active::after{background:var(--cream)}
 .book-dim{margin:14px 0 2px;padding:11px 14px;border-radius:12px;background:var(--blush);font-size:13.5px;line-height:1.45;color:var(--ink)}
 .book-dim b{color:var(--coral-deep)}
 .book-dim-pt{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin:0 7px 1px 0;vertical-align:middle}
+/* un bebe ou des jumeaux ? (25/12/2026) */
+.jum{margin:0 0 16px;padding:14px;border-radius:14px;background:var(--blush);border:1.5px solid transparent}
+.jum.manque{border-color:#B4472F}
+.jum-t{margin:0 0 10px;font-weight:800;font-size:15.5px;line-height:1.3;color:var(--ink)}
+.jum-c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jum-b{min-height:54px;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;line-height:1.25;cursor:pointer;transition:.15s}
+.jum-b b{display:block;font-weight:800}
+.jum-b span{font-size:13px;font-weight:700;color:var(--coral-deep)}
+.jum-b.on{background:var(--cta);border-color:var(--cta);color:var(--cream)}
+.jum-b.on span{color:var(--cream)}
+.jum-n{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink)}
 /* l'ascenseur en reparation, du 20 janvier au 12 fevrier 2027 (25/12/2026) */
 .book-cell.asc{position:relative}
 .book-cell.asc::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#B4472F}
@@ -740,11 +746,6 @@ footer a:hover{color:var(--coral)}
   .k3-t span{font-size:14.5px}
 }
 
-/* le 3 fois, mis en avant la ou la decision se prend */
-.gamme-3x{font-size:12px;color:var(--coral-deep);font-weight:600;margin:0;text-align:right;
-  line-height:1.3;max-width:150px}
-.gamme-3x b{font-weight:800}
-.gamme.active .gamme-3x{color:var(--cta)}
 .tf{display:flex;align-items:center;gap:11px;width:100%;margin-top:12px;cursor:pointer;
   text-align:left;font-family:var(--body);
   background:var(--cream);border:1.5px dashed var(--coral);border-radius:13px;padding:11px 13px;
