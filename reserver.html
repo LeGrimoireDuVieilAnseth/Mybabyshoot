@@ -145,7 +145,7 @@ const heure = t => t.replace(":", "h");
    netlify/mbs-lib.mjs (le serveur l'ajoute au total) et dans js/app.js. */
 const DIM_DECEMBRE = { dates: ["2026-12-06", "2026-12-13", "2026-12-20", "2026-12-27"], supplement: 0 };
 /* l'interrupteur des supplements : A GARDER IDENTIQUE a SUPPLEMENTS_EN_LIGNE dans mbs-lib.mjs et app.js */
-const SUPPLEMENTS_EN_LIGNE = false;
+const SUPPLEMENTS_EN_LIGNE = true;
 const DIMANCHES = { depuis: SUPPLEMENTS_EN_LIGNE ? "2027-01-01" : "9999-01-01", supplement: 50 };
 const dimDec = iso => DIM_DECEMBRE.dates.includes(String(iso || ""));
 const dimOuvert = iso => dimDec(iso) || (String(iso || "") >= DIMANCHES.depuis && new Date(iso + "T12:00:00Z").getUTCDay() === 0);

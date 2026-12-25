@@ -170,8 +170,9 @@ function texteDimanches(liste){
   return j.length>1 ? 'Les dimanches '+j.slice(0,-1).join(', ')+' et '+j[j.length-1]+' décembre' : 'Le dimanche '+j[0]+' décembre';
 }
 /* L'INTERRUPTEUR DES DEUX SUPPLEMENTS (25/12/2026), jumeaux et dimanches de 2027 : tout est pret, mais Matt a d'abord mis
-   en ligne « juste » le nouveau style. A GARDER IDENTIQUE a SUPPLEMENTS_EN_LIGNE dans netlify/mbs-lib.mjs. */
-const SUPPLEMENTS_EN_LIGNE = false;
+   en ligne « juste » le nouveau style ; ALLUME le meme jour. Le dimanche, les heures viennent du serveur (14 h 30 et
+   18 h, pas de matin). A GARDER IDENTIQUE a SUPPLEMENTS_EN_LIGNE dans netlify/mbs-lib.mjs. */
+const SUPPLEMENTS_EN_LIGNE = true;
 /* TOUS LES DIMANCHES (demande de Matt, 25/12/2026) : a partir de janvier 2027, le studio ouvre chaque dimanche, aux
    heures de la semaine, avec un supplement de 50 euros. Les dimanches de decembre 2026 restent sans supplement. Il se
    regle comme en decembre : avec le solde, le jour J ; avec un bon ou un code, en ligne pour confirmer.
