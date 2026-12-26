@@ -68,13 +68,13 @@ const GAMMES = {
   ]
 };
 
-/* LA GRILLE 2027 (demande de Matt, 25/12/2026) : elle remplace TOUTE SEULE les prix de GAMMES le 27 decembre 2026 a
+/* LA GRILLE 2027 (demande de Matt, 25/12/2026) : elle remplace TOUTE SEULE les prix de GAMMES le 26 decembre 2026 a
    0 h, heure de Paris, au moment ou s'arrete l'offre de Noel.
    Grossesse et bebe : 190, 290, 390. Naissance : 250, 350, 450 (plus de temps, plus d'efforts). Le pack : la somme des
    deux seances, moins 60 euros. L'acompte passe a 190 euros des 580 (le pack Confort + Confort).
    A garder identique a GRILLE_2027 dans mbs-lib.mjs (CRM), qui seul decide du prix demande. */
 const GRILLE_2027 = {
-  debut:Date.UTC(2026,11,26,23,0,0),       // 27 decembre 0 h, heure de Paris
+  debut:Date.UTC(2026,11,25,23,0,0),       // 26 decembre 0 h, heure de Paris (avance d'un jour par Matt, le 26/12/2026)
   autres:{ minishoot:190, confort:290, prestige:390 },
   naissance:{ minishoot:250, confort:350, prestige:450 },
   remisePack:60,
@@ -107,12 +107,12 @@ const OFFRE_MINI = {
    jour) : pendant l'offre, 100 euros de moins sur chaque seance unique
    (grossesse, naissance, bebe, famille), affiches directement, prix
    habituel barre ; le pack, lui, a ses prix de Noel par seance (voir
-   prixPaireDuo). Bons cadeaux compris. Commande jusqu'au 26 decembre
+   prixPaireDuo). Bons cadeaux compris. Commande jusqu'au 25 decembre
    inclus, seance quand elle veut. Le serveur seul decide (REMISE_NOEL dans
    mbs-lib.mjs) ; ici on affiche et on compte. */
 const REMISE_NOEL = {
   montant:100,
-  fin:Date.UTC(2026,11,26,23,0,0)          // 27 decembre 0 h, heure de Paris
+  fin:Date.UTC(2026,11,25,23,0,0)          // 26 decembre 0 h, heure de Paris : arretee un jour plus tot par Matt
 };
 /* LE DECOR DE NOEL DU STUDIO (demande de Matt, 23/11/2026) : installe du 1er
    au 30 decembre, pour les seances naissance, bebe et famille, avec une
@@ -2271,7 +2271,7 @@ chargerDispoNote();
    Matt l'active depuis son CRM. On retient le dernier theme connu pour
    l'appliquer instantanement a la visite suivante ; le serveur fait foi.
    ===================================================================== */
-/* Le 27 decembre 2026 a 0 h, l'habillage s'eteint tout seul, avec l'offre, meme si l'interrupteur du CRM est reste
+/* Le 26 decembre 2026 a 0 h, l'habillage s'eteint tout seul, avec l'offre, meme si l'interrupteur du CRM est reste
    sur Noel (Matt, 25/12/2026 : « repasser sur le site normal »). Il se rallume depuis le CRM a partir de novembre
    2027. Memes dates dans index.html (l'habillage retenu, pose avant ce script). */
 const NOEL_ETEINT = { du:REMISE_NOEL.fin, au:Date.UTC(2027,9,31,23,0,0) };
@@ -2318,7 +2318,7 @@ function majCompteNoel(){
     const v = {j:j, h:deux(h), m:deux(m), s:deux(s)}[el.dataset.compte];
     if(el.textContent !== String(v)) el.textContent = v;
   });
-  /* La fin, une seule fois : l'habillage et l'offre s'eteignent et les prix du 27 decembre s'affichent, meme sur une
+  /* La fin, une seule fois : l'habillage et l'offre s'eteignent et les prix de la grille 2027 s'affichent, meme sur une
      page restee ouverte. Avant le 25/12/2026, la page se redessinait ensuite chaque seconde. */
   if(!reste){
     noelFini=true;

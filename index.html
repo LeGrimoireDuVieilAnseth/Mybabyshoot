@@ -160,7 +160,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=58">
+<link rel="stylesheet" href="css/styles.css?v=59">
 <link rel="stylesheet" href="css/decors.css?v=3">
 <link rel="stylesheet" href="css/noel.css?v=6">
 <script>
@@ -169,9 +169,9 @@
    confirme ou corrige juste apres par js/app.js.
    ?apercu=noel dans l'adresse montre l'habillage de Noel sans l'activer
    pour les visiteurs (rien n'est retenu).
-   Du 27 decembre 2026 au 31 octobre 2027, l'habillage retenu ne se pose plus (NOEL_ETEINT, js/app.js). */
+   Du 26 decembre 2026 au 31 octobre 2027, l'habillage retenu ne se pose plus (NOEL_ETEINT, js/app.js). */
 try{
-  var t0=Date.now(), eteint=t0>=Date.UTC(2026,11,26,23) && t0<Date.UTC(2027,9,31,23);
+  var t0=Date.now(), eteint=t0>=Date.UTC(2026,11,25,23) && t0<Date.UTC(2027,9,31,23);
   if(/[?&]apercu=noel\b/.test(location.search) || (!eteint && localStorage.getItem('mbsTheme')==='noel')){
     document.documentElement.setAttribute('data-noel','');
     var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content='#B5122B';
@@ -785,6 +785,6 @@ try{
 
 <script src="js/bon.js?v=8"></script>
 <script src="js/decors.js?v=3"></script>
-<script src="js/app.js?v=80"></script>
+<script src="js/app.js?v=81"></script>
 </body>
 </html>
