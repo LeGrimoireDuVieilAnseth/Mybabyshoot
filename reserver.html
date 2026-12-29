@@ -131,7 +131,7 @@ const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"
 const NOM = { minishoot: "Mini-shoot", essentielle: "Essentielle", confort: "Confort", prestige: "Prestige" };
 const RETOUCHES = { minishoot: "5 photos retouchées, que vous choisissez", essentielle: "5 photos retouchées, que vous choisissez", confort: "15 photos retouchées, que vous choisissez", prestige: "Toutes les plus belles photos retouchées" };
 const SANS_BRUTES = g => g === "minishoot";
-const MOT = { grossesse: "grossesse", naissance: "naissance", bebe: "bébé" };
+const MOT = { grossesse: "grossesse", naissance: "naissance / bébé", bebe: "bébé" };
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const eur = n => Number(n).toLocaleString("fr-FR") + " €";

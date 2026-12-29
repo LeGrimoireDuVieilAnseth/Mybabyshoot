@@ -67,6 +67,24 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .dl p{margin:8px 0 0;font-size:13px;color:var(--ink-soft)}
 .retouches{background:#F2F8F4;border-color:#CFE6D8}
 .retouches b{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;color:var(--ok)}
+/* LES RETOUCHES SONT PRETES (29/12/2026, Matt) : le telechargement et les
+   photos en plus cote a cote sur ordinateur, « pour que ça prenne moins de
+   place », et les tirages visibles des le premier ecran : un bouton a cote
+   de celui du telechargement, et la carte des tirages juste dessous. */
+.haut-r{display:grid;gap:12px;margin-bottom:14px} .haut-r > *{margin-bottom:0;min-width:0}
+.retouches p{margin:4px 0 12px;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
+.rt-b{display:flex;flex-wrap:wrap;gap:9px} .rt-b .btn{flex:1 1 auto}
+.rt-b svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.rt-b .btn small{font-size:13px;font-weight:700;opacity:.92;white-space:nowrap}
+.couverture.mince{aspect-ratio:16/10} .couverture.mince img{object-position:50% 40%} .couverture.deux.mince{aspect-ratio:7/5}
+@media(max-width:759px){.haut-r .carte{padding:15px 16px;border-radius:16px} .rt-b .btn{padding:14px 10px;text-align:center}  .haut-r .enplus-p button{height:74px;min-width:50px}}
+@media(min-width:760px){
+  .couverture.mince,.couverture.deux.mince{aspect-ratio:auto;height:clamp(210px,36vh,430px);max-height:none}
+  .haut-r{grid-template-columns:1fr 1fr;gap:14px} .haut-r .retouches{display:flex;flex-direction:column} .haut-r .rt-b{margin-top:auto}
+  /* seule sur sa ligne : le texte a gauche, les boutons ou les photos a droite */
+  .haut-r > :last-child:nth-child(odd){grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:24px}
+  .haut-r > :last-child:nth-child(odd) > :first-child{flex:1;min-width:0} .haut-r > :last-child:nth-child(odd) p{margin-bottom:0} .haut-r > :last-child:nth-child(odd) .rt-b{margin:0;flex:none}
+}
 
 /* Le choix de ce qu'on regarde. */
 .filtres{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
@@ -330,6 +348,7 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
    de quoi les commander en tirage. */
 .murs{background:linear-gradient(180deg,#FFFBF3,#fff);border:1.5px solid #E3CDA4;border-radius:22px;padding:20px 0 18px;margin:16px 0;overflow:hidden}
 @media(max-width:600px){.murs{margin-left:-16px;margin-right:-16px;border-radius:0;border-left:0;border-right:0}}
+.murs{scroll-margin-top:10px}
 .murs-t{padding:0 20px 14px}
 .murs-t .k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A9834D}
 .murs-t h2{font-family:'Bricolage Grotesque',sans-serif;font-size:25px;line-height:1.15;letter-spacing:-.01em;margin:5px 0 6px}
@@ -353,6 +372,19 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .murs-c .btn.large{max-width:420px} .murs-m{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)} .murs-m > b{color:var(--ok);font-size:14.5px} .murs-m div{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:10px 0 8px} .murs-c .murs-m p{font-size:12.5px}
 .murs-m button{position:relative;width:60px;height:60px;border:0;padding:0;border-radius:12px;background:#EFE3D0;cursor:pointer} .murs-m img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
 .murs-m i{position:absolute;right:-5px;top:-5px;min-width:23px;height:23px;border-radius:99px;background:var(--cta);color:#fff;font:800 13px/23px Mulish,sans-serif}
+/* une fois les photos retouchees : le bouton tout de suite sous le titre, et
+   sur ordinateur les tailles et le bouton a cote de la piece, sans defiler */
+.murs-go{margin:0 20px 16px} .murs-ok{margin:0 20px 14px;padding:10px 14px;border-radius:13px;background:#F2F8F4;border:1px solid #CFE6D8;color:var(--ok);font-size:14px;font-weight:700;line-height:1.45}
+@media(min-width:940px){
+  .murs-go{display:none}
+  .murs.rt .murs-g{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:0 20px;align-items:start}
+  .murs.rt .onglets-p{margin:0 0 12px;max-width:none} .murs.rt .piece{margin:0} .murs.rt .mur-b{padding:14px 0 0} .murs.rt .mur-b .compos{gap:6px} .murs.rt .mur-b .compos button{height:46px;padding:0 4px}
+  .murs.rt .murs-c{margin:0;padding:20px 20px 18px;text-align:left} .murs.rt .murs-n{margin:12px 4px 0}
+  .murs.rt .murs-x{flex-direction:column;align-items:stretch;gap:0;margin:12px 0 16px}
+  .murs.rt .murs-x div{display:grid;grid-template-columns:44px 1fr auto;align-items:center;column-gap:12px;padding:10px 0;border-top:1px solid var(--line);flex:none}
+  .murs.rt .murs-x .ict{grid-row:1/3;justify-self:center} .murs.rt .murs-x b{margin:0;line-height:1.25} .murs.rt .murs-x span{grid-column:2;line-height:1.3} .murs.rt .murs-x em{grid-column:3;grid-row:1/3;font-size:17px}
+  .murs.rt .murs-m div{justify-content:flex-start}
+}
 .ict{display:block;flex:none;border:2px solid #A9834D;border-radius:2px;background:#FFFBF3}
 /* CHOISIR SES TIRAGES : toucher une miniature, puis + ou - */
 .chx-r{margin:4px 16px 0;padding:9px 13px;border-radius:13px;background:#F2F8F4;border:1px solid #CFE6D8;color:var(--ok);font-size:13.5px;line-height:1.45} .chx-r[hidden]{display:none}
@@ -449,6 +481,9 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,34px);l
 .rc-plus button{flex:none;padding:9px 14px;font-size:13.5px}
 .pied{text-align:center;font-size:13px;color:var(--ink-soft);margin:26px 0 0}
 .pied a{color:var(--cta)}
+.pied div{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:9px;font-size:14.5px}
+.pied .wa{display:inline-flex;align-items:center;gap:7px;background:#1F7A4D;color:#fff;font-weight:700;text-decoration:none;border-radius:99px;padding:9px 17px 9px 13px}
+.pied .wa svg{width:18px;height:18px}
 
 /* ---------- PASSER A LA FORMULE SUPERIEURE (18/12/2026, Matt) ---------- */
 .montee{display:grid;gap:8px;margin-top:12px}
@@ -533,7 +568,7 @@ body.en-choix{padding-top:64px}
 <div class="wrap">
   <div class="marque">mybabyshoot</div>
   <div id="zone"><div class="carte etat"><p>Un instant…</p></div></div>
-  <div class="pied">Une question ? <a href="tel:0647765417">06 47 76 54 17</a></div>
+  <div class="pied">Une question ?<div><a class="wa" href="https://wa.me/33647765417?text=Bonjour%20Matteo%2C%20j%27ai%20une%20question%20sur%20ma%20galerie.%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.29-.15-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.14-.19.29-.74.93-.91 1.12-.17.19-.34.22-.62.07-.29-.14-1.22-.45-2.32-1.43-.86-.76-1.44-1.71-1.6-2-.17-.29-.02-.44.12-.59.13-.13.29-.34.44-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.65-1.57-.89-2.15-.24-.56-.47-.49-.65-.5h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.02 2.76 1.17 2.95c.14.19 2.01 3.07 4.88 4.31.68.29 1.21.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34z"/><path d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4a9.82 9.82 0 004.7 1.2h.01c5.43 0 9.85-4.42 9.85-9.86 0-2.63-1.02-5.11-2.88-6.97A9.79 9.79 0 0012.04 2zm0 17.94h-.01a8.2 8.2 0 01-4.17-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.15 8.15 0 01-1.25-4.36c0-4.52 3.68-8.19 8.2-8.19 2.19 0 4.25.85 5.8 2.4a8.14 8.14 0 012.4 5.8c0 4.52-3.68 8.19-8.2 8.19z"/></svg>WhatsApp</a><a href="tel:0647765417">06 47 76 54 17</a></div></div>
 </div>
 
 <div class="barre" id="barre" hidden>
@@ -790,7 +825,7 @@ function ouvrirMontee(i){
     + '<p class="px">+' + eur(x.prix) + '</p>'
     + '<ul><li>' + gainRetouches(x) + '</li>'
     + (x.brutes ? '<li><b>Toutes les photos brutes</b> de la séance, en pleine qualité, à télécharger tout de suite</li>' : '')
-    + '<li>Vos cœurs déjà posés restent choisis</li></ul>'
+    + '<li>Les photos que vous avez déjà sélectionnées le restent</li></ul>'
     + '<div class="choixpaie"><button class="btn btn-plein large" data-payer="carte">Payer ' + eur(x.prix) + ' par carte</button>'
     + (x.prix >= 150 ? '<button class="btn btn-clair large" data-payer="3x">Payer en 3 fois sans frais avec Klarna</button>' : '') + '</div>'
     + '<div id="feuilleErr"></div>'
@@ -1103,13 +1138,14 @@ function enPlusHtml(){
   const c = G.cadeaux, l = enPlusMatt(); if(!l.length) return "";
   const n = l.length, v = c.variantes.length, off = c.offertes, un = n === 1;
   const titre = n + " photo" + (un ? "" : "s") + " en plus" + (off === n ? (un ? ", offerte" : ", offertes") : off ? ", dont " + off + " offerte" + (off > 1 ? "s" : "") : "");
-  const mot = "Matteo a sélectionné " + (un ? "une photo" : n + " photos") + " en plus, parce qu'il " + (un ? "la trouvait intéressante" : "les trouvait intéressantes") + "."
+  /* « Il ne faut pas parler de moi à la troisième personne » (Matt, 29/12/2026) */
+  const mot = "J'ai sélectionné " + (un ? "une photo" : n + " photos") + " en plus, parce que je " + (un ? "la trouvais intéressante" : "les trouvais intéressantes") + "."
     + (off === n ? (un ? " Elle vous est offerte." : " Elles vous sont offertes.")
       : off ? " Les premières complètent votre formule, " + (off > 1 ? "les " + off + " autres vous sont offertes." : "la dernière vous est offerte.")
       : G.quota ? (un ? " Elle complète votre formule." : " Elles complètent votre formule.") : "");
   const variante = !v ? "" : " " + (un ? "C'est une variante d'une de vos photos" : v === n ? "Ce sont des variantes de vos photos"
     : v === 1 ? "L'une d'elles est une variante d'une de vos photos" : "Parmi elles, " + v + " sont des variantes de vos photos") + ", avec un autre cadrage ou un autre style.";
-  return '<div class="carte enplus" id="enPlus"><b>' + titre + '</b><p>' + mot + variante + '</p><div class="enplus-p">'
+  return '<div class="carte enplus" id="enPlus"><div><b>' + titre + '</b><p>' + mot + variante + '</p></div><div class="enplus-p">'
     + l.slice(0, 12).map(id => '<button type="button" data-enplus="' + esc(id) + '" aria-label="Voir cette photo en grand"><img src="' + esc(vignette(id)) + '" alt="" loading="lazy" decoding="async"></button>').join("") + '</div></div>';
 }
 function brancherEnPlus(){
@@ -1122,32 +1158,35 @@ function dessiner(){
   const s = G.selection;
   let h = (DEMO ? '<div class="demo"><b>Galerie de démonstration.</b> Voici ce que reçoit chaque cliente après sa séance. Rien de ce que vous faites ici n\'est enregistré.</div>'
          : APERCU ? '<div class="demo"><b>Aperçu.</b> Voici ce que verra ' + (G.prenom ? esc(G.prenom) : "la cliente")
-           + '. Tu peux tout essayer : les cœurs, les tirages et la commande ne sont pas enregistrés, rien n\'est envoyé ni payé.</div>' : "")
+           + '. Tu peux tout essayer : la sélection, les tirages et la commande ne sont pas enregistrés, rien n\'est envoyé ni payé.</div>' : "")
     + couverture()
     + (G.retouches ? ''
        : verrou ? '<p class="sous">Votre sélection m\'a bien été envoyée, merci ! Vos photos retouchées vous seront livrées entre 10 et 15 jours, selon la charge de travail : vous les recevrez par mail.'
          + (seanceAVenir() ? ' Les photos de votre séance ' + seanceAVenir() + ' arriveront ensuite ici, au même lien'
            + (G.quota ? ' : vous choisirez alors avec ' + restera() + ' photo' + (restera() > 1 ? "s" : "") + ' retouchée' + (restera() > 1 ? "s" : "") + ' comprise' + (restera() > 1 ? "s" : "") + '.' : '.') : "") + '</p>'
        : (G.passees || []).length && !s ? '<p class="sous">Les photos de votre séance ' + esc(motsDe(dernieres())) + ' sont arrivées ! '
-         + (G.quota ? 'Choisissez celles à retoucher : il vous en reste ' + reste() + ' comprise' + (reste() > 1 ? "s" : "") + '.' : 'Mettez un cœur sur vos préférées.') + '</p>' : "");
+         + (G.quota ? 'Choisissez celles à retoucher : il vous en reste ' + reste() + ' comprise' + (reste() > 1 ? "s" : "") + '.' : 'Sélectionnez vos préférées en touchant leur cœur.') + '</p>' : "");
 
   /* Les retouches, quand elles sont pretes : c'est pour elles qu'elle
      revient, elles passent devant tout. Galerie a deux seances : une carte
      par choix, celle de la grossesse puis celle de la naissance. */
   const cartesRetouches = [...(G.passees || []).filter(t => t.retouches).map(t => ({ lien: t.retouches, seances: t.seances || [] })),
     ...(G.retouches ? [{ lien: G.retouches, seances: G.duo && s ? seancesDe(s.coeurs) : [] }] : [])];
-  cartesRetouches.forEach(c => {
+  /* La carte des tirages d'abord : le bouton ne s'affiche que si elle existe. */
+  const murs = auxRetouchees() ? mursHtml() : "";
+  const cartes = cartesRetouches.map((c, i) => {
     const de = c.seances.length && G.duo ? " de " + motsDe(c.seances) : "";
-    h += '<div class="carte retouches"><b>Vos photos' + esc(de) + ' retouchées sont prêtes</b>'
-      + '<p style="margin:6px 0 12px;color:var(--ink-soft);font-size:14.5px">Le lien a une durée limitée : pensez à les enregistrer.</p>'
-      + '<a class="btn btn-plein" href="' + esc(c.lien) + '" target="_blank" rel="noopener">Télécharger mes photos' + esc(de) + ' retouchées</a></div>';
-  });
-
-  h += enPlusHtml();
-  h += iconeHtml(false);
-  /* Ses commandes de tirages, et ses photos retouchees au mur. */
+    return '<div class="carte retouches"><div><b>Vos photos' + esc(de) + ' retouchées sont prêtes</b>'
+      + '<p>Le lien a une durée limitée : pensez à les enregistrer.</p></div>'
+      + '<div class="rt-b"><a class="btn btn-plein" data-tele href="' + esc(c.lien) + '" target="_blank" rel="noopener">Télécharger mes photos' + esc(de) + ' retouchées</a>'
+      + (murs && i === cartesRetouches.length - 1 ? '<button type="button" class="btn btn-or" data-vers-murs>' + SVG_IMP + 'Commander des tirages <small>dès ' + eur(prixMini()) + '</small></button>' : "") + '</div></div>';
+  }).join("") + enPlusHtml();
+  if(cartes) h += '<div class="haut-r">' + cartes + '</div>';
+  /* Ses commandes de tirages, et ses photos retouchees au mur : juste
+     dessous, avant tout le reste (l'icone passe apres). */
   h += commandesHtml();
-  if(auxRetouchees()) h += '<div id="mursBloc">' + mursHtml() + '</div>';
+  if(auxRetouchees()) h += '<div id="mursBloc">' + murs + '</div>';
+  h += iconeHtml(false);
 
   /* Son choix est fait et livre : le mode d'emploi des coeurs, la jauge et
      la formule superieure n'ont plus lieu d'etre. */
@@ -1191,7 +1230,7 @@ function dessiner(){
   /* Ses tirages deja regles a la reservation (18/12/2026) : une case a
      part, en haut, ou elle n'a plus qu'a choisir la photo de chacun. */
   if(monteeVue) h += '<div class="carte ok-montee"><b>C\'est fait : vous êtes en formule ' + esc(monteeVue) + ' !</b>'
-    + '<p style="margin:6px 0 0;color:var(--ink-soft);font-size:14.5px">' + (G.quota ? 'Vous pouvez maintenant choisir ' + G.quota + ' photos à retoucher.' : 'Mettez un cœur sur vos préférées.')
+    + '<p style="margin:6px 0 0;color:var(--ink-soft);font-size:14.5px">' + (G.quota ? 'Vous pouvez maintenant choisir ' + G.quota + ' photos à retoucher.' : 'Sélectionnez vos préférées en touchant leur cœur.')
     + (G.transfert ? ' Vos photos brutes se téléchargent avec le bouton ci-dessus.' : '') + '</p></div>';
   if(nbInclus() && achatOuvert()) h += '<div class="carte inclus" id="inclus">' + inclusHtml() + '</div>';
 
@@ -1218,12 +1257,14 @@ function dessiner(){
   brancherInclus();
   brancherEnPlus();
   brancherMurs();
+  brancherRetouches();
   brancherIcone();
   brancherMontees();
   if(!modeChoix){ choixBarre.hidden = true; document.body.classList.remove("en-choix"); } else majChoixBarre();
-  if(DEMO) zone.querySelectorAll(".dl a").forEach(a => a.onclick = (e) => {
+  if(DEMO) zone.querySelectorAll(".dl a, [data-tele]").forEach(a => a.onclick = e => {
     e.preventDefault();
-    alert("Dans votre galerie, ce bouton ouvre un lien WeTransfer ou SwissTransfer : toutes les photos de la séance, en pleine qualité.");
+    alert("Dans votre galerie, ce bouton ouvre un lien WeTransfer ou SwissTransfer : " + (a.matches("[data-tele]") ? "vos photos retouchées" : "toutes les photos de la séance") + ", en pleine qualité.");
+    if(a.matches("[data-tele]")) apresTelechargement();
   });
   dessinerGrille();
   majCompte();
@@ -1237,7 +1278,7 @@ function filtresHtml(){
     + (deuxSeances() ? seancesEnLigne().map(k => '<button data-f="' + k + '" class="' + (filtre === k ? "on" : "") + '">'
         + (k === "grossesse" ? "Grossesse" : "Naissance") + ' (' + G.photos.filter(p => p.s === k).length + ')</button>').join("") : "")
     + (listeRetouchees().length ? '<button data-f="retouchees" class="' + (filtre === "retouchees" ? "on" : "") + '">Retouchées (' + listeRetouchees().length + ')</button>' : "")
-    + (apres ? "" : '<button data-f="coeurs" class="' + (filtre === "coeurs" ? "on" : "") + '">Mes cœurs (<span id="nbC">' + coeurs.size + '</span>)</button>')
+    + (apres ? "" : '<button data-f="coeurs" class="' + (filtre === "coeurs" ? "on" : "") + '">Ma sélection (<span id="nbC">' + coeurs.size + '</span>)</button>')
     + ["coffret", "album"].filter(k => prodActif(k) && (choix[k].size || filtre === k)).map(k => '<button data-f="' + k + '" class="' + (filtre === k ? "on" : "") + '">'
         + (k === "coffret" ? "Coffret" : "Album") + ' (' + choix[k].size + ')</button>').join("")
     + (Object.keys(tirages).length || filtre === "tirages" ? '<button data-f="tirages" class="' + (filtre === "tirages" ? "on" : "") + '">Mes tirages (' + totauxTirages().nb + ')</button>' : "");
@@ -1347,12 +1388,12 @@ function aideHtml(){
   const etapes = [
     ["Regardez vos photos.", "Touchez une photo pour l'agrandir. Sur téléphone, glissez du doigt pour passer à la suivante."],
     G.quota
-      ? ["Choisissez vos retouches ♡", "Touchez le cœur des photos que vous voulez voir retouchées. "
+      ? ["Sélectionnez vos photos ♡", "Touchez le cœur sur chaque photo que vous voulez voir retouchée : elle s'ajoute à votre sélection. "
          + (G.duo ? "Vous en avez <b>" + G.quota + "</b> comprises" + (G.offertes ? " (dont " + G.offertes + " offertes)" : "") + ", à répartir entre vos séances grossesse et naissance"
              + ((G.passees || []).length ? " : il vous en reste <b>" + reste() + "</b>. " : ". ")
            : (G.nomFormule ? "Votre formule " + esc(G.nomFormule) + " en comprend" : "Vous en avez") + " <b>" + G.quota + "</b>" + (G.nomFormule ? "" : " comprises") + (G.offertes ? ", dont " + G.offertes + " offertes" : "") + ". ")
          + "Vous pouvez en choisir davantage : " + euro(g.photo) + " la photo, et " + euro(g.photoDes10) + " l'unité à partir de " + g.grosDes + "."]
-      : ["Guidez-moi avec vos cœurs ♡", "Votre formule Prestige comprend toutes les plus belles photos de la séance. Mettez un cœur sur vos préférées si vous le souhaitez : elles me guident, sans rien changer au prix."],
+      : ["Sélectionnez vos préférées ♡", "Votre formule Prestige comprend toutes les plus belles photos de la séance. Touchez le cœur de vos préférées si vous le souhaitez : votre sélection me guide, sans rien changer au prix."],
     ["Des tirages, si vous le souhaitez.", "Touchez « Choisir mes tirages », puis vos photos une par une, et dites combien vous en voulez dans chaque taille : " + g.tailles.map(t => motTaille(t.cle).toLowerCase() + " (" + t.nom.replace(/ /g, "\u00a0") + ") à " + euro(t.prix)).join(", ") + ". "
       + "Envoi postal " + euro(g.envoi) + ", offert dès " + euro(g.envoiOffertDes) + " de tirages."],
     ["Validez votre sélection.", "Avec le bouton en bas de l'écran. S'il n'y a rien à régler, elle m'est envoyée tout de suite ; sinon, vous réglez en ligne, par carte, ou en 3 fois à partir de 150 €."],
@@ -1362,11 +1403,11 @@ function aideHtml(){
     + '<ol class="etapes">' + etapes.map(e => '<li><span class="et-t">' + e[0] + '</span>' + e[1] + '</li>').join("") + '</ol>'
     + '<div class="aide-plus">'
     + (G.duo && seanceAVenir() ? '<p><b>Deux séances, une seule galerie.</b> Vous pouvez valider dès maintenant vos photos de grossesse : quand celles de la naissance arriveront, ici même, vous choisirez avec ce qui vous reste. Ou bien attendre de tout voir pour choisir en une fois.</p>' : "")
-    + '<p><b>Une demande précise sur une photo ?</b> Agrandissez une photo choisie : sous le cœur, écrivez-moi ce que vous voulez que je retouche (un bouton à effacer, le fond à éclaircir…).</p>'
+    + '<p><b>Une demande précise sur une photo ?</b> Agrandissez une photo sélectionnée : juste en dessous, écrivez-moi ce que vous voulez que je retouche (un bouton à effacer, le fond à éclaircir…).</p>'
     + (enVente() ? '<p><b>L\'album et le coffret en bois</b> se commandent plus bas dans la galerie : vous choisissez vous-même leurs photos.</p>'
        : (prodInclus().album || prodInclus().coffret) ? '<p><b>' + (prodInclus().album && prodInclus().coffret ? 'Votre album et votre coffret' : prodInclus().album ? 'Votre album' : 'Votre coffret')
          + '</b> : vous choisissez vous-même leurs photos, plus bas dans la galerie.</p>' : '')
-    + '<p><b>Vos cœurs sont enregistrés au fur et à mesure.</b> Vous pouvez revenir plus tard, depuis votre téléphone ou votre ordinateur' + (G.code ? ' : sur mybabyshoot.fr, touchez « Ma galerie » et entrez votre code, <b>' + esc(G.code) + '</b>' : '') + '. Le filtre « Mes cœurs » les regroupe.</p>'
+    + '<p><b>Votre sélection s\'enregistre au fur et à mesure.</b> Vous pouvez revenir plus tard, depuis votre téléphone ou votre ordinateur' + (G.code ? ' : sur mybabyshoot.fr, touchez « Ma galerie » et entrez votre code, <b>' + esc(G.code) + '</b>' : '') + '. Le bouton « Ma sélection », au-dessus des photos, les regroupe.</p>'
     + (liensAttendus().length ? '<p><b>Toutes les photos brutes, en pleine qualité,</b> se téléchargent avec le bouton ' + (G.duo ? '« Télécharger les photos » de chaque séance' : '« Télécharger toutes les photos »') + '. Le lien a une durée limitée : enregistrez-les sans attendre.</p>' : "")
     + '<p><b>Vos photos retouchées</b> sont livrées entre 10 et 15 jours après votre sélection, selon la charge de travail. Vous les recevez par mail, et elles apparaissent aussi en haut de cette galerie.</p>'
     + (fin ? '<p>Votre galerie reste en ligne jusqu\'au ' + fin + '. Une question ? Appelez-moi au 06 47 76 54 17.</p>' : "")
@@ -1394,7 +1435,7 @@ function couvertureDe(cle){
 const titreCouverture = () => '<h1>' + (G.prenom ? '<span class="ser">' + esc(G.prenom) + '</span>, voici vos photos' : "Voici vos photos") + '</h1>';
 function couverture(){
   /* Les deux seances en ligne : une photo chacune, cote a cote. */
-  if(deuxSeances()) return '<div class="couverture deux" id="couverture">'
+  if(deuxSeances()) return '<div class="couverture deux' + (G.retouches ? " mince" : "") + '" id="couverture">'
     + seancesEnLigne().map(k => {
         const p = couvertureDe(k), n = G.photos.filter(x => x.s === k).length;
         return '<div class="couv-s" data-s="' + k + '" role="button" aria-label="Voir les photos de la séance ' + k + '">'
@@ -1405,7 +1446,7 @@ function couverture(){
   const p = G.duo && seancesEnLigne().length ? couvertureDe(seancesEnLigne()[0]) : photoDeCouverture();
   const seance = deuxSeances() ? "Grossesse et naissance" : G.duo && seancesEnLigne().length ? "Séance " + seancesEnLigne()[0]
     : MOT[G.seance] ? "Séance " + MOT[G.seance] : "Votre séance";
-  return '<div class="couverture" id="couverture">'
+  return '<div class="couverture' + (G.retouches ? " mince" : "") + '" id="couverture">'
     + (p ? '<img src="' + esc(apercu(p.id)) + '" alt="" onload="this.classList.add(\'ok\')">' : "")
     + '<div class="titre-c"><span class="kicker">' + seance + ' · ' + G.photos.length + ' photos</span>'
     + titreCouverture() + '</div></div>';
@@ -1443,7 +1484,7 @@ let largeurGrille = 0;
 function dessinerGrille(){
   const grille = document.getElementById("grille");
   const liste = photosVisibles();
-  if(!liste.length){ grille.outerHTML = '<div class="vide" id="grille">' + (filtre === "tirages" ? 'Pas encore de tirage. Touchez « Imprimer » sur une photo.' : 'Pas encore de cœur. Touchez le cœur d\'une photo pour la choisir.') + '</div>'; return; }
+  if(!liste.length){ grille.outerHTML = '<div class="vide" id="grille">' + (filtre === "tirages" ? 'Pas encore de tirage. Touchez « Imprimer » sur une photo.' : 'Aucune photo sélectionnée pour l\'instant. Touchez le cœur d\'une photo pour l\'ajouter à votre sélection.') + '</div>'; return; }
   const W = largeurGrille = Math.floor(grille.clientWidth || zone.clientWidth || 343);
   /* Galerie a deux seances, toutes les photos : un titre et des rangees
      pour chaque seance. Sinon une seule suite de rangees. */
@@ -1527,7 +1568,7 @@ function caseHtml(p, largeur){
         : apres ? (retoucheesIds().has(p.id) ? marque("✓", "Retouchée") : "")
         : deja.has(p.id) ? marque("✓", retouchee(p.id) ? "Retouchée" : "Choisie")
         : '<button class="coeur' + (coeurs.has(p.id) ? " on" : "") + '" data-c="' + p.id + '"'
-          + (verrou ? " disabled" : "") + ' aria-label="' + (coeurs.has(p.id) ? "Retirer le cœur" : "Mettre un cœur") + '">' + SVG_COEUR + '</button>')
+          + (verrou ? " disabled" : "") + ' aria-label="' + (coeurs.has(p.id) ? "Retirer de ma sélection" : "Ajouter à ma sélection") + '">' + SVG_COEUR + '</button>')
       + '</div>';
 }
 
@@ -1624,7 +1665,7 @@ function majCompte(){
       const j = document.getElementById("jauge");
       if(j) j.style.width = (r ? Math.min(100, n / r * 100) : (n ? 100 : 0)) + "%";
     } else {
-      compte.textContent = n ? n + " coup" + (n > 1 ? "s" : "") + " de cœur" : "Aucun coup de cœur pour l'instant.";
+      compte.textContent = n ? n + " photo" + (n > 1 ? "s sélectionnées" : " sélectionnée") : "Aucune photo sélectionnée pour l'instant.";
     }
   }
   const barre = document.getElementById("barre"), txt = document.getElementById("barreTxt"), go = document.getElementById("barreGo");
@@ -1645,7 +1686,7 @@ function majCompte(){
   }
   go.hidden = false;
   const nbT = totauxTirages().nb;
-  txt.innerHTML = "<b>" + n + (G.quota ? " / " + reste() : "") + " cœur" + (n > 1 ? "s" : "") + "</b>"
+  txt.innerHTML = "<b>" + n + (G.quota ? " / " + reste() + " choisie" + (reste() > 1 ? "s" : "") : " photo" + (n > 1 ? "s choisies" : " choisie")) + "</b>"
     + "<span>" + (p.total ? "À régler : " + eur(p.total) + (nbT ? " · " + nbT + " tirage" + (nbT > 1 ? "s" : "") : "")
                           : (nbT ? nbT + " tirage" + (nbT > 1 ? "s" : "") : "Rien à régler")) + "</span>";
   go.textContent = "Valider ma sélection";
@@ -1698,7 +1739,7 @@ function dessinerBasVue(){
   const on = coeurs.has(p.id);
   const q = tirages[p.id] || {};
   const rt = retoucheesIds().has(p.id);
-  let h = enPlusMatt().includes(p.id) ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée, ' + (motEnPlus() === "Offerte" ? "offerte par Matteo" : "ajoutée par Matteo") + '</b></div>'
+  let h = enPlusMatt().includes(p.id) ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée, ' + (motEnPlus() === "Offerte" ? "offerte" : "en plus") + '</b></div>'
     : apres ? (rt ? '<div class="v-imp-deja" style="margin:0"><b>✓ Photo retouchée</b></div>' : "")
     : '<button class="btn btn-clair v-coeur' + (on ? " on" : "") + '" id="vCoeur"' + (verrou || deja.has(p.id) ? " disabled" : "") + '>'
     + (deja.has(p.id) ? "✓ Déjà choisie pour être retouchée" : on ? "♥ Choisie pour être retouchée" : "♡ Choisir pour être retouchée") + '</button>';
@@ -1831,12 +1872,15 @@ function mursHtml(){
   const { r, pools } = mursMontres(), l = MURS.filter(d => r[d]); if(!l.length) return "";
   const d = [mursPiece, pieceDeDepart(), ...l].find(x => r[x]), m = r[d];
   const rt = auxRetouchees(), sansApercu = rt && !DEMO && m.photos.some(p => !retouchee(p.id)), nb = totauxTirages().nb;
-  return '<section class="murs" id="murs"><div class="murs-t"><span class="k">Tirages photo</span><h2>' + (rt ? "Vos photos retouchées, chez vous" : "Et si vous les imprimiez ?") + '</h2>'
-    + '<p>Quelques idées pour les accrocher, avec ' + (!rt && coeurs.size ? "vos coups de cœur" : "vos photos") + ', à la bonne échelle.</p></div>'
+  return '<section class="murs' + (rt ? " rt" : "") + '" id="murs"><div class="murs-t"><span class="k">Tirages photo</span><h2>' + (rt ? "Vos photos retouchées, chez vous" : "Et si vous les imprimiez ?") + '</h2>'
+    + '<p>Quelques idées pour les accrocher, avec ' + (!rt && coeurs.size ? "votre sélection" : "vos photos") + ', à la bonne échelle.</p></div>'
+    + (rt && teleOuvert ? '<p class="murs-ok">✓ Votre téléchargement s\'est ouvert dans un autre onglet. En attendant, imaginez vos photos chez vous.</p>' : "")
+    + (rt ? '<div class="murs-go"><button class="btn btn-plein large" data-choisir-tirages>' + (nb ? "Choisir d'autres tirages" : "Choisir mes tirages") + '</button></div>' : "")
+    + '<div class="murs-g"><div>'
     + (l.length > 1 ? Decors.onglets(d, l) : "")
     + '<div class="mur" data-mur="' + d + '">' + Decors.html(m, "grand")
     + '<div class="mur-b"><div><b>' + esc(Decors.titre(m)) + '</b><span class="q">Exemple avec ' + Decors.detail(m) + '</span></div>' + Decors.boutons(d, pools[d], m.c) + '</div></div>'
-    + '<div class="murs-c"><h3>À vous de choisir</h3><p>Touchez vos photos une par une, et dites combien de tirages vous voulez.</p>'
+    + '</div><div><div class="murs-c"><h3>À vous de choisir</h3><p>Touchez vos photos une par une, et dites combien de tirages vous voulez.</p>'
     + '<div class="murs-x">' + GRILLE.tailles.map(t => '<div>' + icTaille(t.cle) + '<b>' + motTaille(t.cle) + '</b><span>' + esc(t.nom.replace(/ /g, "\u00a0")) + '</span><em>' + eur(t.prix) + '</em></div>').join("") + '</div>'
     + '<button class="btn btn-plein large" data-choisir-tirages>' + (nb ? "Choisir d'autres tirages" : "Choisir mes tirages") + '</button>'
     /* Ce qu'elle a deja choisi, en miniatures : un toucher pour changer. */
@@ -1844,9 +1888,23 @@ function mursHtml(){
         + '<p>' + (apres ? "" : "Vous les réglerez à la fin, avec votre sélection. ") + 'Touchez une miniature pour changer.</p></div>' : "") + '</div>'
     + '<p class="murs-n"><b>Le cadre n\'est pas fourni</b> : vous recevez les tirages seuls, sur papier satiné ou brillant, prêts à encadrer. '
     + 'Livraison ' + eur(GRILLE.envoi) + ', offerte dès ' + eur(GRILLE.envoiOffertDes) + ' de tirages.'
-    + (!rt ? ' Ces aperçus montrent vos photos <b>avant retouche</b> : celles que vous choisissez avec un cœur seront imprimées retouchées.'
+    + (!rt ? ' Ces aperçus montrent vos photos <b>avant retouche</b> : celles de votre sélection seront imprimées retouchées.'
        : sansApercu ? ' L\'aperçu montre la photo avant retouche : votre tirage, lui, est fait avec la photo retouchée.' : "")
-    + '</p></section>';
+    + '</p></div></div></section>';
+}
+/* « J'ai peur que la cliente clique directement sur télécharger et qu'elle ne
+   scrolle pas » (Matt, 29/12/2026) : le telechargement s'ouvre dans un autre
+   onglet ; quand elle revient ici, elle est devant les tirages. Une fois. */
+let teleOuvert = false;
+const prixMini = () => Math.min(...GRILLE.tailles.map(t => t.prix));
+function allerAuxMurs(){ const m = document.getElementById("murs"); if(m) m.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function apresTelechargement(){
+  if(teleOuvert || !document.getElementById("murs")) return;
+  teleOuvert = true; majMurs(); setTimeout(allerAuxMurs, 500);
+}
+function brancherRetouches(){
+  document.querySelectorAll("[data-tele]").forEach(a => a.onclick = apresTelechargement);
+  document.querySelectorAll("[data-vers-murs]").forEach(b => b.onclick = allerAuxMurs);
 }
 function majMurs(){
   const b = document.getElementById("mursBloc"); if(!b) return;
@@ -1879,7 +1937,7 @@ function ouvrirTirages(id){
   const grille = l => '<div class="chx-g">' + l.map(p => '<button type="button" data-p="' + p.id + '" aria-label="Photo ' + (G.photos.indexOf(p) + 1) + '"><img src="' + esc(vignette(p.id)) + '" alt="" loading="lazy" decoding="async"></button>').join("") + '</div>';
   impF.innerHTML = '<div class="imp-tete"><b>Choisir mes tirages<small>Touchez une photo, puis choisissez combien.</small></b><button class="imp-x" id="impX" aria-label="Fermer">×</button></div>'
     + '<p class="chx-r" id="chxR" hidden></p>'
-    + (aimees.length ? '<div class="chx-t">' + (apres || auxRetouchees() ? "Vos photos retouchées" : "Vos coups de cœur") + '</div>' + grille(aimees) : "")
+    + (aimees.length ? '<div class="chx-t">' + (apres || auxRetouchees() ? "Vos photos retouchées" : "Vos photos sélectionnées") + '</div>' + grille(aimees) : "")
     + (autres.length ? (aimees.length ? '<div class="chx-t">Vos autres photos</div>' : "") + grille(autres) : "")
     + '<div class="chx-b"><div id="chxP"></div><div class="chx-f"><div class="t"><b id="chxN"></b><span id="chxE"></span></div><button class="btn btn-plein" id="chxGo"></button></div></div>';
   document.getElementById("impX").onclick = fermerImpression;
@@ -1929,7 +1987,7 @@ function noteChoix(){
   if(apres) return DEMO || retoucheesIds().has(chxId) ? "" : '<p class="chx-i">Cette photo n\'a pas été retouchée : elle sera imprimée telle quelle.</p>';
   if(!G.quota || !nbDe(chxId) || coeurs.has(chxId) || deja.has(chxId)) return "";
   const sup = prixPhotos(Math.max(0, coeurs.size + 1 - reste())) - prixPhotos(Math.max(0, coeurs.size - reste()));
-  return '<p class="chx-i">Sans cœur, elle sera imprimée sans retouche. <button type="button" id="chxC">♡ La faire retoucher' + (sup ? " (+ " + eur(sup) + ")" : "") + '</button></p>';
+  return '<p class="chx-i">Elle n\'est pas dans votre sélection : elle sera imprimée sans retouche. <button type="button" id="chxC">♡ La faire retoucher' + (sup ? " (+ " + eur(sup) + ")" : "") + '</button></p>';
 }
 
 /* Ses commandes de tirages, une fois les retouches livrees. */
@@ -2141,7 +2199,7 @@ function iconeHtml(bas){
   const choisit = achatOuvert() && !apres;
   return '<div class="icone" data-icone="' + (bas ? "bas" : "haut") + '"><img class="ic" src="/images/marque/apple-touch-icon.png?v=2" alt="">'
     + '<div class="t"><b>' + (bas ? "Vous finirez plus tard ?" : "Gardez votre galerie sous la main") + '</b><p>'
-    + (choisit ? "Vos cœurs sont enregistrés. " : "") + "L'icône «&nbsp;Mes photos&nbsp;» rouvre votre galerie d'un geste, sans rechercher le mail.</p>" + codeHtml() + "</div>"
+    + (choisit ? "Votre sélection est enregistrée. " : "") + "L'icône «&nbsp;Mes photos&nbsp;» rouvre votre galerie d'un geste, sans rechercher le mail.</p>" + codeHtml() + "</div>"
     + '<button class="btn btn-plein" data-icone-go>Mettre l\'icône sur mon ' + (TELEPHONE ? "téléphone" : "ordinateur") + '</button>'
     + (bas ? "" : '<button class="x" data-icone-non aria-label="Ne plus proposer">×</button>') + '</div>';
 }
@@ -2194,7 +2252,7 @@ function ouvrirAideIcone(){
 
 /* ---------- valider ---------- */
 document.getElementById("barreGo").onclick = () => {
-  if(apres && !totauxTirages().nb){ const m = document.getElementById("murs"); if(m) m.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if(apres && !totauxTirages().nb){ allerAuxMurs(); return; }
   recap();
 };
 
@@ -2207,7 +2265,7 @@ function recap(garder){
   const p = panier();
   const libres = G.quota ? reste() - coeurs.size : 0;
   if(!garder && !apres){
-  if(G.quota && !coeurs.size && !p.papier && !envois.length){ alert("Mettez un cœur sur les photos que vous voulez voir retouchées."); return; }
+  if(G.quota && !coeurs.size && !p.papier && !envois.length){ alert("Votre sélection est vide : touchez le cœur des photos que vous voulez voir retouchées."); return; }
   /* Galerie a deux seances dont la naissance n'est pas encore la : ce qui
      n'est pas pris maintenant lui reste pour plus tard, rien a confirmer. */
   if(libres > 0 && !seanceAVenir() && !confirm("Il vous reste " + libres + " photo" + (libres > 1 ? "s" : "") + " comprise" + (libres > 1 ? "s" : "")
@@ -2240,8 +2298,8 @@ function recap(garder){
     + '<p class="sous" style="margin-bottom:12px">' + (G.quota
       ? n + ' photo' + (n > 1 ? "s" : "") + ' à retoucher, dont ' + inclus + ' comprise' + (inclus > 1 ? "s" : "") + (G.nomFormule ? ' dans votre formule.' : '.')
         + (seanceAVenir() ? ' Il vous en restera ' + restera() + ' pour votre séance ' + seanceAVenir() + '.' : '')
-      : (n ? n + ' coup' + (n > 1 ? "s" : "") + ' de cœur pour me guider. Je retouche toutes les plus belles photos de la séance.'
-           : "Pas de coup de cœur : je choisis moi-même les plus belles photos de la séance.")) + '</p>'
+      : (n ? n + ' photo' + (n > 1 ? "s sélectionnées" : " sélectionnée") + ' pour me guider. Je retouche toutes les plus belles photos de la séance.'
+           : "Aucune photo sélectionnée : je choisis moi-même les plus belles photos de la séance.")) + '</p>'
     + '<div id="rcLignes"></div>';
   /* Ses demandes de retouche, pour qu'elle les relise avant d'envoyer. */
   const avecNote = apres ? [] : [...coeurs].filter(id => (notes[id] || "").trim());
@@ -2320,7 +2378,7 @@ function majRecap(){
 function optionsPhotos(choisie){
   const opt = p => '<option value="' + p.id + '"' + (p.id === choisie ? " selected" : "") + '>' + esc(p.nom) + '</option>';
   const aimees = G.photos.filter(p => coeurs.has(p.id)), autres = G.photos.filter(p => !coeurs.has(p.id));
-  return (aimees.length ? '<optgroup label="Vos cœurs">' + aimees.map(opt).join("") + '</optgroup>' : "")
+  return (aimees.length ? '<optgroup label="Vos photos sélectionnées">' + aimees.map(opt).join("") + '</optgroup>' : "")
     + '<optgroup label="' + (aimees.length ? "Les autres photos" : "Toutes les photos") + '">' + autres.map(opt).join("") + '</optgroup>';
 }
 function dessinerEnvois(){

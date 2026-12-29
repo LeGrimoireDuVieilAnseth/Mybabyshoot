@@ -324,7 +324,7 @@ section{padding:100px 0}
 @media(max-width:560px){.ba-explain{grid-template-columns:1fr}}
 
 /* Inclus */
-.included{background:var(--wine);color:var(--cream);position:relative;overflow:hidden}
+.included{background:var(--wine);color:var(--cream);position:relative}   /* pas d'overflow : le compteur doit pouvoir rester colle */
 .included::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 90% 10%,rgba(176,130,79,.25),transparent 60%)}
 .included .wrap{position:relative}
 .included .head h2{color:#fff}.included .head h2 .ser{color:var(--coral)}
@@ -334,19 +334,97 @@ section{padding:100px 0}
 .incl-head .eyebrow{margin-bottom:6px}
 .incl-head h2{font-size:clamp(1.5rem,3vw,2rem);color:#fff;margin:0}
 .incl-head h2 .ser{color:var(--coral)}
-.incl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.incl{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;transition:.3s;flex-wrap:wrap}
-.incl b{font-size:14px;color:#fff;font-weight:700;line-height:1.25}
-.incl .d{font-size:12.5px;color:rgba(252,248,242,.6);width:100%;padding-left:39px;line-height:1.35;margin-top:-4px}
-.incl:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
-.incl .ic{width:28px;height:28px;border-radius:8px;background:var(--coral);display:flex;align-items:center;justify-content:center;flex:none}
-.incl .ic svg{width:15px;height:15px;stroke:#fff}
-/* La promesse occupe toute la premiere ligne de la grille : c'est elle
-   qu'on doit lire avant les six autres. */
-.incl-top{grid-column:1/-1;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(194,160,107,.45)}
-.incl-top b{font-size:15.5px}
-.incl-top .d{color:rgba(252,248,242,.78);font-size:13px}
+.incl-head p{margin:12px auto 0;max-width:640px;color:rgba(252,248,242,.82);font-size:16.5px;line-height:1.45;text-wrap:balance}
+/* Les huit points : ils se remplissent a mesure que les coches se valident. Sur telephone ils suivent la lecture (colles
+   sous le menu). Pas de « 5 sur 8 » : on croirait que trois choses ne sont pas comprises. */
+.cp-cpt{display:flex;align-items:center;gap:12px;width:fit-content;margin:0 auto 22px;padding:9px 18px 9px 11px;border-radius:99px;
+  background:#FBF6EE;color:var(--ink);box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
+.cp-cpt b{font-family:var(--display);font-size:16px;font-weight:700;white-space:nowrap}
+.cp-points{display:flex;gap:4px}
+.cp-points i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#D9CDB9;transition:background .3s}
+.cp-points i.ok{background:#2F8F5B;animation:cpValide .45s cubic-bezier(.3,1.5,.5,1)}
+.cp-points svg,.cp-v svg{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.cp-points svg{width:12px;height:12px;opacity:0;transition:opacity .3s}.cp-points .ok svg{opacity:1}
+.cp-grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cp{position:relative;overflow:hidden;min-width:0;min-height:340px;padding-top:54px;   /* min-height : une carte ouverte grandit au besoin (petits telephones, texte agrandi) */
+  border-radius:20px;background:#2A1D13;color:#fff;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 22px 44px -30px rgba(0,0,0,.85)}
+.cp-large,.cp-carte{grid-column:span 2}
+.cp > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cp::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,rgba(30,20,13,.94) 0,rgba(30,20,13,.8) 26%,rgba(30,20,13,.32) 48%,transparent 66%)}
+.cp::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(30,20,13,.62);opacity:0;transition:opacity .35s}
+.cp-b{appearance:none;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0 18px 17px;width:100%}
+.cp-b::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.cp-b:focus-visible{outline:0}.cp-b:focus-visible::before{outline:3px solid #fff;outline-offset:-5px}
+.cp-q{display:block;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.25;color:#F0DDBD;margin-bottom:4px}
+.cp b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.12;letter-spacing:-.015em}
+.cp-large b{font-size:29px}.cp-large .cp-q{font-size:19px}
+.cp-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.cp-d p{overflow:hidden;min-height:0;margin:0;padding:0 18px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.94);opacity:0;transition:opacity .25s,padding .35s}
+/* La coche : un rond vide, puis le vert qui se valide. */
+.cp-v{position:absolute;top:13px;left:13px;display:inline-flex;align-items:center;gap:7px;padding:5px 13px 5px 5px;border-radius:99px;
+  background:#2F8F5B;color:#fff;font-weight:800;font-size:13.5px;line-height:1;pointer-events:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.cp-v svg{width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(255,255,255,.2);stroke-dasharray:24;stroke-dashoffset:0}
+.cp-droite .cp-v{left:auto;right:13px}   /* la tete du papa est a gauche */
+.cp-or .cp-v{background:#A8742C}
+.cp-grille.anime .cp-v{transition:background .3s,padding .35s,gap .35s}
+.cp-grille.anime .cp-v svg{transition:stroke-dashoffset .4s ease .1s}
+.cp-v > span{line-height:1.4}
+.cp-grille.anime .cp-v > span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:190px;transition:max-width .4s ease}
+.cp-grille.anime .cp:not(.ok) .cp-v{background:rgba(30,20,13,.55);padding-right:5px;gap:0}
+.cp-grille.anime .cp:not(.ok) .cp-v svg{stroke-dashoffset:24}
+.cp-grille.anime .cp:not(.ok) .cp-v > span{max-width:0}
+.cp-grille.anime .cp.ok .cp-v{animation:cpValide .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cpValide{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:none}}
+/* Ouverte : au survol sur ordinateur, au toucher partout. */
+.cp.ouvert::after{opacity:1}.cp.ouvert > img{transform:scale(1.05)}
+.cp.ouvert .cp-d{grid-template-rows:1fr}.cp.ouvert .cp-d p{opacity:1;padding-bottom:18px}
+.cp.ouvert .cp-b{padding-bottom:9px}
+@media(hover:hover){
+  .cp:hover::after{opacity:1}.cp:hover > img{transform:scale(1.05)}
+  .cp:hover .cp-d{grid-template-rows:1fr}.cp:hover .cp-d p{opacity:1;padding-bottom:18px}
+  .cp:hover .cp-b{padding-bottom:9px}
+}
+/* Les deux grandes cartes du bas : la galerie, et les photos brutes. */
+.cp-carte{min-height:236px;background:#FBF6EE;color:var(--ink);flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:58px 0 24px 22px}
+.cp-carte::before,.cp-carte::after{display:none}
+.cp-carte .cp-q{color:var(--coral-deep)}
+.cp-carte b{font-size:23px}
+.cp-carte p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.cp-carte .incl-link{color:var(--cta)}.cp-carte .incl-link:hover{color:var(--ink)}
+.cp-txt{flex:1;min-width:0}
+.cp-tel{flex:none;align-self:flex-start;width:168px;height:0;margin-right:20px}
+.cp-tel > span{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:-34px;padding:16px 8px 10px;border:5px solid #2A1D13;border-radius:24px;background:#fff;box-shadow:0 20px 36px -22px rgba(0,0,0,.7)}
+.cp-tel img{width:100%;height:64px;object-fit:cover;border-radius:5px}
+.cp-tel img.oui{outline:3px solid #2F8F5B;outline-offset:-3px}
+.cp-tas{flex:none;position:relative;align-self:stretch;width:214px;margin-right:18px}
+.cp-tas img{position:absolute;top:50%;left:50%;width:96px;height:120px;object-fit:cover;border:4px solid #fff;border-radius:8px;box-shadow:0 14px 26px -14px rgba(0,0,0,.6);
+  margin:-78px 0 0 -48px;transform:rotate(var(--a)) translateX(var(--x));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cp-tas img:nth-child(1){--a:-12deg;--x:-54px}.cp-tas img:nth-child(2){--a:-4deg;--x:-18px}.cp-tas img:nth-child(3){--a:4deg;--x:18px}.cp-tas img:nth-child(4){--a:12deg;--x:54px}
+@media(hover:hover){.cp-or:hover .cp-tas img:nth-child(1){--a:-16deg;--x:-62px}.cp-or:hover .cp-tas img:nth-child(4){--a:16deg;--x:62px}}
+@media(max-width:1080px){.cp-carte{grid-column:1/-1}}
+@media(max-width:860px){
+  .cp-grille{grid-template-columns:1fr 1fr;gap:11px}
+  .cp{min-height:300px}.cp-carte{min-height:0}
+  .cp-cpt{position:sticky;top:64px;z-index:5}
+}
+@media(max-width:560px){
+  .cp{min-height:240px;padding-top:44px;border-radius:17px}.cp-large{min-height:262px}.cp-carte{padding:54px 16px 20px;min-height:0}
+  .cp-b{padding:0 13px 13px}.cp-d p{padding:0 13px;font-size:14px;line-height:1.4}
+  .cp.ouvert .cp-d p{padding-bottom:13px}.cp.ouvert .cp-b{padding-bottom:7px}
+  .cp-q{font-size:15.5px}.cp b{font-size:19px}.cp-large b{font-size:24px}.cp-large .cp-q{font-size:17px}.cp-carte b{font-size:21px}
+  .cp-droite .cp-v{right:10px;left:auto!important}
+  .cp-v{top:10px;left:10px;font-size:12.5px;padding:4px 11px 4px 4px}.cp-v svg{width:24px;height:24px}
+  .cp-carte{flex-direction:column;align-items:stretch;gap:0}
+  .cp-tel{width:auto;height:auto;margin:16px 0 0}
+  .cp-tel > span{margin:0;padding:7px;gap:5px;grid-template-columns:repeat(6,1fr);border-width:4px;border-radius:16px}.cp-tel img{height:58px}
+  .cp-tas{width:auto;height:132px;margin:14px 0 0}.cp-tas img{margin-top:-60px}
+}
+@media(max-width:380px){
+  .cp-cpt{gap:9px;padding:8px 13px 8px 9px}.cp-cpt b{font-size:14.5px}.cp-points{gap:3px}.cp-points i{width:15px;height:15px}
+}
+@media(prefers-reduced-motion:reduce){.cp *,.cp,.cp::after,.cp-cpt *{transition:none!important;animation:none!important}}
 .incl-link{color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .incl-link:hover{color:#fff}
 
@@ -648,9 +726,6 @@ footer a:hover{color:var(--coral)}
   .bento{height:420px}
   .stats-grid{grid-template-columns:1fr 1fr}
   .rev-grid{grid-template-columns:1fr}
-  .incl-grid{grid-template-columns:1fr 1fr}
-  .incl{flex-direction:column;align-items:flex-start;gap:7px;padding:12px}
-  .incl .d{padding-left:0;margin-top:0}
   .packs-grid{grid-template-columns:1fr 1fr}
   .howto{grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
   .fgrid{grid-template-columns:1fr 1fr}
@@ -663,7 +738,6 @@ footer a:hover{color:var(--coral)}
      egale, l'attente entre deux arguments parait beaucoup plus longue. */
   .marquee{--ruban:16s;gap:38px;font-size:1rem}
   body{font-size:16px}section{padding:70px 0}.wrap{padding:0 18px}
-  .incl-grid{grid-template-columns:1fr}.incl{flex-direction:row;align-items:center}
   .philo{padding:34px 0 40px}.gallery{padding-top:40px}.philo .head{margin-bottom:20px}
   .hero{padding:72px 0 50px}
   .mlp{max-width:calc(100% - 36px);margin:0 auto 22px}

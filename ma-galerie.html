@@ -12,12 +12,18 @@
 <meta name="theme-color" content="#FAF4EA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Mulish:wght@400..800&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css?v=60">
 <style>
 :root{--cream:#FAF4EA;--ink:#322619;--ink-soft:#80705C;--line:#E6D8C3;--cta:#5E4430;--gold:#C2A06B}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Mulish,system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
-.marque{display:block;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:23px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:24px 16px 6px}
-main{flex:1;width:100%;max-width:500px;margin:0 auto;padding:22px 16px 40px}
+/* Le menu du site, le meme que sur l'accueil (29/12/2026, Matt : « il faut laisser le menu disponible »). */
+body{padding:78px 0 0}
+header .nav a[aria-current]{color:var(--cta)!important;font-weight:800}
+header .nav-gal-tel{color:var(--ink-soft)}
+.retour{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 16px 8px 11px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.retour:hover{border-color:var(--cta)}
+main{flex:1;width:100%;max-width:500px;margin:0 auto;padding:18px 16px 40px}
 .carte{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 24px 26px;box-shadow:0 24px 60px -40px rgba(60,40,20,.55)}
 h1{font-family:'Bricolage Grotesque',sans-serif;font-size:31px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
 h1 i{font-family:Fraunces,serif;font-weight:500}
@@ -28,31 +34,53 @@ label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
 .code:focus{outline:none;border-color:var(--cta)}
 .code.faux{border-color:#B4413C;animation:non .35s}
 @keyframes non{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-button{width:100%;height:56px;margin-top:14px;border:0;border-radius:99px;background:var(--cta);color:var(--cream);font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
-button:disabled{opacity:.6;cursor:default}
+#go{width:100%;height:56px;margin-top:14px;border:0;border-radius:99px;background:var(--cta);color:var(--cream);font-family:inherit;font-weight:800;font-size:17px;cursor:pointer}
+#go:disabled{opacity:.6;cursor:default}
 #msg{margin:12px 0 0;font-size:14.5px;color:#B4413C;font-weight:700;min-height:0}
 #msg:empty{display:none}
 .aide{margin-top:18px;font-size:14.5px;color:var(--ink-soft)}
 .aide b{color:var(--ink)}
+.wa{display:flex;align-items:center;gap:13px;margin:0 0 12px;padding:13px 18px;border-radius:18px;background:#1F7A4D;color:#fff!important;text-decoration:none;white-space:normal!important}
+.wa svg{flex:none;width:30px;height:30px}
+.wa b{display:block;color:#fff;font-size:17px;line-height:1.25}.wa span span{font-weight:600;font-size:14.5px;opacity:.94}
+.wa:hover{background:#17623D}
 .aide p{margin:0 0 9px}
 .aide a{color:var(--cta);font-weight:700;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.code.faux{animation:none}}
 </style>
 </head>
 <body>
-<a class="marque" href="/">Mybabyshoot</a>
+<header id="header" class="scrolled">
+  <a href="/" class="brand">Mybabyshoot<span class="brand-par">par Matt la Photo</span></a>
+  <nav class="nav" aria-label="Menu">
+    <a href="/">Accueil</a>
+    <a href="/#avis">Avis</a>
+    <a href="/#galerie">Photos</a>
+    <a href="/#tarifs">Tarif et réservation</a>
+    <a href="/ma-galerie" aria-current="page">Ma galerie</a>
+    <a href="/#tarifs" class="btn btn-coral">Réserver ma date</a>
+  </nav>
+  <a href="/" class="nav-gal nav-gal-tel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Accueil</a>
+  <button type="button" class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button type="button" class="close" id="closeNav" aria-label="Fermer">&times;</button>
+  <a href="/">Accueil</a><a href="/#avis">Avis</a><a href="/#galerie">Photos</a><a href="/#tarifs">Tarif et réservation</a><a href="/ma-galerie">Ma galerie</a>
+</div>
 <main>
+  <a class="retour" href="/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour au site</a>
   <form class="carte" id="form" novalidate>
     <h1>Ma <i>galerie</i></h1>
-    <p>Entrez votre code : vous retrouvez vos photos et vos cœurs, là où vous en étiez.</p>
+    <p>Entrez votre code : vous retrouvez vos photos et votre sélection, là où vous en étiez.</p>
     <label for="code">Votre code à 6 caractères</label>
     <input class="code" id="code" name="code" placeholder="ABC234" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="msg">
     <div id="msg" role="alert"></div>
     <button id="go">Ouvrir ma galerie</button>
   </form>
   <div class="aide">
+    <a class="wa" href="https://wa.me/33647765417?text=Bonjour%20Matteo%2C%20je%20n%27arrive%20pas%20%C3%A0%20ouvrir%20ma%20galerie.%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.29-.15-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.14-.19.29-.74.93-.91 1.12-.17.19-.34.22-.62.07-.29-.14-1.22-.45-2.32-1.43-.86-.76-1.44-1.71-1.6-2-.17-.29-.02-.44.12-.59.13-.13.29-.34.44-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.65-1.57-.89-2.15-.24-.56-.47-.49-.65-.5h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.02 2.76 1.17 2.95c.14.19 2.01 3.07 4.88 4.31.68.29 1.21.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.34z"/><path d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4a9.82 9.82 0 004.7 1.2h.01c5.43 0 9.85-4.42 9.85-9.86 0-2.63-1.02-5.11-2.88-6.97A9.79 9.79 0 0012.04 2zm0 17.94h-.01a8.2 8.2 0 01-4.17-1.14l-.3-.18-3.1.81.83-3.02-.2-.31a8.15 8.15 0 01-1.25-4.36c0-4.52 3.68-8.19 8.2-8.19 2.19 0 4.25.85 5.8 2.4a8.14 8.14 0 012.4 5.8c0 4.52-3.68 8.19-8.2 8.19z"/></svg><span><b>Besoin d'aide&nbsp;? WhatsApp</b><span>Écrivez-moi, je réponds en général dans l'heure</span></span></a>
     <p><b>Où trouver mon code ?</b> Dans le mail reçu avec vos photos, juste sous le bouton de la galerie. Il ressemble à ABC234.</p>
-    <p><b>Vous ne l'avez plus ?</b> Appelez-moi au <a href="tel:+33647765417">06 47 76 54 17</a>, je vous le redonne tout de suite.</p>
+    <p><b>Vous ne l'avez plus ?</b> Écrivez-moi sur WhatsApp ou appelez-moi au <a href="tel:+33647765417">06 47 76 54 17</a>, je vous le redonne tout de suite.</p>
   </div>
 </main>
 <script>
@@ -88,6 +116,10 @@ document.getElementById("form").addEventListener("submit", async e => {
     : j.erreur === "preparation" ? "Votre galerie arrive bientôt, je termine de la préparer."
     : "Ce code n'est pas reconnu. Vérifiez-le dans votre mail : il n'y a ni la lettre O ni le chiffre 0.");
 });
+/* Le menu du telephone, comme sur l'accueil. */
+const menu = document.getElementById("mobileNav");
+document.getElementById("burger").onclick = () => menu.classList.add("open");
+menu.addEventListener("click", e => { if(e.target.closest("a,.close")) menu.classList.remove("open"); });
 if(matchMedia("(pointer:fine)").matches) champ.focus();
 </script>
 </body>

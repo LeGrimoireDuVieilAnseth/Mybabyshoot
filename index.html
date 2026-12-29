@@ -90,7 +90,7 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo grossesse ou bebe, formule Mini-shoot",
+          "name": "Seance photo grossesse, formule Mini-shoot",
           "serviceType": "Seance photo grossesse"
         }
       },
@@ -100,7 +100,7 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo grossesse ou bebe, formule Confort",
+          "name": "Seance photo grossesse, formule Confort",
           "serviceType": "Seance photo grossesse"
         }
       },
@@ -110,7 +110,7 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo grossesse ou bebe, formule Prestige",
+          "name": "Seance photo grossesse, formule Prestige",
           "serviceType": "Seance photo grossesse"
         }
       },
@@ -120,7 +120,7 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo naissance, formule Mini-shoot",
+          "name": "Seance photo naissance ou bebe, formule Mini-shoot",
           "serviceType": "Seance photo naissance"
         }
       },
@@ -130,7 +130,7 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo naissance, formule Confort",
+          "name": "Seance photo naissance ou bebe, formule Confort",
           "serviceType": "Seance photo naissance"
         }
       },
@@ -140,7 +140,7 @@
         "priceCurrency": "EUR",
         "itemOffered": {
           "@type": "Service",
-          "name": "Seance photo naissance, formule Prestige",
+          "name": "Seance photo naissance ou bebe, formule Prestige",
           "serviceType": "Seance photo naissance"
         }
       },
@@ -160,7 +160,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="css/styles.css?v=59">
+<link rel="stylesheet" href="css/styles.css?v=60">
 <link rel="stylesheet" href="css/decors.css?v=3">
 <link rel="stylesheet" href="css/noel.css?v=6">
 <script>
@@ -405,22 +405,74 @@ try{
   </div>
 </section>
 
-<!-- INCLUS -->
-<section class="included">
+<!-- INCLUS. Refait le 29/12/2026 (Matt : « je suis persuadé que les gens ne lisent pas ça, ils me posent beaucoup de
+     questions alors que tout est écrit ») : chaque carte porte la question qu'on lui pose et sa réponse, en photo. Les coches
+     se valident quand la carte arrive à l'écran, les huit points se remplissent (js/app.js, bloc « COMPRIS DANS CHAQUE SEANCE ») ;
+     toucher ou survoler une carte ouvre le détail. Sans JavaScript, tout est déjà coché. -->
+<section class="included" id="compris">
   <div class="wrap">
     <div class="incl-head reveal">
       <span class="eyebrow">Compris dans chaque séance</span>
       <h2>Tout est <span class="ser">déjà inclus</span></h2>
+      <p>Les questions qu'on me pose le plus, et une seule réponse&nbsp;: c'est compris.</p>
     </div>
-    <div class="incl-grid reveal">
-      <div class="incl incl-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M17 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2"/><path d="M11 7v6M8 10h6"/></svg></span><b>Toutes vos photos brutes, dès la formule Confort</b><span class="d">Une galerie privée sera créée à la fin de votre séance. Séance Confort ou Prestige : toutes les photos brutes sont incluses dans votre séance, vous les téléchargez le jour même.</span></div>
-      <div class="incl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Durée de séance confort</b><span class="d">Les créneaux sont espacés de 4 heures : on ne regarde jamais la montre, vous n'êtes jamais pressés par le temps.</span></div>
-      <div class="incl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7l4-3h8l4 3-3 3v9H7v-9z"/></svg></span><b>Dressing complet</b><span class="d">Robes, kimonos, bodys, voilages, tenues et langes pour bébé, petits accessoires. Tout est prêté sur place.</span></div>
-      <div class="incl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg></span><b>Décors multiples</b><span class="d">4 à 5 décors sont installés pendant les séances naissance. Dites-moi si l'un vous plaît plus que les autres.</span></div>
-      <div class="incl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><b>Galerie privée</b><span class="d">En ligne le jour de la séance : vous y choisissez les photos à retoucher et, avec les formules Confort et Prestige, vous y téléchargez toutes vos images brutes. Les retouchées viennent s'y ajouter ensuite, prêtes à partager avec vos proches. <a class="incl-link" href="galerie.html?demo=1" target="_blank" rel="noopener">Voir un exemple</a></span></div>
-      <div class="incl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><b>Séances guidées</b><span class="d">Je vous guide pose après pose, du début à la fin. Vous n'êtes jamais laissés seuls à vous demander quoi faire, et vos idées sont toujours les bienvenues.</span></div>
-      <div class="incl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg></span><b>Toute la famille</b><span class="d">Les aînés, le conjoint et les animaux participent sans supplément. Les grands-parents aussi, s'ils souhaitent quelques photos.</span></div>
-    </div>
+    <div class="cp-cpt" id="cpCpt"><span class="cp-points" aria-hidden="true"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg></i></span><b>Tout est compris</b></div>
+    <ul class="cp-grille" id="cpGrille">
+      <li class="cp cp-large" data-cp>
+        <img src="images/compris/parents.jpg" alt="Un couple avec son nouveau-né dans les bras" width="1140" height="760" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD1"><span class="cp-q">Les parents peuvent participer&nbsp;?</span><b>Oui, les parents sont sur les photos</b></button>
+        <div class="cp-d" id="cpD1"><p>Le conjoint participe sans supplément, en grossesse comme en naissance. Le papa aussi est guidé et photographié : il n'est jamais le figurant de la séance.</p></div>
+      </li>
+      <li class="cp cp-droite" data-cp>
+        <img src="images/compris/aines.jpg" alt="Silhouettes d'un couple et de son aîné" width="600" height="750" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD2"><span class="cp-q">Et les frères et sœurs&nbsp;?</span><b>Bienvenus aussi</b></button>
+        <div class="cp-d" id="cpD2"><p>Les aînés participent sans supplément. Les grands-parents aussi, s'ils souhaitent quelques photos.</p></div>
+      </li>
+      <li class="cp" data-cp>
+        <img src="images/compris/animal.jpg" alt="Une future maman avec son petit chien" width="600" height="750" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD3"><span class="cp-q">Et notre animal&nbsp;?</span><b>Il vient aussi</b></button>
+        <div class="cp-d" id="cpD3"><p>Les animaux participent sans supplément. Il fait partie de la famille, après tout.</p></div>
+      </li>
+      <li class="cp" data-cp>
+        <img src="images/compris/tenues.jpg" alt="Une future maman en grande robe de tulle rose" width="600" height="750" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD4"><span class="cp-q">Et pour les tenues&nbsp;?</span><b>Tout est prêté</b></button>
+        <div class="cp-d" id="cpD4"><p>Robes, kimonos, voilages, bodys, tenues et langes pour bébé. Vous pouvez aussi apporter les vôtres.</p></div>
+      </li>
+      <li class="cp" data-cp>
+        <img src="images/compris/decors.jpg" alt="Un bébé qui rit sous un champignon rouge" width="600" height="750" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD5"><span class="cp-q">Il y a des décors&nbsp;?</span><b>Oui, plusieurs</b></button>
+        <div class="cp-d" id="cpD5"><p>4 à 5 décors installés en séance naissance. Dites-moi si l'un vous plaît plus que les autres.</p></div>
+      </li>
+      <li class="cp" data-cp>
+        <img src="images/compris/guidee.jpg" alt="Un couple qui rit pendant une séance grossesse" width="600" height="750" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD6"><span class="cp-q">Et si je ne sais pas poser&nbsp;?</span><b>Je vous guide</b></button>
+        <div class="cp-d" id="cpD6"><p>Pose après pose, du début à la fin. Et vos idées sont toujours les bienvenues.</p></div>
+      </li>
+      <li class="cp" data-cp>
+        <img src="images/compris/temps.jpg" alt="Un nouveau-né endormi dans un panier" width="600" height="750" loading="lazy" decoding="async">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <button type="button" class="cp-b" aria-expanded="false" aria-controls="cpD7"><span class="cp-q">Et si bébé pleure&nbsp;?</span><b>On prend le temps</b></button>
+        <div class="cp-d" id="cpD7"><p>Les créneaux sont espacés de 4 heures : on ne regarde jamais la montre.</p></div>
+      </li>
+      <li class="cp cp-carte" data-cp>
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Compris</span></span>
+        <div class="cp-txt"><span class="cp-q">Comment je choisis mes photos&nbsp;?</span><b>Dans votre galerie privée</b>
+          <p>En ligne le jour de la séance&nbsp;: vous y sélectionnez les photos à retoucher. Les retouchées viennent s'y ajouter ensuite, prêtes à partager avec vos proches. <a class="incl-link" href="galerie.html?demo=1" target="_blank" rel="noopener">Voir un exemple</a></p></div>
+        <span class="cp-tel" aria-hidden="true"><span><img src="images/formules/apres.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"><img src="images/formules/g8.jpg" alt="" width="240" height="300" loading="lazy" decoding="async" class="oui"><img src="images/formules/g7.jpg" alt="" width="240" height="300" loading="lazy" decoding="async" class="oui"><img src="images/formules/g11.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"><img src="images/formules/apres2.jpg" alt="" width="240" height="300" loading="lazy" decoding="async" class="oui"><img src="images/formules/g5.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"></span></span>
+      </li>
+      <li class="cp cp-carte cp-or">
+        <span class="cp-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><span>Dès la formule Confort</span></span>
+        <div class="cp-txt"><span class="cp-q">Et toutes les autres photos&nbsp;?</span><b>Toutes vos photos brutes</b>
+          <p>Avec la formule Confort ou Prestige, toutes les photos brutes de la séance sont à vous&nbsp;: vous les téléchargez le jour même.</p></div>
+        <span class="cp-tas" aria-hidden="true"><img src="images/formules/g3.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"><img src="images/formules/apres4.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"><img src="images/formules/g2.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"><img src="images/formules/w15.jpg" alt="" width="240" height="300" loading="lazy" decoding="async"></span>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -458,8 +510,7 @@ try{
           <p class="duo-annonce" id="duoAnnonce"></p>
           <div class="seg" id="typeSeg">
             <button type="button" class="seg-btn active" data-mode="grossesse">Grossesse</button>
-            <button type="button" class="seg-btn" data-mode="naissance">Naissance</button>
-            <button type="button" class="seg-btn" data-mode="bebe">Bébé</button>
+            <button type="button" class="seg-btn" data-mode="naissance">Naissance / bébé</button>
             <button type="button" class="seg-btn seg-famille" data-mode="famille">Famille</button>
             <button type="button" class="seg-btn seg-duo" data-mode="duo">Pack grossesse + naissance</button>
           </div>
@@ -783,8 +834,8 @@ try{
   </div>
 </div>
 
-<script src="js/bon.js?v=8"></script>
+<script src="js/bon.js?v=9"></script>
 <script src="js/decors.js?v=3"></script>
-<script src="js/app.js?v=81"></script>
+<script src="js/app.js?v=82"></script>
 </body>
 </html>

@@ -234,7 +234,7 @@ const DUO = {
   remise: .125,
   seances: [
     { cle:'grossesse', titre:'Votre séance grossesse', sous:'Vers 7 ou 8 mois, quand le ventre est bien rond' },
-    { cle:'naissance', titre:'Votre séance naissance', sous:'Idéalement dans les 10 jours qui suivent la naissance, et jusqu\'à 3 mois' }
+    { cle:'naissance', titre:'Votre séance naissance', sous:'Idéalement dans les 10 jours qui suivent la naissance, et jusqu\'à 1 an' }
   ]
 };
 /* A QUEL AGE ? (Matt, 25/12/2026 : « si je dis qu'un bébé c'est à partir de 6 à 7 mois, on va me dire que je ne peux
@@ -243,7 +243,7 @@ const DUO = {
    (chat-brands.mjs, CRM). */
 const AGES = {
   grossesse:'Vers <b>7 ou 8 mois</b>, quand le ventre est bien rond.',
-  naissance:'Idéalement dans les <b>10 jours qui suivent la naissance</b>, et jusqu\'à 3 mois.',
+  naissance:'<b>De quelques jours à 1 an</b>, votre bébé est le bienvenu. Nouveau-né : idéalement dans les 10 jours qui suivent la naissance. Plus grand : 6 à 7 mois, c\'est l\'âge idéal, quand bébé tient assis.',
   bebe:'<b>Dès 3 mois.</b> L\'âge idéal : 6 à 7 mois, quand bébé tient assis.'
 };
 function gammeSimple(id){ return GAMMES.simple.find(g=>g.id===id)||GAMMES.simple[0]; }
@@ -877,12 +877,15 @@ function bookingType(){return state.section==='duo'?'duo':state.type;}
 /* Le mot de la seance, pour "Seance @T en studio". */
 /* "famille" : revenue pour Noel 2026 (bouton visible pendant l'offre), et
    pour les bons cadeaux offerts a quelqu'un qui n'attend pas d'enfant. */
-const MOT_SEANCE = { grossesse:'grossesse', naissance:'naissance', bebe:'bébé', famille:'famille' };
+/* NAISSANCE ET BEBE NE FONT PLUS QU'UNE SEANCE (Matt, 29/12/2026 : « les gens comprendront qu'ils peuvent venir avec un
+   bébé de 15 jours autant qu'un bébé de 1 an »), au tarif naissance. Le type « bebe » reste connu : les bons, les codes
+   et les liens deja envoyes gardent leur nom et leur prix. */
+const MOT_SEANCE = { grossesse:'grossesse', naissance:'naissance / bébé', bebe:'bébé', famille:'famille' };
 function motSeance(t){ return MOT_SEANCE[t||state.type] || 'grossesse'; }
 /* Sous "Seance ... en studio" : le creneau de 4 h reserve, et la duree
    reelle donnee par Matt (02/11/2026) : grossesse environ 1 h 30,
    naissance 2 h a 2 h 30. Pas de duree inventee pour bebe et famille. */
-const DUREE_SEANCE = { grossesse:'séance d\'environ 1 h 30', naissance:'séance de 2 h à 2 h 30' };
+const DUREE_SEANCE = { grossesse:'séance d\'environ 1 h 30', naissance:'séance de 2 h à 2 h 30 pour un nouveau-né' };
 function dureeInc(t){
   const d = DUREE_SEANCE[t||state.type];
   return '<span class="inc-sous">Créneau de 4 h rien que pour vous'+(d?' ('+d+')':'')+'</span>';
@@ -969,7 +972,7 @@ function renderDuoNudge(){
    chaque formule, `bande` = les cinq photos de la formule ouverte. */
 const VIGNETTES = {
   grossesse:{ une:{minishoot:'w07',confort:'apres4',prestige:'w11'}, bande:['w07','apres4','w09','w15','w14','w12'] },
-  naissance:{ une:{minishoot:'g8',confort:'g11',prestige:'g7'}, bande:['apres','g8','g11','g7','g5','apres2'] },
+  naissance:{ une:{minishoot:'g8',confort:'g11',prestige:'g7'}, bande:['apres','g3','g8','g9','g11','g6'] },
   bebe:{ une:{minishoot:'g3',confort:'g9',prestige:'g6'}, bande:['g3','g9','g6','apres3','g4','g2'] }
 };
 VIGNETTES.famille=VIGNETTES.naissance;
@@ -1054,7 +1057,7 @@ function render(){
   const gs=document.getElementById('gammesSup'); if(gs) gs.innerHTML=texteSupplements();
   renderDuoNudge();
   if(typeof majAnnonceDuo==='function') majAnnonceDuo();
-  const modeActif=(state.section==='simple'||state.section==='mini')?state.type:state.section;
+  const modeActif=(state.section==='simple'||state.section==='mini')?(state.type==='bebe'?'naissance':state.type):state.section;
   document.querySelectorAll('#typeSeg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===modeActif));
   /* "Prochaine disponibilite : 3 novembre" n'a pas de sens pour une offre
      qui ne vaut qu'en decembre : on la tait le temps de l'offre. */
@@ -1441,9 +1444,9 @@ function renderBonCode(msg,err){
     +'<li><b>Séance grossesse</b> : idéalement entre 7 et 8 mois, quand le ventre est bien rond. '
     +'Robes et accessoires sont prêtés sur place, et vous pouvez tout à fait apporter vos propres vêtements '
     +'si vous le souhaitez : le tout est simplement de s\'accorder sur les couleurs et le style.</li>'
-    +'<li><b>Séance naissance</b> : idéalement dans les 10 jours qui suivent la naissance, et jusqu\'à 3 mois. '
+    +'<li><b>Séance naissance / bébé</b> : de quelques jours à 1 an. Pour un nouveau-né, idéalement dans les 10 jours '
+    +'qui suivent la naissance ; plus grand, l\'âge idéal est 6 à 7 mois, quand bébé tient assis. '
     +'Les créneaux sont espacés de 4 heures, la séance suit le rythme de bébé.</li>'
-    +'<li><b>Séance bébé</b> : dès 3 mois. L\'âge idéal est 6 à 7 mois, quand bébé tient assis.</li>'
     +'</ul>'
     +'<p class="bon-comment"><b>Comment ça se passe :</b> vous entrez votre code ci-dessous, vous choisissez le jour '
     +'et l\'heure qui vous arrangent, vous laissez vos coordonnées, et c\'est réservé. '
@@ -1966,6 +1969,29 @@ mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobile
 
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* COMPRIS DANS CHAQUE SEANCE (29/12/2026, Matt : « quelque chose d'interactif, avec des coches de validation »).
+   Chaque carte se coche quand elle arrive a l'ecran, l'une apres l'autre, et un des huit points se remplit. Toucher une carte
+   ouvre son detail (une seule a la fois) ; sur ordinateur, le survol suffit. La carte des photos brutes ne compte pas : elle
+   n'est comprise qu'a partir de la formule Confort. */
+(function(){
+  const g=document.getElementById('cpGrille'); if(!g) return;
+  const cartes=[...g.children];
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('.cp-b'), li=b?b.parentNode:e.target.closest('.cp.ouvert'); if(!li||e.target.closest('a')) return;
+    const on=!li.classList.contains('ouvert');
+    cartes.forEach(c=>{ const o=c===li&&on, x=c.querySelector('.cp-b'); c.classList.toggle('ouvert',o); if(x) x.setAttribute('aria-expanded',o); });
+  });
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const points=[...document.querySelectorAll('#cpCpt .cp-points i')]; let n=0, libre=0;
+  g.classList.add('anime'); points.forEach(p=>p.classList.remove('ok'));
+  const obs=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting) return; obs.unobserve(en.target);
+    const t=performance.now(); libre=Math.max(libre+190,t+120);
+    setTimeout(()=>{ en.target.classList.add('ok'); if('cp' in en.target.dataset && points[n]) points[n++].classList.add('ok'); },libre-t);
+  }),{threshold:.45});
+  cartes.forEach(c=>obs.observe(c));
+})();
 
 /* compteurs animés */
 function animateCount(el){

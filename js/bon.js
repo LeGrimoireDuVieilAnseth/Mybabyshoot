@@ -54,7 +54,7 @@ const OFFRES_CADEAU = [
 
 const SEANCES = {
   grossesse: 'Séance photo grossesse',
-  naissance: 'Séance photo naissance',
+  naissance: 'Séance photo naissance\u00a0/\u00a0bébé',
   bebe:      'Séance photo bébé',
   famille:   'Séance photo famille',
   duo:       'Séances photo grossesse et naissance'
@@ -705,7 +705,7 @@ function ecrireEspace(c,txt,x,y,px,al){
 function couper(c,txt,max,px){
   const mesure=function(t){ return px?largeurEspacee(c,t,px):c.measureText(t).width; };
   const lignes=[]; let ligne='';
-  String(txt).split(/\s+/).forEach(function(m){
+  String(txt).split(/[ \n\t]+/).forEach(function(m){   /* pas \s : une espace insecable ne se coupe pas */
     const essai=ligne?ligne+' '+m:m;
     if(ligne && mesure(essai)>max){ lignes.push(ligne); ligne=m; } else ligne=essai;
   });
