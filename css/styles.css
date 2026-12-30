@@ -358,7 +358,7 @@ section{padding:100px 0}
 .cp-b::before{content:"";position:absolute;inset:0;border-radius:inherit}
 .cp-b:focus-visible{outline:0}.cp-b:focus-visible::before{outline:3px solid #fff;outline-offset:-5px}
 .cp-q{display:block;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.25;color:#F0DDBD;margin-bottom:4px}
-.cp b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.12;letter-spacing:-.015em}
+.cp b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
 .cp-large b{font-size:29px}.cp-large .cp-q{font-size:19px}
 .cp-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
 .cp-d p{overflow:hidden;min-height:0;margin:0;padding:0 18px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.94);opacity:0;transition:opacity .25s,padding .35s}
@@ -389,8 +389,9 @@ section{padding:100px 0}
 /* Les deux grandes cartes du bas : la galerie, et les photos brutes. */
 .cp-carte{min-height:236px;background:#FBF6EE;color:var(--ink);flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:58px 0 24px 22px}
 .cp-carte::before,.cp-carte::after{display:none}
-.cp-carte .cp-q{color:var(--coral-deep)}
-.cp-carte b{font-size:23px}
+/* ici c'est la QUESTION qui accroche (Matt, 29/12/2026) : elle prend la grande taille, la reponse vient dessous */
+.cp-carte .cp-q{font-family:var(--display);font-style:normal;font-weight:700;font-size:29px;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-bottom:9px;text-wrap:balance}
+.cp-carte b{font-size:18px;letter-spacing:0;color:var(--coral-deep)}
 .cp-carte p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
 .cp-carte .incl-link{color:var(--cta)}.cp-carte .incl-link:hover{color:var(--ink)}
 .cp-txt{flex:1;min-width:0}
@@ -410,11 +411,12 @@ section{padding:100px 0}
   .cp-cpt{position:sticky;top:64px;z-index:5}
 }
 @media(max-width:560px){
-  .cp{min-height:240px;padding-top:44px;border-radius:17px}.cp-large{min-height:262px}.cp-carte{padding:54px 16px 20px;min-height:0}
+  .cp{min-height:240px;padding-top:52px;border-radius:17px}.cp-large{min-height:262px}.cp-carte{padding:54px 16px 20px;min-height:0}
   .cp-b{padding:0 13px 13px}.cp-d p{padding:0 13px;font-size:14px;line-height:1.4}
   .cp.ouvert .cp-d p{padding-bottom:13px}.cp.ouvert .cp-b{padding-bottom:7px}
-  .cp-q{font-size:15.5px}.cp b{font-size:19px}.cp-large b{font-size:24px}.cp-large .cp-q{font-size:17px}.cp-carte b{font-size:21px}
+  .cp-q{font-size:15.5px}.cp b{font-size:19px}.cp-large b{font-size:24px}.cp-large .cp-q{font-size:17px}.cp-carte .cp-q{font-size:27px}.cp-carte b{font-size:18px}
   .cp-droite .cp-v{right:10px;left:auto!important}
+  .cp-droite{background:#fff}.cp-droite > img{top:30px;height:calc(100% - 30px)}   /* la pastille ne couvre plus la tete de la maman */
   .cp-v{top:10px;left:10px;font-size:12.5px;padding:4px 11px 4px 4px}.cp-v svg{width:24px;height:24px}
   .cp-carte{flex-direction:column;align-items:stretch;gap:0}
   .cp-tel{width:auto;height:auto;margin:16px 0 0}
